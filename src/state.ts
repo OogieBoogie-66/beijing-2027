@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { diningExpenseId, isDiningSelection, maxDiningAmount, type DiningSelection } from './dining-selection'
+import { diningExpenseId, isDiningSelection, type DiningSelection } from './dining-selection'
 import { experiences, initialPark, preferences, decisions, ranks, landIds, type ParkState, type Land, type Rank } from './universal'
 import { isTimelineStart } from './timeline-time'
-import { budgetCategories, checklistItems, featuredMeals, isFeaturedRestaurant, trip, type BudgetCategory, type RestaurantId } from './trip-data'
+import { budgetCategories, checklistItems, isFeaturedRestaurant, trip, type BudgetCategory, type RestaurantId } from './trip-data'
 
 export type Expense = {
   id: string
@@ -35,19 +35,6 @@ const storageKey = 'beijing-winter-guide-v1'
 export function isDiningExpenseId(id: string) {
   const restaurantId = id.slice('dining-'.length)
   return isFeaturedRestaurant(restaurantId) && id === diningExpenseId(restaurantId)
-}
-
-export function syncDiningExpense(previous: TripState, restaurantId: RestaurantId, payment: number): TripState {
-  if (!Number.isFinite(payment) || payment < 0 || payment > maxDiningAmount) {
-    throw new RangeError(`餐饮实付金额应在 0 到 ${maxDiningAmount} 元之间，收到 ${payment}。`)
-  }
-  const { date, name, occasion } = featuredMeals[restaurantId]
-  const id = diningExpenseId(restaurantId)
-  const expense: Expense = { id, date, category: 'food', label: `${name}${occasion}`, amount: Math.round(payment * 100) / 100 }
-  const expenses = previous.expenses.some(record => record.id === id)
-    ? previous.expenses.map(record => record.id === id ? expense : record)
-    : [...previous.expenses, expense]
-  return { ...previous, expenses }
 }
 
 function defaultState(): TripState {

@@ -1,11 +1,10 @@
-import { ArrowUpRight, ChevronDown, Minus, Plus, Trash2 } from 'lucide-react'
+import { ChevronDown, Minus, Plus, Trash2 } from 'lucide-react'
 import { useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import type { DiningDish, DiningPlan, RestaurantProfile } from './dining-content'
 import {
-  diningAmountCents, diningExpenseId, maxDiningAmount, maxDiningAmountLength, maxDiningDishNameLength, maxDiningQuantity,
+  diningAmountCents, maxDiningAmount, maxDiningAmountLength, maxDiningDishNameLength, maxDiningQuantity,
   type DiningOrderItem, type DiningSelection,
 } from './dining-selection'
-import type { Expense } from './state'
 import { diningCredit, featuredMeals, money, moneyRange } from './trip-data'
 import { Kicker } from './ui'
 import './dining-order.css'
@@ -13,9 +12,7 @@ import './dining-order.css'
 type DiningOrderProps = {
   restaurant: RestaurantProfile
   selection?: DiningSelection
-  expenses: Expense[]
   onChange: (change: (previous: DiningSelection | undefined) => DiningSelection) => void
-  onSync: (payment: number) => void
 }
 
 const amountInstruction = `请输入 0 至 ${money(maxDiningAmount)} 元，最多两位小数。`
@@ -73,7 +70,7 @@ function DiningOrderRow({ dish, item, onQuantity, onPrice, onRemove }: {
   </li>
 }
 
-export default function DiningOrder({ restaurant, selection, expenses, onChange, onSync }: DiningOrderProps) {
+export default function DiningOrder({ restaurant, selection, onChange }: DiningOrderProps) {
   const firstPlan = restaurant.plans[0]
   if (!firstPlan) throw new Error(`餐厅 ${restaurant.id} 缺少点菜方案。`)
   const current = selection ?? defaultSelection(firstPlan)
@@ -91,9 +88,7 @@ export default function DiningOrder({ restaurant, selection, expenses, onChange,
   const eligibleCents = diningAmountCents(current.eligibleAmount)
   const expectedDeduction = Math.min(maxCreditCents, knownCents, eligibleCents ?? maxCreditCents)
   const repeatsEel = selected.filter(({ dish }) => /鳝|炝虎尾/.test(dish.name)).length > 1
-  const syncedExpense = expenses.find(expense => expense.id === diningExpenseId(restaurant.id))
   const { min, max } = featuredMeals[restaurant.id]
-  const [paymentError, setPaymentError] = useState('')
   const [customDishName, setCustomDishName] = useState('')
   const [customDishError, setCustomDishError] = useState('')
   const focusAfterChange = useRef('')
@@ -159,22 +154,10 @@ export default function DiningOrder({ restaurant, selection, expenses, onChange,
     setCustomDishError('')
   }
 
-  function syncPayment(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const cents = diningAmountCents(current.actualPayment)
-    if (cents === undefined) {
-      setPaymentError(current.actualPayment.trim() ? `实付金额「${current.actualPayment}」有误。${amountInstruction}` : '请先填写账单实付金额。')
-      event.currentTarget.querySelector('input')?.focus()
-      return
-    }
-    setPaymentError('')
-    onSync(cents / 100)
-  }
-
   return <section className="dining-order" id="dining-order" tabIndex={-1} aria-labelledby="dining-order-title">
     <header className="dining-order-heading">
       <div><Kicker>For Two</Kicker><h2 id="dining-order-title">两人点菜</h2></div>
-      <p>两人目标预算 <strong>¥{moneyRange(min, max)}</strong></p>
+      <p>两人参考价 <strong>¥{moneyRange(min, max)}</strong></p>
     </header>
     {restaurant.plans.length > 1 && <div className="dining-order-plans" role="group" aria-label="两人点菜方案">
       {restaurant.plans.map((plan, index) => <button type="button" key={plan.id} aria-pressed={activePlan.id === plan.id}
@@ -244,29 +227,6 @@ export default function DiningOrder({ restaurant, selection, expenses, onChange,
             ? eligibleCents !== undefined && <p>可抵扣 <strong>¥{money(expectedDeduction / 100)}</strong>，预计实付 <strong>¥{money((knownCents - expectedDeduction) / 100)}</strong>。</p>
             : <p>若账单全额适用，预计实付 <strong>¥{money((knownCents - Math.min(maxCreditCents, knownCents)) / 100)}</strong>。</p>)}
         </fieldset>}
-        <details className="dining-sync">
-          <summary>同步实付至旅行预算 <ChevronDown size={16} aria-hidden="true" /></summary>
-          <form onSubmit={syncPayment} noValidate>
-            <p>按账单填写最终实付。若已抵扣，填写抵扣后的金额。</p>
-            <label className="dining-bill-field">
-              <span>账单实付（元）</span>
-              <input type="text" inputMode="decimal" aria-invalid={Boolean(paymentError) || undefined} value={current.actualPayment}
-                maxLength={maxDiningAmountLength} placeholder="按账单填写"
-                aria-describedby={paymentError ? 'dining-payment-error' : undefined}
-                onChange={event => {
-                  const actualPayment = event.currentTarget.value
-                  setPaymentError('')
-                  changeSelection(previous => ({ ...previous, actualPayment }))
-                }} />
-            </label>
-            {paymentError && <p className="dining-order-error" id="dining-payment-error" role="alert">{paymentError}</p>}
-            <div className="dining-sync-actions">
-              <button type="submit" className="solid-button">{syncedExpense ? '更新预算记录' : '记入旅行预算'}</button>
-              <a href="#budget" className="text-link">查看预算 <ArrowUpRight size={14} aria-hidden="true" /></a>
-            </div>
-          </form>
-        </details>
-        <p className="dining-synced-amount" role="status">{syncedExpense && <>预算已记实付 <strong>¥{money(syncedExpense.amount)}</strong></>}</p>
       </aside>
     </div>
   </section>

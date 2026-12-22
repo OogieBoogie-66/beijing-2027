@@ -122,7 +122,7 @@ function PlaceEntry({ place }: { place: Place }) {
               </dd>
             </div>
             <div>
-              <dt>预算</dt>
+              <dt>费用</dt>
               <dd>{place.budget ?? '随当日安排'}</dd>
             </div>
             <div>

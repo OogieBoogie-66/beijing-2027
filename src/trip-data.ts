@@ -60,43 +60,6 @@ export const budgetCategories = [
 ] as const
 
 export type BudgetCategory = typeof budgetCategories[number]['id']
-export type CostStatus = '已确认' | '预估' | '待确认' | '可选'
-type BudgetLine = { label: string; category: BudgetCategory; min: number; max: number; status: CostStatus; date?: string; note?: string }
-
-function featuredMealBudget(restaurantId: RestaurantId): BudgetLine {
-  const { name, date, dateLabel, occasion, min, max } = featuredMeals[restaurantId]
-  const basis = restaurantId === 'made-in-china' ? '（抵扣前）' : ''
-  return { category: 'food', label: `${dateLabel} ${name}${occasion}${basis}`, date, min, max, status: '预估' }
-}
-
-export const budgetLines: BudgetLine[] = [
-  ...trains.map(train => ({ category: 'rail' as const, label: train.label + '高铁 ' + train.id, min: train.price * trip.travelers, max: train.price * trip.travelers, status: '已确认' as const })),
-  ...hotels.map(hotel => ({ category: 'hotel' as const, label: hotel.name, min: hotel.price, max: hotel.price, status: '已确认' as const })),
-  { category: 'tickets', label: '环球影城两人门票', date: '2027-01-01', note: '实际成交价格待填写', min: 1300, max: 1600, status: '待确认' },
-  { category: 'tickets', label: '故宫普通门票', date: '2027-01-02', min: 80, max: 80, status: '预估' },
-  { category: 'tickets', label: '故宫额外展馆及景山公园', date: '2027-01-02', note: '可选', min: 0, max: 44, status: '可选' },
-  { category: 'tickets', label: '最后一天文化景点', date: '2027-01-03', note: '取决于所选路线及项目', min: 0, max: 100, status: '可选' },
-  featuredMealBudget('yaer-li'),
-  { category: 'food', label: '01.01 早餐', date: '2027-01-01', min: 30, max: 60, status: '预估' },
-  { category: 'food', label: '01.01 午餐及零食', date: '2027-01-01', min: 200, max: 350, status: '预估' },
-  { category: 'food', label: '01.01 灵活晚餐', date: '2027-01-01', note: '实际灵活', min: 200, max: 500, status: '预估' },
-  featuredMealBudget('yuhuatai'),
-  { category: 'food', label: '01.02 嘉宾轩欢乐时光（酒店权益）', date: '2027-01-02', min: 0, max: 0, status: '已确认' },
-  featuredMealBudget('made-in-china'),
-  { category: 'food', label: '01.03 高铁晚餐', date: '2027-01-03', min: 60, max: 100, status: '预估' },
-  { category: 'local', label: '杭州往返高铁站', min: 60, max: 120, status: '预估' },
-  { category: 'local', label: '12.31 北京市内交通', date: '2026-12-31', min: 105, max: 155, status: '预估' },
-  { category: 'local', label: '01.01 诺金至东方君悦', date: '2027-01-01', min: 90, max: 140, status: '预估' },
-  { category: 'local', label: '01.02 市内交通', date: '2027-01-02', min: 60, max: 100, status: '预估' },
-  { category: 'local', label: '01.03 市内及送站交通', date: '2027-01-03', min: 70, max: 120, status: '预估' },
-]
-
-export function sumBudget(lines: BudgetLine[]) {
-  return lines.reduce((range, line) => ({ min: range.min + line.min, max: range.max + line.max }), { min: 0, max: 0 })
-}
-
-export const totalBudget = sumBudget(budgetLines)
-export const confirmedBudget = sumBudget(budgetLines.filter(line => line.status === '已确认')).min
 export const money = (value: number) => new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 }).format(value)
 export const moneyRange = (min: number, max: number) => min === max ? money(min) : `${money(min)}–${money(max)}`
 

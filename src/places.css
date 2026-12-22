@@ -268,3 +268,15 @@
 .places-filters button[aria-pressed=true] { background: var(--night); border-color: var(--night); color: white; }
 .place-entry-name { font-size: 15px; }
 .place-entry-meta { font-size: 12px; }
+
+.place-search { font-size: 16px; }
+.places-filters button { border: 0; padding-inline: 10px; font-size: 13px; border-radius: 4px; }
+.places-filters button[aria-pressed=true] { font-weight: 650; }
+.place-entry:has(details[open]) { border-bottom-color: var(--night); }
+.place-entry details[open] .place-entry-name { color: var(--accent); font-weight: 650; }
+.place-entry-details p { font-size: 15px; line-height: 1.75; }
+@media (max-width: 760px) {
+  .places-filters { justify-content: space-between; gap: 2px; padding-block: 9px; }
+  .places-filters button { padding-inline: 5px; gap: 4px; }
+  .places-category { margin-top: 12px; }
+}

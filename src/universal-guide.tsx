@@ -45,6 +45,29 @@ function jump(id: string) {
   section?.focus({ preventScroll: true })
   section?.scrollIntoView({ block: 'start' })
 }
+function ParkNavigation() {
+  const [current, setCurrent] = useState('next')
+  useEffect(() => {
+    const targets = Object.keys(sections).map(id => document.getElementById('park-' + id)!)
+    function highlightSection() {
+      const active = targets.filter(section => section.getBoundingClientRect().top <= 100).at(-1)
+      setCurrent(active?.id.slice(5) ?? 'next')
+    }
+    highlightSection()
+    window.addEventListener('scroll', highlightSection, { passive: true })
+    return () => window.removeEventListener('scroll', highlightSection)
+  }, [])
+  return (
+    <nav aria-label="环球影城指南">
+      {Object.entries(sections).map(([id, label]) => (
+        <button key={id} aria-current={current === id ? 'location' : undefined} onClick={() => jump(id)}>
+          {label}
+        </button>
+      ))}
+    </nav>
+  )
+}
+
 function Photo({ name }: { name: keyof typeof parkPhotos }) {
   const photo = parkPhotos[name]
   return (
@@ -101,13 +124,22 @@ function RideSheet({
     element.showModal()
     return () => element.close()
   }, [])
+  function dismiss() {
+    const sheet = dialog.current!
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      sheet.close()
+      return
+    }
+    const motion = sheet.animate([{ opacity: 1 }, { opacity: 0, translate: '0 10px' }], 140)
+    motion.onfinish = () => sheet.close()
+  }
   const rideGuide = ride.guide
   const hasEffects = !['hippogriff', 'jurassic-flyers'].includes(ride.id)
   return (
-    <dialog ref={dialog} className="park-sheet" aria-labelledby="ride-name" onCancel={close}>
+    <dialog ref={dialog} className="park-sheet" aria-labelledby="ride-name" onClose={close} onCancel={event => { event.preventDefault(); dismiss() }}>
       <header>
         <span>{lands[ride.land].name}</span>
-        <button aria-label="关闭项目" onClick={close}>
+        <button aria-label="关闭项目" onClick={dismiss}>
           <X size={21} />
         </button>
       </header>
@@ -242,7 +274,7 @@ function RideSheet({
         {!ride.indoor && '露天活动易受风雪影响。'}资料核对于 {verified}。
       </p>
       {ride.photo && <Photo name={ride.photo} />}
-      <button className="park-primary" onClick={close}>
+      <button className="park-primary" onClick={dismiss}>
         返回攻略
       </button>
     </dialog>
@@ -272,15 +304,15 @@ export default function UniversalGuide({ state, update, now }: { state: TripStat
   function row(ride: Experience) {
     const status = state.completed[completionKey(ride.id)] ? '已体验' : park.flags[ride.id]
     return (
-      <button type="button" className="park-row" key={ride.id} onClick={() => setDetail(ride)}>
+      <button type="button" className="park-row" data-status={status} key={ride.id} onClick={() => setDetail(ride)}>
         <b>{rank(ride)}</b>
         <span>
           {ride.name}
           <small>
-            {ride.kind} · {status ?? waitText(ride, park, stamp)}
+            {ride.kind} · <span>{status ?? waitText(ride, park, stamp)}</span>
           </small>
         </span>
-        <ChevronRight size={17} />
+        {status === '已体验' ? <Check size={18} /> : <ChevronRight size={17} />}
       </button>
     )
   }
@@ -310,13 +342,7 @@ export default function UniversalGuide({ state, update, now }: { state: TripStat
           </button>
         </div>
       </div>
-      <nav aria-label="环球影城指南">
-        {Object.entries(sections).map(([id, label]) => (
-          <button key={id} onClick={() => jump(id)}>
-            {label}
-          </button>
-        ))}
-      </nav>
+      <ParkNavigation />
       <section id="park-next" tabIndex={-1}>
         <div className="park-heading">
           <h2>接下来玩什么</h2>

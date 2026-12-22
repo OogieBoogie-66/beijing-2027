@@ -13,9 +13,11 @@ export default function Checklist({ park, values, onToggle, onReset }: {
   return <div className="inner-page">
     <PageHeading title="出发准备" description="进度保存在当前浏览器。" />
     <div className="checklist-progress">
-      <div><button className="outline-button" type="button" aria-pressed={pendingOnly} onClick={() => setPendingOnly(!pendingOnly)}>只看待办</button><strong>{done}<small> / {checklistItems.length}</small></strong></div>
+      <div className="checklist-summary"><strong>{done}<small> / {checklistItems.length}</small></strong>
+        <span role="status">{remaining ? `还有 ${remaining} 项待完成` : '准备事项已全部完成'}</span>
+        <button className="outline-button" type="button" aria-pressed={pendingOnly} onClick={() => setPendingOnly(!pendingOnly)}>只看待办</button>
+      </div>
       <progress value={done} max={checklistItems.length} aria-label="准备进度" />
-      <span role="status">{remaining ? `还有 ${remaining} 项待完成` : '准备事项已全部完成'}</span>
     </div>
     <div className="checklist-grid">{checklistGroups.filter(group => !pendingOnly || group.items.some(item => !values[item.id])).map(group => <section className="checklist-group" key={group.title}>
       <h2>{group.title} <small>{group.items.filter(item => values[item.id]).length} / {group.items.length}</small></h2>

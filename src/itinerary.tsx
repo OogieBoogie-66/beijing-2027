@@ -11,7 +11,7 @@ import { placeById } from './places-data'
 import { PlaceActions, PlaceMapLink } from './places'
 import type { TripState } from './state'
 import { currentPlan, isTimelineStart, timelineTime } from './timeline-time'
-import { budgetLines, featuredMeals, isFeaturedRestaurant, moneyRange, sumBudget } from './trip-data'
+import { featuredMeals, isFeaturedRestaurant, moneyRange } from './trip-data'
 import { CheckRow, Disclosure, SectionHeading } from './ui'
 
 type UpdateTrip = (change: (previous: TripState) => TripState) => void
@@ -196,7 +196,7 @@ function DayDetails({ day }: { day: ItineraryDay }) {
               <div className="day-detail">
                 {section.intro && <p>{section.intro}</p>}
                 {section.points && <ul>{section.points.map(point => <li key={point}>{point}</li>)}</ul>}
-                {meal && place && <p>{place.address} · 两人预算 ¥{moneyRange(meal.min, meal.max)}</p>}
+                {meal && place && <p>{place.address} · 两人参考价 ¥{moneyRange(meal.min, meal.max)}</p>}
                 {restaurantId && <a className="place-action" href={`#dining/${restaurantId}`}>用餐指南与两人点菜 <ArrowUpRight size={15} aria-hidden="true" /></a>}
                 {place && <PlaceActions place={place} />}
               </div>
@@ -225,30 +225,6 @@ function DayDetails({ day }: { day: ItineraryDay }) {
   )
 }
 
-function DayBudget({ day }: { day: ItineraryDay }) {
-  const lines = budgetLines.filter(line => line.date === day.date)
-  const totals = sumBudget(lines)
-
-  return (
-    <section className="content-section itinerary-budget">
-      <SectionHeading title="当日预算" />
-      <dl>
-        {lines.map(line => (
-          <div key={line.label}>
-            <dt>{line.label}</dt>
-            <dd>
-              <strong>¥{moneyRange(line.min, line.max)}</strong>
-              {line.note && <small>{line.note}</small>}
-            </dd>
-          </div>
-        ))}
-        <div className="itinerary-budget-total"><dt>两人预计小计</dt><dd>¥{moneyRange(totals.min, totals.max)}</dd></div>
-      </dl>
-      {day.budgetNote && <p className="section-note">{day.budgetNote}</p>}
-    </section>
-  )
-}
-
 export default function Itinerary({ day, detailId, onDay, today, time, state, update }: ItineraryProps) {
   const plan = today === day.date ? currentPlan(day, state, time) : undefined
   useEffect(() => {
@@ -264,7 +240,7 @@ export default function Itinerary({ day, detailId, onDay, today, time, state, up
   return (
     <div className="inner-page itinerary-page">
       <header className="itinerary-header">
-        <h1>四日行程</h1>
+        <h1>四日行程</h1><span aria-hidden="true">12.31 — 01.03</span>
       </header>
 
       <div className="day-selector" role="group" aria-label="行程日期">
@@ -318,7 +294,6 @@ export default function Itinerary({ day, detailId, onDay, today, time, state, up
           {day.id === 'day-02' && <UniversalSection state={state} update={update} />}
           {day.id === 'day-03' && <PalaceBooking />}
           <DayDetails day={day} />
-          <DayBudget day={day} />
           <section className="content-section itinerary-notes">
             <SectionHeading title="当日提醒" />
             <ul>{day.notes.map(note => <li key={note}>{note}</li>)}</ul>

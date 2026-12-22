@@ -268,8 +268,8 @@
   margin-bottom: 4px;
 }
 
-.dining-schedule {
-  grid-column: 1 / -1;
+@media (max-width: 960px) {
+  .dining-home-tools { grid-template-columns: 1fr; }
 }
 
 .dining-schedule table {
@@ -311,41 +311,6 @@
   color: var(--dining-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-.dining-budget-summary dl {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 17px 0 3px;
-}
-
-.dining-budget-summary dl > div {
-  padding-left: 11px;
-  border-left: 2px solid var(--dining-line);
-}
-
-.dining-budget-summary dt {
-  color: var(--muted);
-}
-
-.dining-budget-summary dt span {
-  display: block;
-  font-size: 11px;
-}
-
-.dining-budget-summary dd {
-  margin: 4px 0;
-  color: var(--dining-accent);
-  font: 700 clamp(22px, 3.8vw, 47px)/1 var(--serif);
-  font-variant-numeric: tabular-nums lining-nums;
-  overflow-wrap: anywhere;
-}
-
-.dining-budget-summary p:not(.kicker) {
-  margin-top: 9px;
-  font-size: 13px;
-  color: var(--muted);
 }
 
 .dining-preparation > div {

@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { CalendarDays, CircleAlert, ClipboardList, Compass, MapPin, Utensils, Wallet } from 'lucide-react'
+import { CalendarDays, CircleAlert, ClipboardList, Compass, MapPin, Utensils } from 'lucide-react'
 import Overview from './overview'
 import Itinerary from './itinerary'
 import UniversalGuide from './universal-guide'
@@ -8,7 +8,6 @@ import PalaceGuide from './palace-guide'
 import CitywalkGuide from './citywalk-guide'
 import DiningGuide from './dining-guide'
 import Places from './places'
-import Budget from './budget'
 import Checklist from './checklist'
 import { itinerary, type DayId } from './itinerary-data'
 import { beijingTime, useTripState } from './state'
@@ -20,7 +19,6 @@ const navigation = [
   { id: 'itinerary', text: '行程', icon: CalendarDays },
   { id: 'dining', text: '餐饮', icon: Utensils },
   { id: 'places', text: '地点', icon: MapPin },
-  { id: 'budget', text: '预算', icon: Wallet },
   { id: 'checklist', text: '准备', icon: ClipboardList },
 ] as const
 
@@ -47,7 +45,7 @@ function Nav({ section, mobile }: { section: PageId; mobile?: boolean }) {
     {navigation.map(({ id, text, icon: Icon }) => <a key={id} href={`#${id}`} onClick={() => {
       if (location.hash === '#' + id) window.scrollTo(0, 0)
     }} aria-current={section === id ? 'page' : undefined}>
-      {mobile && <span className="mobile-nav-icon"><Icon size={19} strokeWidth={1.65} aria-hidden="true" /></span>}
+      {mobile && <span className="mobile-nav-icon"><Icon size={19} strokeWidth={section === id ? 2.2 : 1.65} aria-hidden="true" /></span>}
       <span>{text}</span>
     </a>)}
   </nav>
@@ -69,11 +67,22 @@ function App() {
     citywalk: '老北京城市文化导览',
     dining: route.restaurantId ? `${featuredMeals[route.restaurantId].name} · 北京餐桌` : '北京餐桌',
     places: '地点索引',
-    budget: '旅行预算',
     checklist: '出发准备',
   }[view]
   const focusView = route.restaurantId ?? view
   const previousView = useRef(focusView)
+  const returnPoint = useRef<{ parent: string; child: string; top: number; index: number } | null>(null)
+
+  useLayoutEffect(() => {
+    const point = returnPoint.current
+    if (!point || location.hash === point.child) return
+    returnPoint.current = null
+    if (location.hash !== point.parent) return
+    const link = document.links[point.index]
+    if (link?.hash === point.child) link.focus({ preventScroll: true })
+    window.scrollTo(0, point.top)
+    previousView.current = focusView
+  }, [route, focusView])
 
   useEffect(() => {
     document.title = view === 'overview' ? siteTitle : `${viewTitle} | BEIJING · 2027`
@@ -119,7 +128,13 @@ function App() {
         <div className="masthead-date"><span />12.31 — 01.03</div>
       </div>
     </header>
-    <main onErrorCapture={event => {
+    <main data-view={focusView} onClickCapture={event => {
+      const link = event.target instanceof Element && event.target.closest('a')
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || link.target) return
+      if (link.hash.startsWith(location.hash + '/') && location.hash) {
+        returnPoint.current = { parent: location.hash, child: link.hash, top: window.scrollY, index: Array.from(document.links).indexOf(link) }
+      }
+    }} onErrorCapture={event => {
       if (event.target instanceof HTMLImageElement) event.target.classList.add('image-unavailable')
     }} id="main-content" className={`site-container ${route.section === 'overview' ? 'overview-page' : ''}`} tabIndex={-1}>
       {storageError && <p className="storage-warning" role="alert"><CircleAlert size={16} aria-hidden="true" />{storageError}</p>}
@@ -131,7 +146,6 @@ function App() {
       {route.section === 'itinerary' && !route.universal && !route.palace && !route.citywalk &&
         <Itinerary day={selectedDay} detailId={route.detailId} onDay={openDay} today={local.date} time={local.time} state={state} update={setState} />}
       {route.section === 'places' && <Places />}
-      {route.section === 'budget' && <Budget expenses={state.expenses} onChange={change => setState(previous => ({ ...previous, expenses: change(previous.expenses) }))} today={local.date} />}
       {route.section === 'checklist' && <Checklist park={state.park} values={state.checklist} onToggle={id => setState(previous => ({
         ...previous, checklist: { ...previous.checklist, [id]: !previous.checklist[id] },
       }))} onReset={reset} />}

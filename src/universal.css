@@ -744,3 +744,20 @@ body:has(.park-sheet[open]) {
 .park .park-hero button:focus-visible {
   outline-color: var(--night);
 }
+
+.park nav button[aria-current] { color: var(--accent); box-shadow: inset 0 -2px currentColor; font-weight: 700; }
+.park .park-row[data-status="已体验"] > :is(svg, span), .park-row[data-status="已体验"] small span { color: var(--green); }
+.park-row[data-status] small span { font-weight: 650; color: var(--accent); }
+.park .park-row small { margin-top: 3px; line-height: 1.5; }
+.park-core .park-row { padding-block: 13px; }
+.park .park-row > svg { color: var(--muted); }
+.park .park-sheet header { border-bottom: 1px solid var(--line); margin-bottom: 14px; z-index: 1; }
+.park .park-sheet h2 { line-height: 1.3; text-wrap: balance; }
+@media (hover: none) {
+  .park button.park-row:hover, .park nav button:hover { background: none; }
+}
+.park nav button { border-radius: 0; transition-property: color, background-color; }
+.park nav button[aria-current] { background: #923f3609; }
+@media (max-width: 760px) {
+  .park .park-filters .park-select select, .park .park-select select { font-size: 16px; }
+}

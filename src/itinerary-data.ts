@@ -42,7 +42,6 @@ export interface ItineraryDay {
   timelineNote: string
   sections: DaySection[]
   notes: string[]
-  budgetNote?: string
 }
 
 function mealTimeline(restaurantId: RestaurantId, title: string): TimelineEntry {
@@ -97,7 +96,6 @@ export const itinerary: ItineraryDay[] = [
       '根据列车实际到站时间及餐厅排队情况决定是否切换备选。',
       '晚餐后直接回酒店休息，当晚不安排跨年活动、其他景点或前往通州老城区觅食。',
     ],
-    budgetNote: '两人当日餐饮与北京市内交通预算。高铁和酒店见总预算。',
   },
   {
     id: 'day-02',
@@ -238,7 +236,6 @@ export const itinerary: ItineraryDay[] = [
       '用餐后取行李，15:15 左右出发前往北京南站。',
       '游览以预留足够返程时间为准。',
     ],
-    budgetNote: `如可使用 ¥${diningCredit} 餐饮额度，实际支出相应减少。`,
   },
 ]
 

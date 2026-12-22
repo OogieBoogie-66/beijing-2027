@@ -8,7 +8,7 @@ import { placeById } from './places-data'
 import { PlaceMapLink } from './places'
 import { beijingTime, shanghaiTimestamp, type TripState } from './state'
 import { currentPlan, timelineTime } from './timeline-time'
-import { checklistItems, featuredMeals, hotels, isFeaturedRestaurant, money, moneyRange, totalBudget, trains, travelPrinciples, trip } from './trip-data'
+import { checklistItems, featuredMeals, hotels, isFeaturedRestaurant, money, trains, travelPrinciples, trip } from './trip-data'
 import { Disclosure, Kicker } from './ui'
 import './overview.css'
 
@@ -271,10 +271,6 @@ function Dining() {
 function Planning({ done }: { done: number }) {
   return <div className="editorial-planning site-container" id="editorial-planning">
     <div className="editorial-planning-links">
-      <a href="#budget">
-        <span>旅行预算 <ArrowUpRight size={18} aria-hidden="true" /></span>
-        <strong>¥{moneyRange(totalBudget.min, totalBudget.max)}</strong>
-      </a>
       <a href="#checklist">
         <span>出发准备 <ArrowUpRight size={18} aria-hidden="true" /></span>
         <strong>{done} / {checklistItems.length} <small>项已完成</small></strong>

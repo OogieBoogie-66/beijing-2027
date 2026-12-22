@@ -6,9 +6,9 @@ import { duckPhoto, hotpotPhoto, huaiyangPhoto } from './editorial-food-media'
 import { itinerary, restaurantAlternatives } from './itinerary-data'
 import { PlaceActions, PlaceMapLink } from './places'
 import { placeById } from './places-data'
-import { syncDiningExpense, type TripState } from './state'
+import type { TripState } from './state'
 import { timelineTime } from './timeline-time'
-import { budgetLines, checklistItems, diningCredit, diningOverview, featuredMeals, money, moneyRange, sumBudget } from './trip-data'
+import { checklistItems, diningCredit, diningOverview, featuredMeals, money, moneyRange } from './trip-data'
 import { CheckRow, Disclosure, Kicker } from './ui'
 import './dining-guide.css'
 
@@ -18,7 +18,6 @@ type DiningMode = 'visit' | 'reading'
 
 const chapterPhotos = { 'yaer-li': hotpotPhoto, 'yuhuatai': huaiyangPhoto, 'made-in-china': duckPhoto } satisfies Record<RestaurantId, DiningPhoto | undefined>
 const diningChecklistIds = ['hotpot', 'yuhuatai', 'roast-duck', 'duck-reserve', 'credit']
-const diningBudget = sumBudget(budgetLines.filter(line => line.category === 'food'))
 
 function MealPhoto({ photo, className = '', priority = false }: {
   photo: DiningPhoto | undefined; className?: string; priority?: boolean
@@ -79,21 +78,6 @@ function DiningSchedule() {
   </section>
 }
 
-function DiningBudget({ expenses }: { expenses: TripState['expenses'] }) {
-  const foodExpenses = expenses.filter(expense => expense.category === 'food')
-  const actual = foodExpenses.reduce((total, expense) => total + Math.round(expense.amount * 100), 0) / 100
-  return <section className="dining-budget-summary" aria-labelledby="dining-budget-title">
-    <Kicker>Dining budget</Kicker>
-    <h2 id="dining-budget-title">餐饮预算</h2>
-    <dl>
-      <div><dt>两人 · 抵扣前</dt><dd>¥{moneyRange(diningBudget.min, diningBudget.max)}</dd></div>
-      <div><dt>已记餐饮支出 <span>{foodExpenses.length} 笔</span></dt><dd>¥{money(actual)}</dd></div>
-    </dl>
-    <p>东方君悦 ¥{money(diningCredit)} 餐饮额度的适用条件待确认。</p>
-    <a href="#budget" className="dining-text-link">查看旅行预算 <ArrowRight size={16} aria-hidden="true" /></a>
-  </section>
-}
-
 function DiningPreparation({ checked, update }: { checked: TripState['checklist']; update: UpdateTrip }) {
   const items = checklistItems.filter(item => diningChecklistIds.includes(item.id))
   return <section className="dining-preparation" aria-labelledby="dining-preparation-title">
@@ -130,13 +114,12 @@ function DiningHome({ state, update }: { state: TripState; update: UpdateTrip })
     </section>
     <div className="dining-home-tools">
       <DiningSchedule />
-      <DiningBudget expenses={state.expenses} />
       <DiningPreparation checked={state.checklist} update={update} />
     </div>
   </>
 }
 
-function budgetLabel(restaurant: RestaurantProfile) {
+function priceLabel(restaurant: RestaurantProfile) {
   const { min, max } = featuredMeals[restaurant.id]
   return `¥${moneyRange(min, max)}`
 }
@@ -185,7 +168,7 @@ function DiningVisit({ restaurant, state, update }: { restaurant: RestaurantProf
           <span>预计用餐至 {end}</span>
         </div>
         <div>
-          <span>两人预算</span><strong>{budgetLabel(restaurant)}</strong>
+          <span>两人参考价</span><strong>{priceLabel(restaurant)}</strong>
           {restaurant.id === 'made-in-china' && <span>¥{money(diningCredit)} 额度待确认</span>}
         </div>
       </div>
@@ -209,11 +192,10 @@ function DiningVisit({ restaurant, state, update }: { restaurant: RestaurantProf
         <DiningSources restaurant={restaurant} />
       </div>
     </section>
-    <DiningOrder restaurant={restaurant} selection={state.dining[restaurant.id]} expenses={state.expenses}
+    <DiningOrder restaurant={restaurant} selection={state.dining[restaurant.id]}
       onChange={change => update(previous => ({
         ...previous, dining: { ...previous.dining, [restaurant.id]: change(previous.dining[restaurant.id]) },
-      }))}
-      onSync={payment => update(previous => syncDiningExpense(previous, restaurant.id, payment))} />
+      }))} />
   </div>
 }
 
