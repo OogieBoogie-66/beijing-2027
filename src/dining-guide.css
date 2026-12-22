@@ -840,3 +840,29 @@
 .meal-index a { display: grid; grid-template-columns: 4.5em 1fr auto; align-items: center; min-height: 52px; border-top: 1px solid var(--dining-line); font-size: 16px; font-weight: 600; }
 .meal-index time { font: 550 14px var(--number); color: var(--dining-accent); font-variant-numeric: tabular-nums; }
 .meal-index a:hover { color: var(--dining-accent); }
+
+@media (max-width: 760px) {
+  .dining-cover .dining-cover-type, .dining-home-tools .kicker, .dining-reading-dishes > .kicker, .dining-order-heading .kicker, .dining-detail-title .dining-stamp > span[lang] { display: none; }
+  .dining-cover { margin-top: 0; border-top: 0; padding-top: 14px; }
+  .dining-detail-title .dining-stamp { font-size: 12px; }
+  .dining-service-address > p > span { display: block; text-wrap: balance; }
+  .dining-service-address .address-divider { display: none; }
+  .dining-service-start > div span { font-size: 12px; }
+  .dining-service-list > div:last-child { border-bottom: none; }
+  .dining-service-list:has(+ .dining-service-urgent) { margin-block: 0 6px; }
+  .dining-visit .dining-service-address { padding-top: 12px; }
+  .dining-service-list > div { gap: 12px; }
+  .dining-cover h1, .dining-detail-title h1 { font-size: 34px; line-height: 1.2; }
+  .dining-cover-copy > p:last-of-type { font-size: 15px; line-height: 1.7; }
+  .dining-cover .meal-index a { min-height: 55px; font-size: 17px; border-top-color: var(--line); }
+  .dining-detail-title { padding-block: 12px 18px; }
+  .dining-mode-select { border-top: 0; margin-bottom: 18px; }
+  .dining-visit { gap: 36px; }
+  .dining-visit .dining-service, .dining-visit .dining-order { padding: 0; border: 0; background: none; }
+  .dining-service-list dd, .dining-service-address, .dining-service-urgent p:last-child { font-size: 15px; line-height: 1.7; }
+  .dining-service-list dt, .dining-order-heading > p { font-size: 13px; }
+  .dining-service-list > div { padding-block: 12px; }
+  .dining-service-urgent { padding: 10px 14px; }
+  .dining-order-heading h2 { font-size: 25px; }
+  .dining-order-heading { margin-bottom: 18px; }
+}

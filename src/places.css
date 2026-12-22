@@ -280,3 +280,16 @@
   .places-filters button { padding-inline: 5px; gap: 4px; }
   .places-category { margin-top: 12px; }
 }
+
+@media (max-width: 760px) {
+  .places-heading { border-bottom: 0; }
+  .places-map-note { font-size: 12px; }
+  .places-filters button { font-size: 14px; }
+  .places-filters button svg { display: none; }
+  .places-filters button[aria-pressed=true] { padding-inline: 12px; }
+  .places-filters { margin-top: 4px; }
+  .place-entry-name { font-size: 16px; font-weight: 600; }
+  .place-entry-meta { gap: 9px; margin-top: 3px; }
+  .place-entry { border-color: #d7dedfa6; }
+  .place-entry-summary { padding-block: 12px; }
+}

@@ -45,7 +45,7 @@ function Nav({ section, mobile }: { section: PageId; mobile?: boolean }) {
     {navigation.map(({ id, text, icon: Icon }) => <a key={id} href={`#${id}`} onClick={() => {
       if (location.hash === '#' + id) window.scrollTo(0, 0)
     }} aria-current={section === id ? 'page' : undefined}>
-      {mobile && <span className="mobile-nav-icon"><Icon size={19} strokeWidth={section === id ? 2.2 : 1.65} aria-hidden="true" /></span>}
+      {mobile && <span className="mobile-nav-icon"><Icon size={21} strokeWidth={section === id ? 2 : 1.55} aria-hidden="true" /></span>}
       <span>{text}</span>
     </a>)}
   </nav>

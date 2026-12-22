@@ -173,7 +173,9 @@ function DiningVisit({ restaurant, state, update }: { restaurant: RestaurantProf
         </div>
       </div>
       <div className="dining-service-address">
-        <p>{place?.address ?? '地址待核实，可按店名导航'}</p>
+        <p>{place?.address?.split(' · ').map((line, index) => (
+          <span key={line}>{index > 0 && <span className="address-divider"> · </span>}{line}</span>
+        )) ?? '地址待核实，可按店名导航'}</p>
         {place && <PlaceActions place={place} />}
       </div>
       <dl className="dining-service-list">

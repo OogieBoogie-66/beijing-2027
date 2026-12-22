@@ -202,3 +202,16 @@
 .palace-stop-header { background: var(--night); color: white; padding: clamp(15px, 3vw, 28px); }
 .palace-stop-header :is(.kicker, .kicker span, .palace-stop-progress, .palace-stop-summary, .palace-stop-meta span) { color: #e4edf0; }
 .palace-stop-header h2 { color: white; }
+
+@media (max-width: 760px) {
+  .palace-guide-title h1 { font-size: 31px; margin: 8px 0; }
+  .palace-mode { border-top: 0; }
+  .palace-guide-title > p, .palace-guide-title > p span { font-size: 12px; }
+  .palace-guide-title { flex-wrap: wrap; gap: 4px 14px; }
+  .palace-stop-header .kicker { font-size: 12px; letter-spacing: .06em; }
+  .palace-stop-header { padding: 18px; border: 0; }
+  .palace-stop-header h2 { font-size: 34px; margin-block: 8px; }
+  .palace-reading-intro .kicker { display: none; }
+  .palace-reading-intro h2 { font-size: 32px; margin: 10px 0 12px; }
+  .palace-reading-intro p:not(.kicker) { font-size: 15px; line-height: 1.75; }
+}

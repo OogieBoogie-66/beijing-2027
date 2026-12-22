@@ -483,9 +483,9 @@ body:has(.park-sheet[open]) {
 }
 @media (max-width: 760px) {
   .park-hero {
-    margin-inline: -18px;
+    margin-inline: calc(-1 * var(--gutter));
     min-height: clamp(296px, 49svh, 458px);
-    padding: 20px;
+    padding: 20px var(--gutter);
   }
   .park-hero::after {
     background: linear-gradient(0deg, #061725fa, #081725a8 44%, transparent 83%);
@@ -513,7 +513,7 @@ body:has(.park-sheet[open]) {
   }
   .park-sheet {
     margin: auto auto 0;
-    padding-inline: 16px;
+    padding-inline: var(--gutter);
     border-radius: 16px 16px 0 0;
   }
   .park-select select {

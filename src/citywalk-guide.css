@@ -213,3 +213,16 @@
 .citywalk-route-info { background: var(--walk-selection); padding: 10px 12px; }
 .citywalk-route-info > p span, .citywalk-choice-area { font-size: 13px; }
 .citywalk-header h1 { font-size: clamp(30px, 5vw, 56px); }
+
+@media (max-width: 760px) {
+  .citywalk-header h1 { font-size: clamp(26px, 7.6vw, 34px); margin: 8px 0 16px; }
+  .citywalk-picker { gap: 12px; }
+  .citywalk-choice-copy { padding: 10px 16px 10px 8px; gap: 5px; }
+  .citywalk-choice-area, .citywalk-choice-label, .citywalk-choice-label small { font-size: 12px; }
+  .citywalk-choice button img { height: clamp(72px, 22vw, 124px); }
+  .citywalk-mode-bar { margin-top: 14px; }
+  .citywalk-route-info > p { margin: 0; }
+  .citywalk-field-guide { padding-top: 20px; }
+  .citywalk-current h2 { font-size: 32px; }
+  .citywalk-reading-lead p[lang] { display: none; }
+}

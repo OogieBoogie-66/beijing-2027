@@ -152,9 +152,9 @@
   color: var(--dining-accent, var(--accent));
 }
 
-.dining-order-controls button:hover:not(:disabled),
-.dining-order-add summary:hover {
-  background: #efe7dc;
+@media (hover: hover) {
+  .dining-order-controls button:hover:not(:disabled),
+  .dining-order-add summary:hover { background: #efe7dc; }
 }
 
 .dining-order-controls button:disabled {
@@ -378,4 +378,15 @@
     grid-template-columns: minmax(0, 1fr) minmax(240px, .43fr);
     gap: 20px;
   }
+}
+
+@media (max-width: 760px) {
+  .dining-order-plans button { padding: 8px 6px; gap: 4px; border-color: transparent; border-bottom-color: var(--line); }
+  .dining-order-plans button strong { text-wrap: balance; font-size: 14px; }
+  .dining-order-plans button span, .dining-order-dish :is(span, small), .dining-dish-price { font-size: 12px; }
+  .dining-order-plan-note, .dining-order-dish p { font-size: 14px; line-height: 1.65; }
+  .dining-order-row { padding-block: 16px; }
+  .dining-order-dish strong { font-size: 17px; line-height: 1.4; }
+  .dining-order-dish p { margin-top: 5px; }
+  .dining-order-controls button:active:not(:disabled) { background: var(--mist); }
 }

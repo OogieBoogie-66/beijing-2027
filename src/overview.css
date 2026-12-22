@@ -242,7 +242,7 @@
   .editorial-prologue-tools > div, .editorial-prologue-tools nav { gap: 0 10px; }
   .editorial-prologue-tools > div { min-height: 32px; }
   .editorial-prologue-tools nav a, .editorial-prologue-tools nav button { font-size: 12px; }
-  .editorial-chapter { margin-top: 42px; gap: 10px; }
+  .editorial-chapter { margin-top: 46px; gap: 16px; }
   .chapter-day-01, .chapter-day-03, .chapter-day-04 { grid-template-columns: 1fr; }
   .chapter-day-03 .editorial-photo, .chapter-day-03 .editorial-chapter-copy { grid-column: auto; grid-row: auto; }
   .chapter-day-02 { --photo-ratio: 1.68; background: var(--editorial-dark); }
@@ -267,7 +267,7 @@
   .editorial-planning-links strong { font-size: clamp(24px, 7.2vw, 53px); }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 540px) {
   .editorial-prologue-tools > div, .editorial-prologue-tools nav { width: 100%; justify-content: space-between; }
   .editorial-prologue-tools > div { min-height: 24px; }
   .editorial-prologue-tools { padding-top: 8px; }
@@ -295,19 +295,19 @@
 .winter-days a { display: grid; justify-items: center; gap: 6px; padding: 5px 0; font-size: clamp(13px, 1.4vw, 17px); }
 .winter-days a + a { border-left: 1px solid var(--line); }
 .winter-days time { color: var(--accent); font: 600 clamp(24px, 3vw, 42px)/1 var(--serif); font-variant-numeric: lining-nums; }
-.winter-days a:hover { background: var(--mist); }
+@media (hover: hover) { .winter-days a:hover { background: var(--mist); } }
 .stay-inclusion { margin: 16px 0 8px; color: var(--green); font-weight: 650; }
 .stay-times { padding: 0; margin: 12px 0; list-style: none; }
 .stay-times li { border-top: 1px solid var(--line); padding: 8px 0; }
 .stay-times time { display: block; font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
 .editorial-stay-copy > .place-action { min-height: 44px; }
 @media (max-width: 760px) {
-  .editorial-cover-type { padding-bottom: 42px; }
+  .editorial-cover-type { padding-inline: var(--gutter); }
   .editorial-cover-chinese { color: white; text-shadow: 0 1px 4px #132128; }
   .editorial-cover-facts { margin-top: 16px; }
   .editorial-cover-facts p { font-size: 12px; }
   .editorial-prologue-tools nav :is(a,button) { font-size: 14px; }
-  .editorial-stay-copy h3 { font-size: 27px; }
+  .editorial-stay-copy h3 { font-size: clamp(22px,6.2vw,28px); line-height: 1.32; letter-spacing: 0; }
   .editorial-stay-benefit { font-size: 15px; }
 }
 
@@ -323,4 +323,60 @@
   .editorial-cover-facts p { letter-spacing: .07em; }
   .editorial-tickets .rail-ticket { padding-inline: 0; background: none; }
   .editorial-ticket-route time { font-size: clamp(36px, 11.4vw, 60px); }
+}
+
+@media (max-width: 760px) {
+  .editorial-cover-type {
+    align-self: stretch;
+    grid-template-rows: auto auto 1fr;
+    align-content: start;
+    justify-content: stretch;
+    padding-block: clamp(16px, 3svh, 28px) 20px;
+    text-align: center;
+  }
+  .editorial-cover::after {
+    inset: 0;
+    background: linear-gradient(#f3f4f5b8, #eef0f240 29%, transparent 45%, transparent 60%, #081d2bf0);
+  }
+  .editorial-cover-chinese { color: var(--night); font: 600 14px/1.5 var(--sans); text-shadow: none; letter-spacing: .25em; }
+  .editorial-cover h1 { color: var(--night); letter-spacing: -.045em; font-size: min(19.5vw, 9svh, 98px); margin: 8px 0 0; }
+  .editorial-cover-facts { align-self: end; border: none; text-align: left; padding: 0; }
+  .editorial-cover-facts p + p { color: #edf0ea; margin-top: 4px; }
+  .editorial-cover-caption { right: var(--gutter); bottom: 21px; font-size: 11px; }
+  .editorial-prologue-tools { padding: 14px 0 5px; }
+  .editorial-prologue-tools .countdown { font-size: 13px; }
+  .editorial-prologue-tools > div span:first-child { font-size: 16px; }
+  .winter-days { grid-template-columns: 1fr 1fr; gap: 0 18px; margin: 10px 0 30px; }
+  .winter-days a { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; font-weight: 550; }
+  .winter-days a + a { border-left: 0; }
+  .winter-days a { font-variant-numeric: tabular-nums; }
+  .winter-days time { min-width: 2.25em; font-size: 22px; font-variant-numeric: tabular-nums lining-nums; }
+  .editorial-chapters-heading { border-top: 0; padding-top: 0; margin-bottom: 18px; }
+  .editorial-chapters-heading p, .editorial-chapter-meta > span { display: none; }
+  .editorial-chapter-copy { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 6px 16px; }
+  .editorial-chapter-meta { grid-column: 1; grid-row: 1 / 4; align-self: start; margin: 0; }
+  .editorial-chapter-meta time { font-size: 30px; color: var(--accent); letter-spacing: -.035em; }
+  .editorial-chapter-meta time small { display: block; margin: 6px 0 0; letter-spacing: .1em; font-size: 11px; }
+  .editorial-chapter-copy h3, .editorial-chapter-copy > p, .editorial-chapter-copy > a { grid-column: 2; justify-self: start; }
+  .editorial-chapter h3 { font-size: clamp(25px, 7.3vw, 36px); margin: 0; line-height: 1.22; letter-spacing: 0; }
+  .editorial-chapter-copy > p { font-size: 15px; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+  .editorial-chapter .editorial-link { border: 0; margin: 0; gap: 6px; font-size: 14px; }
+  .chapter-day-02 { margin-inline: calc(-1 * var(--gutter)); gap: 0; }
+  .chapter-day-02 .editorial-chapter-copy { padding: 22px var(--gutter) 18px; }
+  .chapter-day-02 .editorial-chapter-meta time { color: #edb699; }
+  .chapter-day-02 .editorial-photo figcaption { padding-inline: var(--gutter); }
+  .chapter-day-02 .editorial-chapter-copy > a { grid-column: 1; grid-row: 3; }
+  .chapter-day-02 .editorial-chapter-copy > .park-home-link { grid-column: 2; }
+  .chapter-day-02 .editorial-chapter-meta { grid-row: 1 / 3; }
+  .editorial-photo figcaption { font-size: 11px; padding-top: 8px; }
+  .editorial-stays h2, .editorial-rail-inner h2, .editorial-table h2, .editorial-chapters-heading h2 { font-size: 26px; }
+  .editorial-stay { gap: 8px; }
+  .editorial-stay + .editorial-stay { margin-top: 30px; }
+  .editorial-stay-date { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; font-size: 23px; }
+  .editorial-stay-date small { font-size: 12px; margin: 0; }
+  .editorial-stay-copy h3 { margin-top: 4px; }
+  .stay-inclusion { margin: 10px 0 6px; }
+  .editorial-stay-benefit { margin-top: 4px; }
+  .editorial-stay-copy .editorial-stay-benefit { text-wrap: balance; }
+  .stay-times li { grid-template-columns: 38% 1fr; padding-block: 10px; }
 }
