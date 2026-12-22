@@ -1,0 +1,418 @@
+.dining-order {
+  min-width: 0;
+  padding: 15px clamp(12px, 3vw, 32px) 20px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--dining-accent, var(--accent));
+  background: var(--surface);
+  container-type: inline-size;
+  scroll-margin-block-start: 12px;
+}
+
+.dining-order-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 7px 16px;
+  margin-bottom: 12px;
+}
+
+.dining-order-heading h2 {
+  margin-top: 4px;
+  font: 650 clamp(25px, 4vw, 36px)/1.1 var(--cn-serif);
+}
+
+.dining-order-heading > p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.dining-order-heading > p strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--dining-accent, var(--accent));
+  font: 700 clamp(20px, 3vw, 26px)/1.1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.dining-order-plans {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 5px;
+}
+
+.dining-order-plans button {
+  display: grid;
+  justify-items: start;
+  gap: 1px;
+  min-width: 0;
+  min-height: 46px;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  text-align: left;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.dining-order-plans button span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.dining-order-plans button strong {
+  font-size: 13px;
+}
+
+.dining-order-plans button[aria-pressed="true"] {
+  background: var(--dining-accent, var(--accent));
+  border-color: var(--dining-accent, var(--accent));
+  color: #fff9ee;
+}
+
+.dining-order-plans button[aria-pressed="true"] span {
+  color: inherit;
+}
+
+.dining-order-plan-note {
+  margin: 8px 0 11px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.dining-order-columns {
+  display: grid;
+  gap: 15px;
+}
+
+.dining-order-columns > * {
+  min-width: 0;
+}
+
+.dining-order-items, .dining-order-add ul {
+  list-style: none;
+  padding: 0;
+}
+
+.dining-order-row {
+  display: grid;
+  gap: 7px;
+  padding: 9px 0 11px;
+  border-top: 1px solid var(--line);
+}
+
+.dining-order-dish > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 7px;
+}
+
+.dining-order-dish strong {
+  font-size: 15px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.dining-order-dish span, .dining-order-dish small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.dining-order-dish p {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.dining-order-dish small {
+  display: block;
+  margin-top: 2px;
+}
+
+.dining-order-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 44px;
+  align-items: end;
+  gap: 3px 6px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.dining-order-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--dining-accent, var(--accent));
+}
+
+.dining-order-controls button:hover:not(:disabled),
+.dining-order-add summary:hover, .dining-sync summary:hover {
+  background: #efe7dc;
+}
+
+.dining-order-controls button:disabled {
+  color: var(--muted);
+  opacity: .48;
+  cursor: default;
+}
+
+.dining-quantity {
+  display: grid;
+  grid-template-columns: 44px 24px 44px;
+  align-items: center;
+  text-align: center;
+}
+
+.dining-quantity output {
+  font: 650 14px/1 var(--number);
+  font-variant-numeric: tabular-nums;
+}
+
+.dining-dish-price, .dining-bill-field {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.dining-dish-price input, .dining-bill-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 16px/1.3 var(--number);
+}
+
+.dining-dish-price input::placeholder, .dining-bill-field input::placeholder {
+  color: var(--muted);
+  font: 500 12px/1.3 var(--sans);
+}
+
+.dining-order-controls .dining-remove-dish {
+  border-color: transparent;
+}
+
+.dining-order [aria-invalid="true"] {
+  border-color: var(--accent);
+}
+
+.dining-order-error, .dining-order-tip {
+  color: var(--accent);
+  font-size: 12px;
+}
+
+.dining-order-controls .dining-order-error {
+  grid-column: 1 / -1;
+}
+
+.dining-order-empty, .dining-order-tip {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.dining-order-add summary, .dining-sync summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--dining-accent, var(--accent));
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+
+.dining-order-add summary::-webkit-details-marker,
+.dining-sync summary::-webkit-details-marker {
+  display: none;
+}
+
+.dining-order-add summary > svg:last-child, .dining-sync summary > svg:last-child {
+  margin-left: auto;
+}
+
+.dining-order-add[open] summary > svg:last-child, .dining-sync[open] summary > svg:last-child {
+  transform: rotate(180deg);
+}
+
+.dining-order-add {
+  border-block: 1px solid var(--line);
+}
+
+.dining-order-add li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+}
+
+.dining-order-add li small {
+  display: block;
+  color: var(--muted);
+}
+
+.dining-order-add li button {
+  flex: 0 0 auto;
+}
+
+.dining-custom-dish {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 4px 7px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+
+.dining-custom-dish .outline-button {
+  padding-inline: 8px;
+}
+
+.dining-custom-dish .dining-order-error {
+  grid-column: 1 / -1;
+}
+
+.dining-order-bill {
+  align-self: start;
+  padding: 11px 12px 5px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.dining-order-total {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dining-order-total > strong {
+  color: var(--dining-accent, var(--accent));
+  font: 700 clamp(22px, 3.5vw, 29px)/1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.dining-order-total p {
+  grid-column: 1 / -1;
+  line-height: 1.4;
+}
+
+.dining-order-credit {
+  min-width: 0;
+  margin: 11px 0;
+  padding: 0;
+  border: 0;
+}
+
+.dining-order-credit legend {
+  width: 100%;
+  padding: 7px 0 0;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.dining-credit-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.dining-credit-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--dining-accent, var(--accent));
+}
+
+.dining-order-credit p {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.dining-order-credit p strong, .dining-synced-amount strong {
+  color: var(--dining-accent, var(--accent));
+}
+
+.dining-sync {
+  margin-top: 9px;
+  border-top: 1px solid var(--line);
+}
+
+.dining-sync form {
+  display: grid;
+  gap: 7px;
+  padding: 0 0 7px;
+}
+
+.dining-sync form > p {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.dining-sync-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 13px;
+}
+
+.dining-sync-actions .text-link {
+  min-height: 44px;
+}
+
+.dining-synced-amount {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dining-synced-amount:not(:empty) {
+  padding-bottom: 7px;
+}
+
+@container (min-width: 540px) {
+  .dining-order-row {
+    grid-template-columns: minmax(0, 1fr) 258px;
+    align-items: center;
+    gap: 14px;
+  }
+}
+
+@container (max-width: 275px) {
+  .dining-order-plans button {
+    padding-inline: 4px;
+  }
+
+  .dining-order-plans button strong {
+    font-size: 12px;
+    text-wrap: balance;
+  }
+}
+
+@container (min-width: 840px) {
+  .dining-order-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, .43fr);
+    gap: 20px;
+  }
+}

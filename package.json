@@ -1,0 +1,24 @@
+{
+  "name": "beijing-2027",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/check-public.mjs",
+    "preview": "vite preview",
+    "build:private": "tsc --noEmit && vite build --mode private",
+    "package:upload": "npm run build && node scripts/package-upload.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "0.468.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3",
+    "vite": "7.3.7"
+  }
+}

@@ -1,0 +1,877 @@
+.dining-guide {
+  --dining-accent: #7c3935;
+  --dining-line: #d8cbbd;
+  --dining-cream: #f4eade;
+  --dining-dark: #302622;
+  --dining-cream-text: #f9eee1;
+  max-width: 1190px;
+  margin-inline: auto;
+}
+
+.dining-guide h1,
+.dining-guide h2,
+.dining-guide h3 {
+  font-family: var(--cn-serif);
+  letter-spacing: .015em;
+}
+
+.dining-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.dining-kicker {
+  color: var(--dining-accent);
+  font: 650 11px/1.4 var(--number);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.dining-text-link {
+  display: inline-flex;
+  width: fit-content;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--dining-accent);
+  font-size: 13px;
+  font-weight: 650;
+  text-align: left;
+}
+
+.dining-text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.dining-photo {
+  min-width: 0;
+  margin: 0;
+}
+
+.dining-photo img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+.dining-photo figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 13px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+  margin-top: 7px;
+}
+
+.dining-photo figcaption a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dining-cover {
+  display: grid;
+  grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 55px);
+  border-block: 1px solid var(--dining-line);
+  margin-top: clamp(24px, 5vw, 72px);
+  padding-block: clamp(18px, 3vw, 40px);
+}
+
+.dining-cover-copy {
+  padding-inline: clamp(0px, 2vw, 28px);
+}
+
+.dining-cover-type {
+  color: var(--dining-accent);
+  font: 650 clamp(52px, 8.25vw, 122px)/.79 var(--serif);
+  letter-spacing: -.058em;
+  white-space: nowrap;
+}
+
+.dining-cover h1 {
+  margin-block: clamp(20px, 3.6vw, 45px) 8px;
+  font-size: clamp(34px, 4.2vw, 66px);
+  line-height: 1.06;
+}
+
+.dining-cover h1 + p {
+  font-size: clamp(13px, 1.6vw, 17px);
+  color: var(--muted);
+  max-width: 24em;
+}
+
+.dining-cover-copy .dining-text-link {
+  margin-top: 14px;
+}
+
+.dining-cover-media img {
+  aspect-ratio: 1.28;
+  object-position: center 56%;
+}
+
+.dining-chapters {
+  margin-block: clamp(34px, 5.5vw, 85px) 0;
+}
+
+.dining-chapters > h2,
+.dining-home-tools h2 {
+  font-size: clamp(26px, 3.3vw, 42px);
+  line-height: 1.24;
+}
+
+.dining-chapters > h2 {
+  scroll-margin-block-start: 14px;
+}
+
+.dining-chapter {
+  display: grid;
+  align-items: center;
+  gap: clamp(14px, 4vw, 62px);
+  padding: clamp(18px, 3.4vw, 48px) clamp(0px, 3.4vw, 48px);
+  margin-top: clamp(13px, 2.2vw, 26px);
+}
+
+.dining-chapter + .dining-chapter {
+  margin-top: clamp(16px, 3vw, 40px);
+}
+
+.dining-chapter-copy {
+  min-width: 0;
+}
+
+.dining-stamp {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .05em;
+}
+
+.dining-stamp > span:first-child {
+  font: 700 11px/1.4 var(--number);
+  letter-spacing: .10em;
+  text-transform: uppercase;
+}
+
+.dining-stamp > time {
+  font-variant-numeric: tabular-nums;
+}
+
+.dining-chapter .dining-kicker {
+  margin-top: 17px;
+}
+
+.dining-chapter h3 {
+  margin: 2px 0 9px;
+  font-size: clamp(27px, 4.2vw, 61px);
+  line-height: 1.08;
+}
+
+.dining-chapter-name {
+  font-size: clamp(14px, 1.6vw, 20px);
+  font-weight: 650;
+}
+
+.dining-chapter-name span {
+  border-inline-start: 1px solid currentColor;
+  margin-inline-start: 6px;
+  padding-inline-start: 8px;
+  font-size: clamp(11px, 1.3vw, 14px);
+  font-weight: 400;
+}
+
+.dining-chapter-intro {
+  color: var(--muted);
+  line-height: 1.72;
+  margin-block: 10px 4px;
+  max-width: 32em;
+}
+
+.dining-chapter-yaer-li {
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  background: var(--dining-cream);
+}
+
+.dining-chapter-yaer-li img {
+  aspect-ratio: 1.75;
+  object-position: center 62%;
+}
+
+.dining-chapter-yuhuatai {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .97fr);
+  border-block: 1px solid var(--dining-line);
+  padding-block: clamp(24px, 5vw, 65px);
+}
+
+.dining-chapter-yuhuatai .dining-photo {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.dining-chapter-yuhuatai .dining-chapter-copy {
+  padding-left: clamp(0px, 3vw, 38px);
+}
+
+.dining-chapter-yuhuatai img {
+  aspect-ratio: 1.18;
+  object-position: 54% 58%;
+}
+
+.dining-chapter-made-in-china {
+  grid-template-columns: minmax(0, .73fr) minmax(0, 1.27fr);
+  background: var(--dining-dark);
+  color: var(--dining-cream-text);
+}
+
+.dining-chapter-made-in-china img {
+  aspect-ratio: 1.44;
+  object-position: 58% 58%;
+}
+
+.dining-chapter-made-in-china :is(.dining-text-link, .dining-kicker, .dining-stamp, .dining-chapter-intro, figcaption) {
+  color: #e7cbb1;
+}
+
+.dining-chapter-made-in-china :focus-visible {
+  outline-color: #efd5bc;
+}
+
+.dining-home-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .72fr);
+  gap: clamp(15px, 4vw, 56px);
+  margin-top: clamp(30px, 6vw, 83px);
+}
+
+.dining-home-tools section {
+  padding-top: 15px;
+  border-top: 1px solid var(--dining-line);
+}
+
+.dining-home-tools .kicker {
+  margin-bottom: 4px;
+}
+
+.dining-schedule {
+  grid-column: 1 / -1;
+}
+
+.dining-schedule table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-top: 13px;
+  font-size: clamp(12px, 1.5vw, 16px);
+}
+
+.dining-schedule th,
+.dining-schedule td {
+  padding: 5px 7px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--dining-line);
+  vertical-align: middle;
+}
+
+.dining-schedule tr > th:first-child {
+  width: min(20%, 112px);
+  padding-inline-start: 0;
+}
+
+.dining-schedule thead th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.dining-schedule tbody th {
+  color: var(--dining-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.dining-schedule a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--dining-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dining-budget-summary dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 17px 0 3px;
+}
+
+.dining-budget-summary dl > div {
+  padding-left: 11px;
+  border-left: 2px solid var(--dining-line);
+}
+
+.dining-budget-summary dt {
+  color: var(--muted);
+}
+
+.dining-budget-summary dt span {
+  display: block;
+  font-size: 11px;
+}
+
+.dining-budget-summary dd {
+  margin: 4px 0;
+  color: var(--dining-accent);
+  font: 700 clamp(22px, 3.8vw, 47px)/1 var(--serif);
+  font-variant-numeric: tabular-nums lining-nums;
+  overflow-wrap: anywhere;
+}
+
+.dining-budget-summary p:not(.kicker) {
+  margin-top: 9px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dining-preparation > div {
+  padding-block: 8px 3px;
+}
+
+.dining-preparation .check-row {
+  min-height: 44px;
+  border-bottom: 1px solid var(--dining-line);
+}
+
+.dining-preparation .check-label small {
+  display: block;
+}
+
+.dining-detail-yaer-li { --dining-accent: #783c2c; }
+.dining-detail-yuhuatai { --dining-accent: #4b634e; }
+.dining-detail-made-in-china { --dining-accent: #7c353d; }
+.dining-detail-yuhuatai .dining-service-urgent { background: #e8eee6; }
+.dining-detail-made-in-china .dining-service-urgent { background: #f4e6e6; }
+
+.dining-detail {
+  max-width: 1090px;
+  margin-inline: auto;
+}
+
+.dining-breadcrumb {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-block: 9px 6px;
+}
+
+.dining-detail-title {
+  padding-block: clamp(6px, 1.4vw, 20px) 14px;
+}
+
+.dining-detail-title h1 {
+  margin-top: 4px;
+  font-size: clamp(38px, 6.5vw, 83px);
+  line-height: 1.07;
+}
+
+.dining-detail-title > p:last-child {
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.dining-mode-select {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  border-block: 1px solid var(--dining-line);
+  margin-bottom: 17px;
+  scroll-margin-block-start: 10px;
+}
+
+.dining-mode-select > div {
+  display: flex;
+}
+
+.dining-mode-select > div > button {
+  min-height: 46px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 0 clamp(12px, 3vw, 35px);
+  color: var(--muted);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.dining-mode-select > div > button[aria-pressed="true"] {
+  color: var(--dining-accent);
+  border-bottom-color: var(--dining-accent);
+  background: var(--surface);
+}
+
+.dining-visit {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  align-items: start;
+  gap: clamp(20px, 4vw, 55px);
+}
+
+.dining-service {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 23px);
+  background: var(--surface);
+  border-top: 2px solid var(--dining-accent);
+}
+
+.dining-service-start {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 7px;
+}
+
+.dining-service-start > div {
+  display: grid;
+  gap: 2px;
+  align-content: start;
+}
+
+.dining-service-start > div + div {
+  border-left: 1px solid var(--dining-line);
+  padding-left: 10px;
+}
+
+.dining-service-start span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dining-service-start strong {
+  font: 700 clamp(27px, 3.6vw, 46px)/1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--dining-accent);
+}
+
+.dining-service-start > div:nth-child(2) strong {
+  font-size: clamp(25px, 2.7vw, 37px);
+  white-space: nowrap;
+}
+
+.dining-service-address {
+  border-top: 1px solid var(--dining-line);
+  padding-top: 6px;
+  margin: 3px 0 6px;
+  font-size: 13px;
+}
+
+.dining-service-address .place-actions {
+  gap: 3px 9px;
+}
+
+.dining-service-address .place-actions > a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dining-service-urgent {
+  padding: 9px 12px;
+  border-left: 2px solid var(--dining-accent);
+  background: var(--dining-cream);
+}
+
+.dining-service-urgent p:last-child {
+  margin-top: 4px;
+  line-height: 1.55;
+  font-weight: 550;
+}
+
+.dining-service-list {
+  margin-block: 9px;
+}
+
+.dining-service-list > div {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 9px;
+  padding-block: 6px;
+  border-bottom: 1px solid var(--dining-line);
+}
+
+.dining-service-list > div:has(.dining-phone) {
+  padding-block: 0;
+}
+
+.dining-service-list dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dining-service-list dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.dining-service-list dd strong {
+  color: var(--dining-accent);
+}
+
+.dining-service-list dd small {
+  display: block;
+  color: var(--muted);
+}
+
+.dining-service .place-action {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.dining-visit-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.dining-service-details {
+  margin-top: 12px;
+}
+
+.dining-service-details summary {
+  min-height: 44px;
+}
+
+.dining-alternatives {
+  margin-top: 5px;
+  padding: 0;
+  list-style: none;
+}
+
+.dining-alternatives li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 5px;
+  border-bottom: 1px solid var(--dining-line);
+}
+
+.dining-alternatives li span {
+  margin-left: 8px;
+  color: var(--dining-accent);
+  font-weight: 650;
+}
+
+.dining-alternatives li p {
+  margin-top: 2px;
+}
+
+.dining-source-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#dining-order {
+  min-width: 0;
+  scroll-margin-block-start: 12px;
+}
+
+.dining-reading {
+  max-width: 1000px;
+}
+
+.dining-reading-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .81fr) minmax(0, 1.19fr);
+  align-items: center;
+  padding: clamp(12px, 3vw, 40px);
+  gap: clamp(13px, 4vw, 66px);
+  background: var(--dining-cream);
+}
+
+.dining-detail-yuhuatai .dining-reading-hero {
+  background: var(--surface);
+  border-block: 1px solid var(--dining-line);
+}
+
+.dining-detail-made-in-china .dining-reading-hero {
+  background: var(--dining-dark);
+  color: var(--dining-cream-text);
+}
+
+.dining-detail-made-in-china .dining-reading-hero :is(.kicker, figcaption) {
+  color: #e7cbb1;
+}
+
+.dining-detail-made-in-china .dining-reading-hero :focus-visible {
+  outline-color: #efd5bc;
+}
+
+.dining-reading-hero h2 {
+  font-size: clamp(31px, 5.2vw, 67px);
+  line-height: 1.15;
+  margin-block: 4px 8px;
+}
+
+.dining-reading-hero p:not(.kicker) {
+  max-width: 31em;
+  line-height: 1.75;
+}
+
+.dining-reading-hero img {
+  aspect-ratio: 1.42;
+  object-position: center 57%;
+}
+
+.dining-detail-yuhuatai .dining-reading-hero img {
+  aspect-ratio: 1.28;
+  object-position: center 61%;
+}
+
+.dining-topics {
+  margin-block: clamp(20px, 5vw, 63px);
+}
+
+.dining-topics article {
+  display: grid;
+  grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr);
+  gap: clamp(5px, 2.5vw, 35px);
+  padding: clamp(14px, 2.9vw, 34px) 0;
+  border-top: 1px solid var(--dining-line);
+}
+
+.dining-topics h3 {
+  font-size: clamp(19px, 2.5vw, 31px);
+  color: var(--dining-accent);
+  line-height: 1.34;
+}
+
+.dining-topics p + p {
+  margin-top: 8px;
+}
+
+.dining-topics p {
+  font-size: clamp(14px, 1.65vw, 16px);
+  line-height: 1.83;
+}
+
+.dining-technique-photo {
+  grid-column: 2;
+}
+
+.dining-technique-photo img {
+  aspect-ratio: 1.7;
+  object-position: center 52%;
+}
+
+.dining-reading-dishes {
+  padding-top: 15px;
+  border-top: 1px solid var(--dining-line);
+  margin-bottom: 20px;
+}
+
+.dining-reading-dishes h2 {
+  font-size: clamp(25px, 3.2vw, 42px);
+}
+
+.dining-reading-dishes > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 25px;
+  margin-top: 9px;
+}
+
+.dining-reading-dishes article {
+  min-width: 0;
+  padding: 13px 0;
+  border-top: 1px solid var(--dining-line);
+}
+
+.dining-reading-dishes h3 {
+  margin-block: 2px 3px;
+  font-size: clamp(17px, 2.1vw, 23px);
+}
+
+.dining-reading-dishes dl {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.dining-reading-dishes dl > div {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 7px;
+}
+
+.dining-reading-dishes dd {
+  margin: 0;
+}
+
+.dining-dish-category {
+  color: var(--dining-accent);
+  font-size: 11px;
+}
+
+.dining-back-to-visit {
+  margin-top: 8px;
+}
+
+@media (max-width: 760px) {
+  .dining-cover {
+    grid-template-columns: 1fr;
+    padding: 16px 0 9px;
+    gap: 9px;
+  }
+
+  .dining-cover-copy {
+    padding-inline: 0;
+  }
+
+  .dining-cover-type {
+    font-size: clamp(63px, 17vw, 103px);
+  }
+
+  .dining-cover h1 {
+    margin-block: 17px 5px;
+  }
+
+  .dining-cover-copy .dining-text-link {
+    margin-top: 2px;
+  }
+
+  .dining-cover-media img {
+    aspect-ratio: 1.38;
+  }
+
+  .dining-chapter {
+    padding: 15px 12px;
+  }
+
+  .dining-chapter-yaer-li,
+  .dining-chapter-made-in-china,
+  .dining-reading-hero,
+  .dining-visit {
+    grid-template-columns: 1fr;
+  }
+
+  .dining-chapter-yuhuatai {
+    padding-inline: 0;
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    gap: 11px;
+  }
+
+  .dining-chapter-yuhuatai .dining-chapter-copy {
+    padding: 0;
+  }
+
+  .dining-chapter-yuhuatai .dining-stamp {
+    gap: 2px 7px;
+  }
+
+  .dining-chapter-yuhuatai img {
+    aspect-ratio: .92;
+  }
+
+  .dining-chapter-yuhuatai .dining-kicker {
+    margin-top: 10px;
+  }
+
+  .dining-chapter-yuhuatai .dining-chapter-name span {
+    display: block;
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .dining-chapter-made-in-china .dining-photo {
+    grid-row: 1;
+  }
+
+  .dining-chapter-copy .dining-kicker {
+    margin-top: 9px;
+  }
+
+  .dining-home-tools {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .dining-breadcrumb {
+    margin-block: 2px 0;
+  }
+
+  .dining-detail-title {
+    padding-bottom: 11px;
+  }
+
+  .dining-mode-select {
+    margin-bottom: 12px;
+  }
+
+  .dining-service {
+    padding: 10px 12px;
+  }
+
+  .dining-topics article {
+    grid-template-columns: 1fr;
+  }
+
+  .dining-technique-photo {
+    grid-column: 1;
+    margin-top: 7px;
+  }
+}
+
+@media (max-width: 420px) {
+  .dining-cover-type {
+    font-size: clamp(56px, 16vw, 72px);
+  }
+
+  .dining-home-tools section {
+    padding-top: 10px;
+  }
+
+  .dining-schedule th,
+  .dining-schedule td {
+    padding-inline: 4px;
+  }
+
+  .dining-reading-dishes > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 350px) {
+  .dining-chapter-yuhuatai .dining-chapter-intro {
+    font-size: 13px;
+  }
+
+  .dining-photo figcaption {
+    font-size: 9px;
+  }
+}
+
+.dining-cover .dining-cover-type { font: 650 12px/1.4 var(--sans); letter-spacing: .18em; }
+.dining-cover h1 { margin-top: 10px; font-size: clamp(38px, 5vw, 68px); }
+.meal-index { display: grid; margin-top: 20px; }
+.meal-index a { display: grid; grid-template-columns: 4.5em 1fr auto; align-items: center; min-height: 52px; border-top: 1px solid var(--dining-line); font-size: 16px; font-weight: 600; }
+.meal-index time { font: 550 14px var(--number); color: var(--dining-accent); font-variant-numeric: tabular-nums; }
+.meal-index a:hover { color: var(--dining-accent); }

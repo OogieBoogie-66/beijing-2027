@@ -1,0 +1,746 @@
+.park-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 410px;
+  margin-top: 14px;
+  background: var(--night);
+  color: white;
+  padding: 12px 16px;
+  font-weight: 600;
+}
+.park-entry small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: #dae6eb;
+}
+.park-home-link {
+  margin-left: 18px;
+}
+.park {
+  --film: #112632;
+  --gold: #ffd69b;
+  max-width: 1090px;
+  margin: auto;
+  font-size: 15px;
+  line-height: 1.72;
+}
+.park :where(button, select, input:not([type='checkbox'])) {
+  color: inherit;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 5px;
+  min-height: 44px;
+  padding: 6px 12px;
+  min-width: 0;
+}
+.park button {
+  min-width: 44px;
+  font-weight: 550;
+}
+.park :is(button, a) {
+  touch-action: manipulation;
+}
+.park a,
+.park .park-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.park .park-link {
+  border: none;
+  background: none;
+  padding: 0;
+  margin-right: 18px;
+}
+.park small,
+.park .park-meta,
+.park .park-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+.park h2 {
+  font: 600 clamp(26px, 3vw, 39px) / 1.25 var(--cn-serif);
+}
+.park h3 {
+  font-size: 19px;
+  line-height: 1.4;
+}
+.park p {
+  margin: 9px 0;
+  text-wrap: pretty;
+}
+.park-top,
+.park-heading,
+.park-hours,
+.park-filters,
+.park-undo,
+.ride-rank,
+.park-sheet header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+}
+.park-top {
+  padding-block: 6px;
+}
+.park-hero {
+  isolation: isolate;
+  position: relative;
+  background: var(--film);
+  color: white;
+  min-height: clamp(390px, 38vw, 530px);
+  display: flex;
+  align-items: end;
+  padding: clamp(24px, 4vw, 60px);
+}
+.park-hero picture,
+.park-hero img,
+.park-hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+  z-index: -2;
+}
+.park-hero::after {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(75deg, #081820f5, #091720aa 34%, transparent 76%);
+}
+.park-hero p {
+  color: var(--gold);
+  font: 600 12px/1.45 var(--number);
+  letter-spacing: 0.11em;
+}
+.park-hero h1 {
+  font: 600 clamp(66px, 8.3vw, 116px) / 0.98 var(--serif);
+  letter-spacing: -0.04em;
+}
+.park-hero h2 {
+  margin: 4px 0;
+  font-size: clamp(23px, 3vw, 36px);
+  letter-spacing: 0.05em;
+}
+.park-hero em {
+  font: italic 500 24px/1.3 var(--serif);
+  color: #f7e6ce;
+}
+.park-hero button {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 20px;
+  background: #fff5e3;
+  color: var(--film);
+  border: 0;
+  padding-inline: 17px;
+}
+.park nav {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.park nav button,
+.park .park-filters button,
+.park .park-hours button,
+.park .park-undo button,
+.park .park-sheet header button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 14px;
+}
+.park nav button {
+  min-height: 52px;
+  color: var(--ink);
+}
+.park nav button:hover,
+.park button.park-row:hover {
+  background: var(--mist);
+}
+.park > section {
+  padding-block: clamp(25px, 4vw, 48px);
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 52px;
+  outline: none;
+}
+.park > section:not(#park-worlds) {
+  max-width: 810px;
+  margin-inline: auto;
+}
+.park .park-hours {
+  margin: 7px 0 17px;
+  border-block: 1px solid var(--line);
+}
+.park-hours a,
+.park .park-hours button {
+  color: var(--muted);
+  font-size: 13px;
+}
+.park-select {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.park-select select {
+  flex: 1;
+  width: 0;
+  font-weight: 450;
+  font-size: 16px;
+  text-overflow: ellipsis;
+}
+.park-choices,
+.ride-status {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 12px;
+  gap: 5px;
+}
+.park-choices button,
+.ride-status button {
+  padding-inline: 2px;
+  font-size: 14px;
+}
+.park button[aria-pressed='true'],
+.park .park-primary {
+  background: var(--night);
+  border-color: var(--night);
+  color: white;
+}
+.park-filters > label:first-child {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  gap: 6px;
+  font-size: 14px;
+}
+.park-filters input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: var(--night);
+}
+.park-callout,
+.park-undo {
+  background: var(--mist);
+  padding: 8px 12px;
+}
+.park-picks article {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.park-picks article:first-child {
+  background: var(--film);
+  color: white;
+  padding: 4px 16px;
+  border-radius: 7px;
+}
+.park-picks article:first-child small {
+  color: var(--gold);
+}
+.park .park-pick,
+.park .park-done {
+  border: 0;
+  background: none;
+  padding: 14px 0;
+  text-align: left;
+}
+.park .park-pick {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  font-weight: 400;
+}
+.park-pick strong {
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.4;
+}
+.park-pick span {
+  font-size: 14px;
+}
+.park .park-done {
+  display: grid;
+  justify-items: center;
+  font-size: 13px;
+  margin-left: 8px;
+}
+.park .park-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 13px 0;
+  text-align: left;
+  background: none;
+  border: none;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+}
+.park-row b {
+  font: 700 25px/1 var(--serif);
+  color: var(--accent);
+  text-align: center;
+}
+.park-row small {
+  display: block;
+  font-weight: 400;
+}
+.park-plan {
+  list-style: decimal-leading-zero;
+  padding-left: 31px;
+}
+.park-plan li {
+  margin-bottom: 15px;
+  padding-left: 5px;
+}
+.park-plan b {
+  display: block;
+}
+.park-plan li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+.park table {
+  width: 100%;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.park summary {
+  font-size: 16px;
+  min-height: 54px;
+}
+.park summary small {
+  font-size: 13px;
+}
+.park-worlds article {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 5%;
+  align-items: center;
+  margin-top: 36px;
+}
+.park-worlds article:nth-child(even) {
+  grid-template-columns: 1fr 1.1fr;
+}
+.park-worlds article:nth-child(even) figure {
+  order: 1;
+}
+.park-worlds h3 {
+  font: 600 clamp(23px, 3vw, 34px) / 1.25 var(--cn-serif);
+  margin-top: 7px;
+}
+.park figure {
+  margin: 0;
+  min-width: 0;
+}
+.park figure img {
+  width: 100%;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+}
+.park figcaption,
+.park figcaption a {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  min-height: 0;
+}
+.park figcaption a {
+  text-decoration: underline;
+}
+.park-depart {
+  background: var(--film);
+  color: white;
+  padding: clamp(18px, 3vw, 34px);
+  margin-top: 20px;
+}
+.park-depart h3 {
+  margin: 10px 0;
+  font-size: 24px;
+  color: var(--gold);
+}
+.park-depart > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #ffffff50;
+  padding: 12px 0;
+  font-size: 13px;
+}
+.park-depart strong {
+  display: block;
+  font-size: 15px;
+}
+.park-depart a {
+  color: var(--gold);
+  min-width: 50px;
+}
+.park-times {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.park-times label {
+  flex: 1;
+  min-width: 116px;
+  font-size: 14px;
+}
+.park-times input {
+  width: 100%;
+  display: block;
+}
+.park .check-row {
+  border-top: 1px solid var(--line);
+}
+body:has(.park-sheet[open]) {
+  overflow: hidden;
+}
+.park-sheet {
+  width: min(550px, 100%);
+  max-width: 100%;
+  max-height: 88dvh;
+  padding: 0 22px max(22px, env(safe-area-inset-bottom));
+  background: var(--paper);
+  color: var(--ink);
+  border: 0;
+  border-radius: 14px;
+  overscroll-behavior: contain;
+}
+.park-sheet::backdrop {
+  background: #0a1b29a8;
+}
+.park-sheet header {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  font-size: 14px;
+  color: var(--muted);
+  padding-block: 6px;
+}
+.park-sheet h2 {
+  font-size: 28px;
+}
+.ride-status {
+  grid-template-columns: repeat(4, 1fr);
+}
+.park-wait {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  margin: 12px 0;
+}
+.park-wait label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.park-wait input {
+  width: 0;
+  flex: 1;
+  font-size: 16px;
+}
+.park-wait small {
+  grid-column: 1/-1;
+}
+.park-safety {
+  background: var(--mist);
+  padding: 15px;
+  margin: 14px 0;
+}
+.park-safety a {
+  margin-right: 14px;
+}
+.ride-rank select {
+  min-width: 76px;
+  font-size: 16px;
+}
+.park-sheet > button {
+  width: 100%;
+  margin-top: 14px;
+}
+@media (max-width: 760px) {
+  .park-hero {
+    margin-inline: -18px;
+    min-height: clamp(296px, 49svh, 458px);
+    padding: 20px;
+  }
+  .park-hero::after {
+    background: linear-gradient(0deg, #061725fa, #081725a8 44%, transparent 83%);
+  }
+  .park-hero h1 {
+    font-size: min(14vw, 86px);
+  }
+  .park-hero em {
+    font-size: 20px;
+  }
+  .park-hero button {
+    margin-top: 13px;
+    font-size: 14px;
+  }
+  .park-worlds article:nth-child(n) {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .park-worlds article:nth-child(even) figure {
+    order: 0;
+  }
+  .park-worlds article:nth-child(3n + 2) img {
+    aspect-ratio: 2.1;
+  }
+  .park-sheet {
+    margin: auto auto 0;
+    padding-inline: 16px;
+    border-radius: 16px 16px 0 0;
+  }
+  .park-select select {
+    padding-inline: 6px;
+  }
+  .park-sheet h2 {
+    font-size: 25px;
+  }
+  .park h2 {
+    font-size: 25px;
+  }
+  .park .park-heading a {
+    font-size: 13px;
+  }
+  .park-times label {
+    min-width: 0;
+  }
+  .park .park-times input {
+    padding: 3px;
+    font-size: 16px;
+  }
+}
+@media (max-width: 365px) {
+  .park .ride-status button {
+    font-size: 13px;
+  }
+  .park .park-hours {
+    gap: 0;
+  }
+  .park .park-hours > * {
+    font-size: 12px;
+  }
+  .park .park-select {
+    gap: 6px;
+  }
+  .park .park-pick small {
+    font-size: 12px;
+  }
+}
+
+.park-hero img {
+  object-position: 60% 52%;
+}
+.park .park-picks article:first-child .park-done {
+  border: 1px solid #ffffff55;
+  padding: 6px;
+}
+.park .park-done {
+  text-align: center;
+  padding: 6px;
+}
+.park .park-pick span:last-child {
+  margin-top: 3px;
+  font-size: 13px;
+}
+.park .park-pick small {
+  font-size: 12px;
+}
+.park .park-filters button,
+.park .park-hours button {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.park-hours button {
+  text-align: right;
+}
+.park nav button {
+  white-space: nowrap;
+}
+.park-hero button {
+  font-weight: 650;
+}
+.park-core {
+  border-top: 2px solid var(--night);
+  margin-block: 20px;
+}
+.park-core .park-row b {
+  font-size: 30px;
+}
+.park-core .park-row {
+  font-weight: 650;
+  padding-block: 16px;
+}
+.park .park-headline {
+  margin: 18px 0 4px;
+  font-weight: 650;
+  font-size: 14px;
+  color: var(--green);
+}
+
+.park .park-sheet header {
+  z-index: 1;
+}
+.park [tabindex='-1']:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
+.park-sheet button:focus-visible,
+.park button:focus-visible {
+  outline-offset: -3px;
+}
+@media (max-width: 760px) {
+  .park-hero picture img {
+    object-position: 64% 50%;
+  }
+  .park nav button {
+    min-height: 48px;
+  }
+  .park .park-hours {
+    margin-bottom: 12px;
+  }
+  .park .park-heading {
+    gap: 0 6px;
+  }
+  .park .park-hours a,
+  .park .park-hours button {
+    font-size: 12px;
+  }
+  .park .park-done {
+    margin-left: 3px;
+    font-size: 12px;
+  }
+  .park > section {
+    padding-block: 19px;
+  }
+  .park > section:focus {
+    outline: none;
+  }
+}
+@media (max-width: 365px) {
+  .park .park-heading h2 {
+    font-size: 21px;
+  }
+  .park .park-heading a {
+    font-size: 12px;
+  }
+  .park-picks article:first-child {
+    padding-inline: 10px;
+  }
+  .park .park-times input {
+    font-size: 14px;
+  }
+}
+
+.park-filters {
+  margin: 8px 0 12px;
+}
+.park-filters .park-select {
+  flex: 1;
+  gap: 6px;
+  min-width: 145px;
+}
+.park-tools,
+.park .park-evening {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.park .park-evening {
+  width: 100%;
+  margin-block: 8px;
+  color: var(--night);
+  background: var(--mist);
+}
+.park .park-tools button {
+  border: 0;
+  background: none;
+  color: var(--accent);
+  padding: 0;
+  font-size: 14px;
+}
+.park .park-tools a {
+  font-size: 14px;
+}
+.park nav {
+  box-shadow: 0 1px 0 var(--line);
+}
+@media (max-width: 760px) {
+  .park .park-filters .park-select select {
+    font-size: 14px;
+  }
+  .park .park-filters {
+    gap: 8px;
+  }
+  .park .park-hero {
+    padding-bottom: 24px;
+  }
+  .park .park-hero picture img {
+    object-position: 58% 50%;
+  }
+}
+@media (max-height: 660px) and (max-width: 760px) {
+  .park #park-next {
+    padding-top: 6px;
+  }
+  .park .park-hours {
+    margin: 0 0 6px;
+  }
+  .park .park-choices {
+    margin-top: 6px;
+  }
+  .park .park-filters {
+    margin: 4px 0 6px;
+  }
+  .park .park-pick {
+    padding-block: 10px;
+  }
+}
+
+.park-season {
+  margin-top: 18px;
+  padding: 20px;
+  color: white;
+  background: var(--film);
+}
+.park-season h3 {
+  margin-top: 5px;
+  font: 600 23px/1.4 var(--cn-serif);
+}
+.park-season small,
+.park-season a {
+  color: var(--gold);
+}
+.park .park-hero button {
+  color: #102636;
+}
+.park .park-hero button:focus-visible {
+  outline-color: var(--night);
+}

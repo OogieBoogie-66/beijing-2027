@@ -1,0 +1,148 @@
+.palace-diagram {
+  container-type: inline-size;
+  margin: 1.4rem 0;
+  color: var(--ink);
+}
+
+.palace-diagram figcaption {
+  margin-top: .7rem;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.palace-diagram svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.palace-diagram .palace-diagram-accent {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+}
+
+.palace-diagram .palace-diagram-wash {
+  fill: #ebded1;
+  stroke: none;
+}
+
+.palace-diagram .palace-diagram-label {
+  margin: 0;
+  color: var(--ink);
+  font: 650 1.12rem/1.4 var(--cn-serif);
+}
+
+.palace-diagram-label span {
+  margin-inline-start: .55rem;
+  color: var(--accent);
+  font: 600 .83rem/1.4 var(--sans);
+}
+
+.palace-roof-forms,
+.palace-axis-stops {
+  margin: 0;
+  padding: 0;
+  border-block: 1px solid var(--line);
+  list-style: none;
+}
+
+.palace-diagram li {
+  margin: 0;
+  min-width: 0;
+}
+
+.palace-diagram li + li {
+  border-top: 1px solid var(--line);
+}
+
+.palace-diagram li p + p {
+  margin-top: .14rem;
+}
+
+.palace-roof-forms li {
+  display: grid;
+  grid-template-columns: minmax(72px, 40%) minmax(0, 1fr);
+  align-items: center;
+  gap: .75rem;
+  padding: .7rem 0;
+}
+
+.palace-roof-forms li p:last-child,
+.palace-axis-stops li p:last-child {
+  color: var(--muted);
+  font-size: .87rem;
+  line-height: 1.55;
+}
+
+.palace-axis-stops {
+  position: relative;
+}
+
+.palace-axis-stops::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 39px;
+  border-left: 1px dashed var(--accent);
+  content: '';
+}
+
+.palace-axis-stops li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: .8rem;
+  align-items: center;
+  padding: .6rem 0;
+}
+
+.palace-axis-stops li + li {
+  border: 0;
+}
+
+.palace-axis-stops li svg {
+  background: var(--surface);
+}
+
+.palace-axis-zone,
+.palace-axis-bearing {
+  color: var(--accent);
+  font-size: .79rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+
+.palace-axis-bearing {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: center;
+  gap: .8rem;
+  padding-block: .3rem;
+}
+
+.palace-axis-bearing span {
+  text-align: center;
+}
+
+@container (min-width: 480px) {
+  .palace-roof-forms {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .palace-roof-forms li {
+    grid-template-columns: 1fr;
+    align-content: start;
+    padding: .9rem .7rem;
+  }
+
+  .palace-roof-forms li + li {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}

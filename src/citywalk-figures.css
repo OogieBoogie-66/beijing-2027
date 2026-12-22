@@ -1,0 +1,160 @@
+.citywalk-figure {
+  --plan-ink: #70675d;
+  --plan-paper: #fbf7ed;
+  --plan-building: #eaddcc;
+  --plan-water: #dbe5dd;
+  --plan-water-line: #698274;
+
+  color: var(--ink);
+  margin: 1.5rem 0;
+  min-width: 0;
+  max-width: 548px;
+}
+
+.citywalk-figure figcaption {
+  margin-top: .65rem;
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.65;
+}
+
+.citywalk-figure-bearing {
+  display: flex;
+  align-items: baseline;
+  gap: .65rem;
+  padding: .15rem 0;
+  color: var(--muted);
+  font-size: .81rem;
+}
+
+.citywalk-figure-bearing span:first-child {
+  display: inline-block;
+  width: 1.5rem;
+  text-align: center;
+  font-weight: 650;
+  color: var(--walk-accent, var(--accent));
+}
+
+.citywalk-axis-nodes {
+  position: relative;
+  padding: .15rem 0 .15rem 2rem;
+  margin: .2rem 0;
+  list-style: none;
+}
+
+.citywalk-axis-nodes::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 .72rem;
+  border-inline-start: 1px solid var(--plan-ink);
+}
+
+.citywalk-axis-nodes li {
+  position: relative;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 6.5ch minmax(0, 1fr);
+  gap: .5rem;
+  align-items: baseline;
+  padding-block: .4rem;
+}
+
+.citywalk-axis-nodes li::before {
+  content: '';
+  position: absolute;
+  width: .49rem;
+  height: .49rem;
+  inset-inline-start: -1.5rem;
+  top: .86rem;
+  border: 1px solid var(--plan-ink);
+  background: var(--paper);
+  border-radius: 50%;
+}
+
+.citywalk-axis-nodes li:first-child::before,
+.citywalk-axis-nodes li:nth-child(3)::before {
+  background: var(--walk-accent, var(--accent));
+  border-color: var(--walk-accent, var(--accent));
+}
+
+.citywalk-axis-nodes strong {
+  font: 650 1.12rem/1.35 var(--cn-serif);
+}
+
+.citywalk-axis-nodes li span {
+  color: var(--muted);
+  font-size: .86rem;
+}
+
+.citywalk-plan-figure svg,
+.citywalk-water-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--plan-paper);
+  border-block: 1px solid var(--line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.citywalk-figure-outline {
+  fill: none;
+  stroke: var(--plan-ink);
+  stroke-width: 1.15;
+}
+
+.citywalk-plan-building {
+  fill: var(--plan-building);
+  stroke: var(--walk-accent, var(--accent));
+  stroke-width: 1.25;
+}
+
+.citywalk-plan-platform {
+  fill: var(--plan-paper);
+  stroke: var(--plan-ink);
+  stroke-width: 1;
+}
+
+.citywalk-plan-bridge {
+  fill: #f3e7d7;
+  stroke: var(--plan-ink);
+  stroke-width: 1;
+}
+
+.citywalk-figure-marker { fill: var(--walk-accent, var(--accent)); }
+
+.citywalk-figure-walkway {
+  fill: none;
+  stroke: var(--green);
+  stroke-dasharray: 3 4;
+  stroke-width: 1.1;
+}
+
+.citywalk-water-fill {
+  stroke: var(--plan-water-line);
+  stroke-width: 1.15;
+  fill: var(--plan-water);
+}
+
+.citywalk-water-ripples {
+  stroke: var(--plan-water-line);
+  stroke-width: 1;
+  fill: none;
+  opacity: .8;
+}
+
+.citywalk-water-connector {
+  stroke: var(--plan-water-line);
+  stroke-width: 3;
+  fill: none;
+}
+
+.citywalk-figure-text {
+  fill: var(--ink);
+  font: 600 15px var(--cn-serif);
+}
+
+.citywalk-figure-annotation {
+  fill: var(--muted);
+  font: 600 13px var(--sans);
+}
