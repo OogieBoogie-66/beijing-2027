@@ -45,6 +45,7 @@ function TimelineRow({ node, current, day, customTime, completed, walk, update }
   update: UpdateTrip
 }) {
   const [editing, setEditing] = useState(false)
+  const editor = useRef<HTMLDialogElement>(null)
   const [draft, setDraft] = useState('')
   const editButton = useRef<HTMLButtonElement>(null)
   const placeId = timelinePlaceId(node, walk)
@@ -56,8 +57,12 @@ function TimelineRow({ node, current, day, customTime, completed, walk, update }
     'timeline-row', `is-${node.type}`, node.key && 'is-key', completed && 'is-complete',
   ].filter(Boolean).join(' ')
 
+  useEffect(() => {
+    if (editing) editor.current?.showModal()
+  }, [editing])
+
   function closeEditor() {
-    setEditing(false)
+    editor.current?.close()
     editButton.current?.focus()
   }
 
@@ -83,7 +88,7 @@ function TimelineRow({ node, current, day, customTime, completed, walk, update }
   return (
     <li className={rowClass} aria-current={current ? 'step' : undefined} tabIndex={-1}>
       <div className="timeline-time">
-        {start ? <time dateTime={`${day.date}T${start}:00+08:00`}>{clock}{qualifier && <span className="time-qualifier"> {qualifier}</span>}{until && <span className="time-end">—{until}</span>}</time> : <span>{shownTime}</span>}
+        {start ? <time dateTime={`${day.date}T${start}:00+08:00`}>{clock}{qualifier && <span className="time-qualifier">{qualifier}</span>}{until && <span className="time-end">—{until}</span>}</time> : <span>{shownTime}</span>}
         <small>{node.id === 'day-three-wake' ? '待确认' : adjusted ? (node.type === 'optional' ? '可选 · 已调整' : '已调整') : timingLabels[node.type]}</small>
       </div>
       <div className="timeline-entry">
@@ -93,11 +98,12 @@ function TimelineRow({ node, current, day, customTime, completed, walk, update }
         {placeId && isFeaturedRestaurant(placeId) && featuredMeals[placeId].timelineId === node.id &&
           <a className="text-link" href={`#dining/${placeId}`}>到店与点菜 <ArrowUpRight size={14} /></a>}
         {node.note && <p className="section-note">{node.note}</p>}
-        {editing && (
+        {editing && <dialog className="time-sheet" ref={editor} onClose={() => setEditing(false)} aria-label={`调整${node.title}的时间`}>
+          <h3>{node.title}</h3>
           <form className="timeline-edit" onSubmit={saveTime}>
             <label>
               <span>开始时间</span>
-              <input type="time" required autoFocus value={draft} onChange={event => setDraft(event.target.value)} />
+              <input type="time" required value={draft} onChange={event => setDraft(event.target.value)} />
             </label>
             <small>原安排 {node.time}</small>
             <div>
@@ -106,7 +112,7 @@ function TimelineRow({ node, current, day, customTime, completed, walk, update }
               <button className="text-link" type="button" onClick={closeEditor}>取消</button>
             </div>
           </form>
-        )}
+        </dialog>}
       </div>
       <div className="timeline-actions">
         {place && <PlaceMapLink place={place} />}
@@ -115,14 +121,11 @@ function TimelineRow({ node, current, day, customTime, completed, walk, update }
             ref={editButton}
             className="timeline-edit-button"
             type="button"
-            aria-expanded={editing}
+            aria-haspopup="dialog"
             aria-label={`调整${node.title}的时间`}
             onClick={() => {
-              if (editing) closeEditor()
-              else {
-                setDraft(start ?? '')
-                setEditing(true)
-              }
+              setDraft(start ?? '')
+              setEditing(true)
             }}
           >
             <Pencil size={14} aria-hidden="true" />

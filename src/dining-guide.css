@@ -866,3 +866,16 @@
   .dining-order-heading h2 { font-size: 25px; }
   .dining-order-heading { margin-bottom: 18px; }
 }
+
+@media (max-width: 760px) {
+  .dining-detail-title { padding-block: 18px 22px; }
+  .dining-mode-select > div > button[aria-pressed=true] { background: none; }
+  .dining-service-start { gap: 14px; margin: 6px 0 18px; }
+  .dining-service-start > div { gap: 6px; }
+  .dining-service-start > div + div { padding: 0; border: none; }
+  .dining-service-start > div strong, .dining-service-start > div:nth-child(2) strong { font: 600 clamp(21px,5.8vw,26px)/1.25 var(--number); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .dining-visit .dining-service-address { padding-block: 16px 6px; }
+  .dining-service-list > div { border: none; padding-block: 9px; }
+  .dining-service .dining-service-urgent { background: none; padding: 0 0 0 14px; margin-block: 20px; border-left-width: 2px; }
+  .dining-service-urgent p:last-child { font-weight: 500; margin-top: 5px; }
+}

@@ -215,3 +215,12 @@
   .palace-reading-intro h2 { font-size: 32px; margin: 10px 0 12px; }
   .palace-reading-intro p:not(.kicker) { font-size: 15px; line-height: 1.75; }
 }
+
+@media (max-width: 760px) {
+  .palace-stop-header h2 { font-size: 36px; margin-block: 10px; }
+  .palace-stop-header .kicker { font-weight: 500; letter-spacing: .025em; }
+  .palace-stop-summary, .palace-reading-stop p { line-height: 1.75; }
+  .palace-stop-actions .outline-button { border-color: transparent; background: none; }
+  .palace-stop-actions button { border-radius: var(--control-radius); }
+  .palace-reading-stop { padding-block: var(--section-gap); }
+}

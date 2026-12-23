@@ -293,3 +293,11 @@
   .place-entry { border-color: #d7dedfa6; }
   .place-entry-summary { padding-block: 12px; }
 }
+
+@media (max-width: 760px) {
+  .place-search { border-radius: var(--control-radius); }
+  .places-filters button[aria-pressed=true] { background: transparent; color: var(--accent); box-shadow: inset 0 -2px currentColor; border-radius: 0; }
+  .place-entry-summary { padding-block: 14px; }
+  .place-entry-name { line-height: 1.55; }
+  .place-entry-details { line-height: 1.75; }
+}

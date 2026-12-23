@@ -57,7 +57,7 @@ function DiningOrderRow({ dish, item, onQuantity, onPrice, onRemove }: {
         <button type="button" aria-label={`增加${dish.name}份数`} disabled={item.quantity >= maxDiningQuantity} onClick={() => onQuantity(1)}><Plus size={15} aria-hidden="true" /></button>
       </div>
       <label className="dining-dish-price">
-        <span>单价（元）</span>
+        <span>单价 <b>¥</b></span>
         <input type="text" inputMode="decimal" aria-label={`${dish.name}单价（元）`}
           id={`dining-price-${dish.id}`} value={price} maxLength={maxDiningAmountLength} placeholder="到店确认"
           aria-invalid={invalidPrice || undefined} aria-describedby={invalidPrice ? priceErrorId : undefined}

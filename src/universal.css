@@ -761,3 +761,35 @@ body:has(.park-sheet[open]) {
 @media (max-width: 760px) {
   .park .park-filters .park-select select, .park .park-select select { font-size: 16px; }
 }
+
+@media (max-width: 760px) {
+  .park nav { box-shadow: none; }
+  .park nav button[aria-current] { background: transparent; }
+  .park .park-hours { border: none; margin: 2px 0 8px; }
+  .park .park-select select { background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding-inline: 4px; }
+  .park .park-filters { margin: 8px 0 16px; gap: 20px; }
+  .park .park-picks article:first-child { padding: 6px 16px; border: none; border-radius: var(--control-radius); }
+  .park-picks article:first-child strong { font-size: 20px; }
+  .park .park-pick { gap: 6px; text-wrap: balance; }
+  .park-pick strong { display: flex; align-items: center; gap: 4px; }
+  .park .park-row { grid-template-columns: 20px 1fr auto; gap: 12px; padding-block: 15px; font-size: 17px; }
+  .park .park-row b { font: 600 14px/1.3 var(--number); color: var(--muted); }
+  .park-core { border-top: 0; margin-top: 12px; }
+  .park .park-sheet header { border-bottom: 0; margin: 0 0 8px; font-size: 13px; }
+  .park .park-sheet header button { background: #e8edec; border-radius: 50%; color: var(--night); }
+  .park .park-sheet h2 { font-size: clamp(23px,6.6vw,29px); }
+  .park-sheet > p:not(.park-meta) { line-height: 1.75; margin-block: 14px; }
+  .park-sheet .ride-status { margin-block: 20px 6px; }
+  .park-sheet .park-wait { margin: 20px 0 6px; }
+  .park .park-wait :is(input,button) { border-radius: var(--control-radius); min-height: 46px; }
+  .park .park-wait button { min-width: 70px; }
+  .park .park-safety { margin-top: 20px; border-radius: var(--control-radius); padding: 16px; }
+  .park-safety p { line-height: 1.75; }
+}
+
+@media (max-width: 360px) {
+  .park .park-picks article:first-child { padding-inline: 10px; }
+  .park-picks article:first-child strong { font-size: 18px; }
+  .park .park-pick { gap: 4px; }
+  .park .park-filters { gap: 16px; }
+}

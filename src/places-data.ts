@@ -387,8 +387,7 @@ export const places: readonly Place[] = [
     address: '北京市通州区日出巷1号院诺金度假酒店',
     addressSource: 'https://www.universalbeijingresort.com/zh_CN/hotels/nuo-resort',
     recommendation: 'NUO Resort Hotel – Universal Beijing Resort。12 月 31 日入住，1 月 1 日退房并寄存行李，离园后取回。',
-    budget: `¥${money(nuoResort.price)} / ${nuoResort.nights} 晚，不含早餐`,
-    hours: '预估 22:40 入住，4 人提前入园权益的使用和转让规则待核实',
+    hours: '预估 22:40 入住，不含早餐。4 人提前入园权益的使用和转让规则待核实',
   },
   {
     id: 'grand-hyatt',
@@ -398,7 +397,6 @@ export const places: readonly Place[] = [
     priority: '已确定',
     city: '北京',
     recommendation: 'Grand Hyatt Beijing。1 月 1 日入住，1 月 3 日退房后寄存行李，送站前取回。',
-    budget: `¥${money(grandHyatt.price)} / ${grandHyatt.nights} 晚，平均 ¥${money(grandHyatt.price / grandHyatt.nights)} / 晚`,
     hours: `包含两人嘉宾轩早餐及欢乐时光，具体权益时段和 ¥${diningCredit} 餐饮额度适用规则待核实`,
   },
   {

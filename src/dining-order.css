@@ -390,3 +390,30 @@
   .dining-order-dish p { margin-top: 5px; }
   .dining-order-controls button:active:not(:disabled) { background: var(--mist); }
 }
+
+@media (max-width: 760px) {
+  .dining-order-plans button { padding: 10px 5px; justify-items: center; text-align: center; }
+  .dining-order-plan-note { margin-block: 14px 4px; }
+  .dining-order-row { border: none; gap: 13px; padding-block: 20px; }
+  .dining-order-row + .dining-order-row { border-top: 1px solid #19354316; }
+  .dining-order-dish > div { gap: 4px 10px; }
+  .dining-order-dish strong { font-size: 18px; }
+  .dining-order-dish p { font-size: 15px; line-height: 1.7; margin-top: 7px; }
+  .dining-order-dish small { margin-top: 4px; font-size: 13px; }
+  .dining-order-controls { max-width: 370px; gap: 6px clamp(6px, 3vw, 14px); align-items: center; }
+  .dining-order-controls button { border: none; color: var(--night); border-radius: var(--control-radius); }
+  .dining-quantity { background: #e8edec; border-radius: var(--control-radius); }
+  .dining-quantity output { font-size: 16px; }
+  .dining-dish-price { position: relative; align-items: center; }
+  .dining-dish-price span { position: absolute; left: 10px; pointer-events: none; }
+  .dining-dish-price input { padding: 0 8px 0 54px; border-radius: var(--control-radius); text-align: right; }
+  .dining-order-controls .dining-remove-dish { color: var(--muted); }
+  .dining-order-controls .dining-remove-dish svg { width: 18px; height: 18px; }
+}
+@media (max-width: 360px) {
+  .dining-order-plans button { padding-inline: 2px; }
+  .dining-order-plans button strong { font-size: 13px; }
+  .dining-order-controls { gap: 6px; }
+  .dining-dish-price input { padding-left: 46px; }
+  .dining-dish-price span { left: 6px; }
+}

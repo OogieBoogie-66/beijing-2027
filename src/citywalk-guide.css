@@ -226,3 +226,12 @@
   .citywalk-current h2 { font-size: 32px; }
   .citywalk-reading-lead p[lang] { display: none; }
 }
+
+@media (max-width: 760px) {
+  .citywalk-guide .citywalk-choice button img { height: clamp(76px, 25vw, 140px); }
+  .citywalk-choice-copy strong { font-size: 18px; line-height: 1.4; }
+  .citywalk-choice-copy .citywalk-choice-label { font-weight: 550; letter-spacing: 0; }
+  .citywalk-choice-label small { font-weight: 400; }
+  .citywalk-choice > .citywalk-credit { margin-top: 6px; font-size: 11px; }
+  .citywalk-choice button[aria-pressed=true] { background: #efe9e1; }
+}

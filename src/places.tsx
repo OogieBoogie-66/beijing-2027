@@ -121,10 +121,10 @@ function PlaceEntry({ place }: { place: Place }) {
                 {place.addressSource && <a className="place-address-source" href={place.addressSource} target="_blank" rel="noreferrer" aria-label={`查看${place.name}的官网地址来源`}>官网</a>}
               </dd>
             </div>
-            <div>
+            {place.category !== 'hotel' && <div>
               <dt>费用</dt>
               <dd>{place.budget ?? '随当日安排'}</dd>
-            </div>
+            </div>}
             <div>
               <dt>时间</dt>
               <dd>{place.hours}</dd>

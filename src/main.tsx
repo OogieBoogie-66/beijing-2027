@@ -45,7 +45,7 @@ function Nav({ section, mobile }: { section: PageId; mobile?: boolean }) {
     {navigation.map(({ id, text, icon: Icon }) => <a key={id} href={`#${id}`} onClick={() => {
       if (location.hash === '#' + id) window.scrollTo(0, 0)
     }} aria-current={section === id ? 'page' : undefined}>
-      {mobile && <span className="mobile-nav-icon"><Icon size={21} strokeWidth={section === id ? 2 : 1.55} aria-hidden="true" /></span>}
+      {mobile && <span className="mobile-nav-icon"><Icon size={22} strokeWidth={section === id ? 1.9 : 1.6} aria-hidden="true" /></span>}
       <span>{text}</span>
     </a>)}
   </nav>
@@ -114,7 +114,7 @@ function App() {
 
   return <>
     <a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus() }}>跳到内容</a>
-    <header className="masthead">
+    <header className="masthead" data-level={route.restaurantId || route.universal || route.citywalk || route.palace ? 'detail' : route.section === 'overview' ? 'home' : 'section'}>
       <div className="masthead-inner">
         <a className="wordmark" href="#overview" aria-label="BEIJING · 2027 首页">
           <span className="wordmark-icon">

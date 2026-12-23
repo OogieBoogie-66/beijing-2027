@@ -32,8 +32,8 @@ export function isFeaturedRestaurant(placeId: string | undefined): placeId is Re
 }
 
 export const hotels = [
-  { id: 'nuo', name: '北京环球度假区诺金度假酒店', english: 'NUO Resort Hotel – Universal Beijing Resort', dates: '2026.12.31 — 2027.01.01', nights: 1, price: 1300, inclusion: '不含早餐', benefits: ['套餐含 4 人提前入园名额，实际使用及转让规则待确认。', '1月1日简单解决早餐，退房后寄存行李，离园后取回。'], area: '环球度假区' },
-  { id: 'hyatt', name: '北京东方君悦大酒店', english: 'Grand Hyatt Beijing', dates: '2027.01.01 — 2027.01.03', nights: 2, price: 2379, inclusion: '嘉宾轩权益', benefits: ['两人嘉宾轩早餐及欢乐时光。', `¥${diningCredit} 餐饮额度，适用规则待确认。`, '1月2日晚留在酒店休息。1月3日退房寄存行李，午餐在长安壹号，离京前取回。'], area: '北京中心城区' },
+  { id: 'nuo', name: '北京环球度假区诺金度假酒店', english: 'NUO Resort Hotel – Universal Beijing Resort', dates: '2026.12.31 — 2027.01.01', nights: 1, inclusion: '不含早餐', benefits: ['套餐含 4 人提前入园名额，实际使用及转让规则待确认。', '1月1日简单解决早餐，退房后寄存行李，离园后取回。'], area: '环球度假区' },
+  { id: 'hyatt', name: '北京东方君悦大酒店', english: 'Grand Hyatt Beijing', dates: '2027.01.01 — 2027.01.03', nights: 2, inclusion: '嘉宾轩权益', benefits: ['两人嘉宾轩早餐及欢乐时光。', `¥${diningCredit} 餐饮额度，适用规则待确认。`, '1月2日晚留在酒店休息。1月3日退房寄存行李，午餐在长安壹号，离京前取回。'], area: '北京中心城区' },
 ] as const
 
 export const diningOverview = [

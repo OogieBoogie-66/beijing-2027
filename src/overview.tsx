@@ -219,15 +219,16 @@ function Stays({ state }: { state: TripState }) {
         <div className="editorial-stay-copy">
           {stay.photo && <p className="editorial-stay-date">{stay.dates}<small>{hotel.area} · {hotel.nights} 晚</small></p>}
           <h3>{brandStart > 0 ? <>{hotel.name.slice(0, brandStart)}<wbr />{hotel.name.slice(brandStart)}</> : hotel.name}</h3>
-          <p className="stay-inclusion">{hotel.inclusion} · ¥{money(hotel.price)} / {hotel.nights} 晚</p>
-          {hotel.benefits.map(benefit => <p className="editorial-stay-benefit" key={benefit}>{benefit}</p>)}
+          <p className="stay-inclusion">{hotel.inclusion}</p>
+          {hotel.benefits.map(benefit => <p className="editorial-stay-benefit" key={benefit}>
+            {benefit.split(/(?<=[，。])/).map(phrase => <span key={phrase}>{phrase}</span>)}
+          </p>)}
           <Disclosure title="入住细节" meta="计划时间与行李寄存">
             <p>{hotel.english}</p>
             {hotel.id === 'nuo' && <a className="editorial-link" href={parkHref}>{earlyText(state.park)} · 查看攻略 <ArrowUpRight size={15} /></a>}
             <ol className="stay-times">{itinerary.flatMap(day => day.timeline.filter(node => stayEvents.includes(node.id)).map(node =>
               <li key={node.id}><time>{day.dateLabel} · {timelineTime(node, times[node.id]).label}</time>{node.title}</li>))}</ol>
             <p>以上为个人安排，设施开放和服务时段请在入住时向前台确认。</p>
-            {hotel.nights > 1 && <p>平均 ¥{money(hotel.price / hotel.nights)}/晚。</p>}
           </Disclosure>
           {place && <PlaceMapLink place={place} />}
         </div>
