@@ -22,7 +22,7 @@ export const diningCredit = 200
 export const featuredMeals = {
   'yaer-li': { name: '鸦儿李记', dayId: 'day-01', date: '2026-12-31', dateLabel: '12.31', timelineId: 'copper-hotpot-dinner', detailId: 'yaer-li-dinner', start: '20:25', end: '21:40', min: 220, max: 300, occasion: '晚餐' },
   yuhuatai: { name: '玉华台', dayId: 'day-03', date: '2027-01-02', dateLabel: '01.02', timelineId: 'yuhuatai-lunch', detailId: 'yuhuatai-meal', start: '16:00', end: '17:00', min: 250, max: 350, occasion: '午餐' },
-  'made-in-china': { name: '长安壹号', dayId: 'day-04', date: '2027-01-03', dateLabel: '01.03', timelineId: 'made-in-china-lunch', detailId: 'made-in-china-meal', start: '13:15', end: '14:30', min: 450, max: 650, occasion: '午餐' },
+  'made-in-china': { name: '长安壹号', dayId: 'day-04', date: '2027-01-03', dateLabel: '01.03', timelineId: 'made-in-china-lunch', detailId: 'made-in-china-meal', start: '', end: '', min: 450, max: 650, occasion: '备选' },
 } as const
 
 export type RestaurantId = keyof typeof featuredMeals
@@ -33,14 +33,14 @@ export function isFeaturedRestaurant(placeId: string | undefined): placeId is Re
 
 export const hotels = [
   { id: 'nuo', name: '北京环球度假区诺金度假酒店', english: 'NUO Resort Hotel – Universal Beijing Resort', dates: '2026.12.31 — 2027.01.01', nights: 1, inclusion: '不含早餐', benefits: ['两人提前入园权益已确认。入住时问清集合时间、入口和核验凭证。', '前一晚备好早餐。退房寄存行李，拍下寄存凭证，离园后取回。'], area: '环球度假区' },
-  { id: 'hyatt', name: '北京东方君悦大酒店', english: 'Grand Hyatt Beijing', dates: '2027.01.01 — 2027.01.03', nights: 2, inclusion: '嘉宾轩权益', benefits: ['入住时核对两人嘉宾轩早餐、欢乐时光的时段和地点。', `¥${diningCredit} 餐饮额度，先问长安壹号能否使用、退房后如何结账。`, '1月2日晚留在酒店休息。1月3日退房寄存行李，午餐在长安壹号，离京前取回。'], area: '北京中心城区' },
+  { id: 'hyatt', name: '北京东方君悦大酒店', english: 'Grand Hyatt Beijing', dates: '2027.01.01 — 2027.01.03', nights: 2, inclusion: '嘉宾轩权益', benefits: ['入住时核对两人嘉宾轩早餐、欢乐时光的时段和地点。', `¥${diningCredit} 餐饮额度，先问长安壹号能否使用、退房后如何结账。`, '1月2日晚留在酒店休息。1月3日退房寄存行李，漫游后回酒店取行李，16:00 前离店。'], area: '北京中心城区' },
 ] as const
 
 export const diningOverview = [
   { date: featuredMeals['yaer-li'].dateLabel, morning: '杭州', lunch: '杭州', dinner: `${featuredMeals['yaer-li'].name}天坛店` },
   { date: '01.01', morning: '简单早餐', lunch: '环球影城', dinner: '依游玩情况灵活决定' },
   { date: featuredMeals.yuhuatai.dateLabel, morning: '嘉宾轩', lunch: featuredMeals.yuhuatai.name, dinner: '嘉宾轩欢乐时光' },
-  { date: featuredMeals['made-in-china'].dateLabel, morning: '嘉宾轩', lunch: featuredMeals['made-in-china'].name, dinner: '高铁途中' },
+  { date: featuredMeals['made-in-china'].dateLabel, morning: '嘉宾轩', lunch: '北海北门附近', dinner: '高铁途中' },
 ]
 
 export const travelPrinciples = [
@@ -79,13 +79,11 @@ export const checklistGroups = [
     { id: 'hyatt', label: '东方君悦住宿方案已确定', done: true },
     { id: 'early-confirmed', label: '诺金双人提前入园权益已确认', done: true },
     { id: 'club', label: '核实嘉宾轩早餐及欢乐时光时段' },
-    { id: 'credit', label: `确认 ¥${diningCredit} 餐饮额度使用规则`, detail: '重点确认退房后在长安壹号用餐能否抵扣。' },
+    { id: 'credit', label: `确认 ¥${diningCredit} 餐饮额度使用规则`, detail: '入住时了解可用餐厅和有效期。' },
   ] },
   { title: '餐饮', items: [
     { id: 'meals', label: '重点餐厅已确定', done: true },
     { id: 'meal-hours', label: '三家餐厅营业时间已确认', done: true },
-    { id: 'roast-duck', label: `预约${featuredMeals['made-in-china'].name}`, detail: `1 月 3 日 ${featuredMeals['made-in-china'].start}，两位。` },
-    { id: 'duck-reserve', label: '确认烤鸭预留规则', detail: '同时确认可否点半只。' },
   ] },
   { title: '行李', items: [
     { id: 'packing', label: '准备冬季衣物及旅行装备', detail: '防风外套、保暖中层、帽子、触屏手套、防滑鞋和充电宝。' },

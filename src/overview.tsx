@@ -2,7 +2,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, MapPin } from 
 import { earlyText, parkHref } from './universal'
 import { arrivalPhoto, duckPhoto, hotpotPhoto, huaiyangPhoto } from './editorial-food-media'
 import { hyattPhoto, nuoPhoto, universalPhoto } from './editorial-stay-media'
-import { itinerary, timelinePlaceId, type DayId, type ItineraryDay } from './itinerary-data'
+import { dayForWalk, itinerary, timelinePlaceId, type DayId, type ItineraryDay } from './itinerary-data'
 import { palaceDetailPhotos, type PalacePhoto } from './palace-guide-images'
 import { placeById } from './places-data'
 import { PlaceMapLink } from './places'
@@ -20,7 +20,7 @@ const returnHome = shanghaiTimestamp(trip.endDate, trip.homeTime)
 function NextPlan({ day, now, state, onDay }: { day: ItineraryDay; now: Date; state: TripState; onDay: (day: DayId) => void }) {
   const { time } = beijingTime(now)
   const { active, next, target, flexibleDay } = currentPlan(day, state, time)
-  const placeId = target ? timelinePlaceId(target.entry, state.walk) : flexibleDay ? day.sections[0]?.placeId : undefined
+  const placeId = target ? timelinePlaceId(target.entry, state.winterWalk) : flexibleDay ? day.sections[0]?.placeId : undefined
   const place = placeId ? placeById.get(placeId) : undefined
   const train = trains.find(ticket => ticket.date === day.date)
   const planLabel = active ? '当前计划' : next ? (next.startMinutes === undefined ? '待安排' : '下一项计划') : '今日安排'
@@ -37,7 +37,7 @@ function NextPlan({ day, now, state, onDay }: { day: ItineraryDay; now: Date; st
       {target?.entry.note && <p className="next-plan-hint">{target.entry.note}</p>}
       {day.id === 'day-02' && <a className="text-link" href={parkHref}>环球影城现场助手 <ArrowUpRight size={15} /></a>}
       {flexibleDay && <span>按现场进度安排</span>}
-      {target?.entry.id === 'beijing-citywalk' && <a className="text-link" href="#itinerary/day-04/citywalk">步行导览 · 方案 {state.walk} <ArrowUpRight size={15} /></a>}
+      {day.id === 'day-04' && target && (target.entry.id.startsWith('walk-') || ['beijing-citywalk', 'north-gate-break'].includes(target.entry.id)) && <a className="text-link" href="#itinerary/day-04/citywalk">步行导览 · 方案 {state.winterWalk} <ArrowUpRight size={15} /></a>}
       {target?.entry.id === 'palace-walk' && <a className="text-link" href="#itinerary/day-03/palace">故宫建筑导览 <ArrowUpRight size={15} /></a>}
       {isFeaturedRestaurant(placeId) && <a className="text-link" href={`#dining/${placeId}`}>到店与点菜 <ArrowUpRight size={15} /></a>}
       {active && next && <p className="next-plan-following">
@@ -62,7 +62,7 @@ const chapters = {
   'day-02': { summary: '北京环球影城 · 东方君悦', photo: universalPhoto },
   'day-03': { summary: '故宫中轴线与两馆 · 玉华台 · 嘉宾轩', photo: palaceDetailPhotos['supreme-harmony-side'] },
   'day-04': {
-    summary: '钟鼓楼与什刹海／孔庙与国子监 · 长安壹号',
+    summary: '北海公园 · 什刹海 · 钟鼓楼',
     photo: {
       src: 'images/houhai-winter.webp', width: 1120, height: 840, alt: '冬日后海的石桥与沿岸街巷',
       caption: '冬日后海', author: 'EditQ', license: 'CC0',
@@ -75,7 +75,7 @@ const chapters = {
 const meals = [
   { placeId: 'yaer-li', photo: hotpotPhoto, title: '老北京铜锅涮肉', description: '鲜切羊肉下铜锅，配麻酱、糖蒜和烧饼。' },
   { placeId: 'yuhuatai', photo: huaiyangPhoto, title: '百年淮扬饭庄', description: '在北京的老饭庄，尝传统淮扬菜的刀工和火候。' },
-  { placeId: 'made-in-china', photo: duckPhoto, title: '传统北京烤鸭', description: '留到离京前的一餐，留意鸭皮、鸭肉和片鸭技艺。' },
+  { placeId: 'made-in-china', photo: duckPhoto, title: '传统北京烤鸭', description: '酒店餐厅备选，留意鸭皮、鸭肉和片鸭技艺。' },
 ] as const
 
 const stayEditorial = {
@@ -243,13 +243,13 @@ function MealFeature({ meal, featured = false }: { meal: (typeof meals)[number];
   return <article className={`editorial-meal ${featured ? 'editorial-meal-featured' : ''}${meal.photo ? '' : ' meal-text-only'}`}>
     {meal.photo && <EditorialPhoto photo={meal.photo} />}
     <div>
-      <p className="editorial-meal-date">{dateLabel} {occasion}</p>
+      <p className="editorial-meal-date">{meal.placeId === 'made-in-china' ? '备选餐厅' : dateLabel + ' ' + occasion}</p>
       <h3>{meal.title}</h3>
       <p className="editorial-meal-name">{name}</p>
       <p className="editorial-meal-description">{meal.description}</p>
       <div className="editorial-meal-actions">
         <a className="editorial-link" href={`#dining/${meal.placeId}`} aria-label={`查看${name}用餐指南`}>用餐指南 <ArrowRight size={15} aria-hidden="true" /></a>
-        <a className="editorial-link" href={`#itinerary/${dayId}/${detailId}`} aria-label={`查看${name}用餐安排`}>行程安排 <ArrowUpRight size={15} aria-hidden="true" /></a>
+        {meal.placeId !== 'made-in-china' && <a className="editorial-link" href={`#itinerary/${dayId}/${detailId}`} aria-label={`查看${name}用餐安排`}>行程安排 <ArrowUpRight size={15} aria-hidden="true" /></a>}
       </div>
     </div>
   </article>
@@ -299,7 +299,7 @@ export default function Overview({ now, state, onDay, dailyHref }: {
   const done = checklistItems.filter(item => state.checklist[item.id]).length
 
   return <>
-    {day && now.getTime() < returnHome && <div className="site-container editorial-today"><NextPlan day={day} now={now} state={state} onDay={onDay} /></div>}
+    {day && now.getTime() < returnHome && <div className="site-container editorial-today"><NextPlan day={dayForWalk(day, state.winterWalk)} now={now} state={state} onDay={onDay} /></div>}
     <Cover />
     <Prologue now={now} dailyHref={dailyHref} />
     <Chapters />

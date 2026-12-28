@@ -22,6 +22,7 @@ export type TripState = {
   completed: Record<string, boolean>
   checklist: Record<string, boolean>
   walk: 'A' | 'B'
+  winterWalk: 'A' | 'B'
   expenses: Expense[]
   notes: Record<string, string>
   times: Record<string, string>
@@ -42,6 +43,7 @@ function defaultState(): TripState {
     completed: {},
     checklist: Object.fromEntries(checklistItems.filter(item => item.done).map(item => [item.id, true])),
     walk: 'A',
+    winterWalk: 'A',
     expenses: [],
     notes: {},
     times: {},
@@ -98,6 +100,7 @@ function restoreTrip(record: Record<string, unknown>, defaults: TripState): Stor
   }
 
   const walk = record.walk === 'A' || record.walk === 'B' ? record.walk : defaults.walk
+  if (record.winterWalk !== undefined && record.winterWalk !== 'A' && record.winterWalk !== 'B') invalidFields.add('冬日路线')
   if (record.walk !== undefined && record.walk !== walk) invalidFields.add('Citywalk 方案')
 
   const park = isRecord(record.park) ? record.park : {}
@@ -132,6 +135,7 @@ function restoreTrip(record: Record<string, unknown>, defaults: TripState): Stor
     completed: readEntries(record.completed, '行程进度', isChecked),
     checklist: { ...defaults.checklist, ...readEntries(record.checklist, '准备清单', isChecked) },
     walk,
+    winterWalk: record.winterWalk === 'B' ? 'B' : 'A',
     expenses,
     notes: readEntries(record.notes, '备注', isText),
     times: readEntries(record.times, '行程时间', isTimelineStart),

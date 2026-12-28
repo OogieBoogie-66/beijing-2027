@@ -281,7 +281,7 @@ export default function Itinerary({ day, detailId, onDay, today, time, state, up
         </a>}
       </header>
 
-      {day.id === 'day-04' && <CitywalkEntry selected={state.walk} onSelect={walk => update(previous => ({ ...previous, walk }))} />}
+      {day.id === 'day-04' && <CitywalkEntry selected={state.winterWalk} onSelect={walk => update(previous => ({ ...previous, winterWalk: walk }))} />}
       <div className="itinerary-grid" key={day.id}>
         <section className="content-section itinerary-timeline">
           <div className="schedule-heading"><h3>时间轴</h3>
@@ -295,7 +295,7 @@ export default function Itinerary({ day, detailId, onDay, today, time, state, up
           <ol className="timeline">
             {day.timeline.map(node => (
               <TimelineRow current={plan?.target?.entry.id === node.id} key={node.id} node={node.id === 'universal-entry' ? { ...node, note: earlyText(state.park) + '。先看指定项目清单，再决定第一站。' } : node} day={day} customTime={state.times[node.id]}
-                completed={!!state.completed[node.id]} walk={state.walk} update={update} />
+                completed={!!state.completed[node.id]} walk={state.winterWalk} update={update} />
             ))}
           </ol>
         </section>

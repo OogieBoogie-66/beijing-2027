@@ -3,7 +3,6 @@
   --walk-muted: #625b52;
   --walk-selection: #ece3d8;
 }
-.citywalk-guide.route-b { --walk-accent: #394c42; --walk-selection: #e6eae1; }
 .citywalk-guide { max-width: 1090px; margin-inline: auto; }
 .citywalk-entry { padding: 18px 0 8px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
 .citywalk-entry header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 15px; margin-bottom: 11px; }
@@ -16,40 +15,26 @@
 .citywalk-header h1 { font: 600 clamp(38px, 5.45vw, 72px)/1.12 var(--cn-serif); margin: 4px 0 6px; letter-spacing: -.028em; }
 .citywalk-header > p { color: var(--walk-muted); font-size: 13px; }
 
-.citywalk-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.citywalk-choice button {
-  display: block; position: relative; width: 100%; padding: 0; min-width: 0; min-height: 44px;
-  border: 0; border-bottom: 2px solid transparent; background: var(--surface); text-align: start;
-}
-.citywalk-choice button[aria-pressed="true"] { border-color: var(--walk-accent); background: var(--walk-selection); }
-.citywalk-choice-copy { display: grid; gap: 2px; padding: 9px 24px 9px 12px; }
-.citywalk-choice-label { color: var(--walk-accent); font-size: 10px; letter-spacing: .06em; font-weight: 650; }
-.citywalk-choice-label small { color: var(--walk-muted); font-size: 10px; padding-left: 2px; }
-.citywalk-choice-copy strong { font: 650 clamp(17px, 2.65vw, 27px)/1.15 var(--cn-serif); }
-.citywalk-choice-area { font-size: 11px; color: var(--walk-muted); line-height: 1.38; }
-.citywalk-choice-check { position: absolute; right: 8px; bottom: 9px; color: var(--walk-accent); }
 .citywalk-credit { color: var(--walk-muted); font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
 .citywalk-credit a { text-decoration: underline; text-underline-offset: 2px; }
-.citywalk-choice > .citywalk-credit { display: block; margin-top: 3px; padding-inline: 2px; }
-.citywalk-choice-text button { padding-top: 15px; }
 
 .citywalk-mode-bar {
   position: sticky; z-index: 6; top: 0; display: flex; justify-content: space-between; align-items: stretch;
-  gap: 6px; margin-top: 14px; border-block: 1px solid var(--line); background: var(--paper);
+  gap: 6px; margin-top: 12px; border-bottom: 1px solid var(--line); background: var(--paper);
 }
-.citywalk-modes { display: flex; align-items: stretch; }
+.citywalk-modes { display: flex; align-items: stretch; gap: 22px; }
 .citywalk-modes button, .citywalk-return-cta { min-height: 46px; }
 .citywalk-modes button {
-  padding-inline: clamp(8px, 2.7vw, 28px); border: 0; border-bottom: 2px solid transparent;
-  background: transparent; color: var(--walk-muted); font-size: 13px; font-weight: 600; white-space: nowrap;
+  padding-inline: 0; border: 0; border-bottom: 2px solid transparent;
+  background: transparent; color: var(--walk-muted); font-size: 15px; font-weight: 500; white-space: nowrap;
 }
 .citywalk-modes button[aria-pressed="true"] { border-color: var(--walk-accent); color: var(--walk-accent); background: var(--walk-selection); }
-.citywalk-mode-bar .citywalk-return-cta { border: 0; background: transparent; padding-inline: 5px; color: var(--walk-accent); white-space: nowrap; }
+.citywalk-mode-bar .citywalk-return-cta { border: 0; background: transparent; padding-inline: 0; color: var(--walk-muted); white-space: nowrap; }
 .citywalk-route-preferences { margin-top: 15px; }
 .citywalk-route-preferences .disclosure summary { min-height: 44px; }
 .citywalk-route-preferences .disclosure-body { font-size: 13px; }
 
-.citywalk-field-guide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .47fr); gap: clamp(20px, 4.8vw, 60px); padding-top: 18px; }
+.citywalk-field-guide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, .54fr); gap: clamp(20px, 4.8vw, 60px); padding-top: 18px; }
 .citywalk-current { min-width: 0; }
 .citywalk-current-top { display: flex; justify-content: space-between; align-items: baseline; gap: 3px 7px; flex-wrap: wrap; padding-top: 5px; color: var(--walk-accent); font-size: 11px; font-weight: 650; }
 .citywalk-current-top span:last-child { color: var(--walk-muted); font-weight: 500; }
@@ -77,11 +62,11 @@
 .citywalk-schematic p { color: var(--walk-muted); font-size: 12px; }
 .citywalk-schematic ol { list-style: none; padding: 5px 0; }
 .citywalk-schematic li { position: relative; }
-.citywalk-schematic li::after { content: ''; position: absolute; inset: 22px auto -22px 9px; width: 1px; background: var(--line); pointer-events: none; }
+.citywalk-schematic li::after { content: ''; position: absolute; inset: 50% auto -50% 8px; width: 1px; background: var(--line); pointer-events: none; }
 .citywalk-schematic li:last-child::after { display: none; }
-.citywalk-schematic button:not(.citywalk-return-link) {
+.citywalk-schematic li button {
   display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; width: 100%;
-  gap: 5px; min-height: 46px; padding: 3px 1px; border: 0; background: transparent; text-align: start;
+  gap: 5px; min-height: 44px; padding: 5px 0; font-size: 14px; border: 0; background: transparent; text-align: start;
 }
 .citywalk-schematic button[aria-current="step"] { color: var(--walk-accent); }
 .citywalk-node { width: 9px; height: 9px; border: 1px solid var(--walk-accent); background: var(--paper); border-radius: 50%; margin-left: 4px; z-index: 1; }
@@ -89,7 +74,7 @@
 .citywalk-schematic small { display: block; color: var(--walk-muted); font-size: 10px; line-height: 1.2; }
 .citywalk-node-time { color: var(--walk-muted); font-size: 11px; white-space: nowrap; }
 .citywalk-schematic-geography { margin-top: 5px; }
-.citywalk-return-link { border-bottom: 1px solid var(--line); }
+.citywalk-schematic .citywalk-return-link { color: var(--walk-accent); padding: 0; }
 
 .citywalk-return {
   padding: 14px clamp(12px, 3.2vw, 30px); border-left: 2px solid var(--walk-accent);
@@ -113,17 +98,9 @@
 .citywalk-return > .text-link { min-height: 44px; }
 
 .citywalk-reading-guide { padding-top: 17px; }
-.citywalk-reading-lead {
-  display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); gap: clamp(13px, 4vw, 58px);
-  align-items: center; margin-bottom: clamp(23px, 5vw, 61px);
-}
-.citywalk-reading-lead h2 { font: 650 clamp(37px, 5.4vw, 74px)/1.12 var(--cn-serif); margin: 4px 0 9px; }
-.citywalk-reading-lead p[lang] { font: italic 550 clamp(24px, 3.8vw, 38px)/1.1 var(--serif); color: var(--walk-accent); }
-.citywalk-reading-lead p:last-child { max-width: 32em; color: var(--walk-muted); }
 .citywalk-photo { min-width: 0; margin: 0; align-self: start; }
 .citywalk-photo img { width: 100%; height: auto; max-height: 430px; object-fit: contain; object-position: left center; }
 .citywalk-photo figcaption { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; color: var(--walk-muted); padding-top: 4px; font-size: 11px; }
-.citywalk-reading-lead img { aspect-ratio: 1.62; object-fit: cover; object-position: 50% 52%; }
 .citywalk-reading-stop {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px clamp(14px, 3vw, 45px);
   align-items: start; padding: clamp(16px, 3vw, 34px) 0; border-top: 1px solid var(--line);
@@ -168,16 +145,11 @@
 @media (max-width: 760px) {
   .citywalk-header { padding: 3px 0 10px; }
   .citywalk-header h1 { font-size: clamp(29px, 8vw, 45px); }
-  .citywalk-picker { gap: 7px; }
-  .citywalk-choice-copy { padding: 6px 17px 6px 7px; }
-  .citywalk-choice-check { right: 3px; bottom: 7px; width: 13px; }
-  .citywalk-choice-area { font-size: 10px; }
   .citywalk-mode-bar { margin-top: 8px; }
   .citywalk-field-guide { display: block; padding-top: 9px; }
   .citywalk-current h2 { font-size: clamp(34px, 9vw, 50px); }
   .citywalk-current-summary { font-size: 15px; }
   .citywalk-schematic { margin-top: 18px; }
-  .citywalk-reading-lead { grid-template-columns: 1fr; }
   .citywalk-reading-stop.has-photo, .citywalk-topic:has(> figure) { grid-template-columns: 1fr; }
   .citywalk-reading-stop.has-photo:nth-child(even) .citywalk-reading-copy,
   .citywalk-reading-stop.has-photo:nth-child(even) > .citywalk-photo { grid-area: auto; }
@@ -191,41 +163,19 @@
   .citywalk-observations li { padding-block: 1px; }
 }
 
-@media (max-width: 760px) and (max-height: 680px) {
-  .citywalk-guide .citywalk-choice-copy { gap: 1px; }
-}
 
-.citywalk-entry .citywalk-choice-text button { padding: 0; }
 .citywalk-header h1 { font-size: clamp(30px, 5vw, 56px); }
 
 @media (max-width: 760px) {
-  .citywalk-header h1 { font-size: clamp(26px, 7.6vw, 34px); margin: 8px 0 16px; }
-  .citywalk-picker { gap: 12px; }
-  .citywalk-choice-copy { padding: 10px 16px 10px 8px; gap: 5px; }
-  .citywalk-choice-area, .citywalk-choice-label, .citywalk-choice-label small { font-size: 12px; }
+  .citywalk-header h1 { font-size: clamp(26px, 7.6vw, 34px); margin: 8px 0 9px; }
   .citywalk-mode-bar { margin-top: 14px; }
   .citywalk-field-guide { padding-top: 20px; }
   .citywalk-current h2 { font-size: 32px; }
-  .citywalk-reading-lead p[lang] { display: none; }
 }
 
 @media (max-width: 760px) {
-  .citywalk-choice-copy strong { font-size: 18px; line-height: 1.4; }
-  .citywalk-choice-copy .citywalk-choice-label { font-weight: 550; letter-spacing: 0; }
-  .citywalk-choice-label small { font-weight: 400; }
-  .citywalk-choice > .citywalk-credit { margin-top: 6px; font-size: 11px; }
-  .citywalk-choice button[aria-pressed=true] { background: #efe9e1; }
 }
 
-.citywalk-guide .citywalk-choice button { background: none; border-color: var(--line); }
-.citywalk-guide .citywalk-choice button[aria-pressed=true] { color: var(--walk-accent); border-color: var(--walk-accent); }
-.citywalk-guide .citywalk-choice-copy { padding: 0 15px 12px 0; gap: 4px; }
-.citywalk-guide .citywalk-choice-label { font-size: 12px; }
-.citywalk-guide .citywalk-choice-check { bottom: 13px; right: 2px; }
-.citywalk-guide .citywalk-choice-label small { font-size: 12px; }
-.citywalk-guide .citywalk-choice-area { font-size: 13px; }
-.citywalk-guide .citywalk-mode-bar { margin-top: 6px; border-top: none; }
-.citywalk-guide .citywalk-modes button { padding-inline: 10px; font-size: 14px; }
 .citywalk-guide .citywalk-modes button[aria-pressed=true] { background: none; }
 .citywalk-field-guide { padding-top: 13px; }
 .citywalk-current-top { font-size: 13px; color: var(--walk-accent); }
@@ -249,10 +199,129 @@
 .walk-timing { display: flex; justify-content: space-between; gap: 6px; align-items: center; flex-wrap: wrap; color: var(--walk-muted); font-size: 12px; }
 @media (max-width: 760px) {
   .citywalk-header { padding-bottom: 2px; }
-  .citywalk-guide .citywalk-choice button { padding-top: 0; }
-  .citywalk-guide .citywalk-choice-copy { gap: 2px; padding-bottom: 9px; }
-  .citywalk-field-guide { padding-top: 10px; }
+  .citywalk-field-guide { padding-top: 18px; }
   .citywalk-observations li { line-height: 1.6; }
   .citywalk-stop-controls { margin-top: 12px; }
   .walk-view img { aspect-ratio: 2.25; }
+}
+
+.citywalk-guide.route-a, .citywalk-entry { --walk-accent: #08685e; }
+.citywalk-guide.route-b { --walk-accent: #a4481a; }
+.citywalk-guide .citywalk-current h2 { font-size: clamp(22px, 6.4vw, 36px); margin-block: 10px; }
+.citywalk-guide .citywalk-stop-title { align-items: center; }
+.citywalk-guide .citywalk-current-summary { margin-top: 8px; }
+.citywalk-guide .citywalk-node-time { font-size: 12px; font-variant-numeric: tabular-nums; }
+.citywalk-guide .citywalk-schematic { min-width: 0; }
+.winter-fork { color: var(--walk-accent); font-weight: 600; }
+.winter-map button { background: transparent; border: 0; min-height: 44px; padding: 0; }
+.winter-map-scroll { overflow: auto; }
+.winter-map-paper { position: relative; container-type: inline-size; }
+.winter-map-paper img { width: 100%; height: auto; }
+.winter-map-times { position: absolute; inset: 62% 1.8% 12.8% 73%; background: #fffdf8; border: .16cqw solid #ccd9d3; display: grid; padding: 1.6cqw 1.3cqw; font: 550 1.92cqw/1.4 var(--sans); color: #103744; border-radius: 2cqw; }
+.winter-map-times strong { font-size: 2.3cqw; }
+
+.beihai-print { width: 100%; height: auto; display: block; margin: 4px 0 14px; }
+.citywalk-schematic li small { font-size: 12px; }
+.citywalk-guide.route-a { --walk-selection: #e7f0ed; }
+.citywalk-guide.route-b { --walk-selection: #f6ede5; }
+.citywalk-guide .citywalk-return dt { min-width: 0; }
+.citywalk-guide .citywalk-return dl > div { grid-template-columns: minmax(104px,.35fr) 1fr; }
+
+.citywalk-header { padding-bottom: 16px; }
+.citywalk-header .citywalk-back, .citywalk-guide .disclosure summary > svg { color: var(--walk-accent); }
+.citywalk-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.citywalk-picker .choice-a { --walk-accent: #08685e; --walk-selection: #e5efeb; }
+.citywalk-picker .choice-b { --walk-accent: #994017; --walk-selection: #f7ece2; }
+.citywalk-choice button {
+  position: relative; width: 100%; height: 100%; display: grid; gap: 4px; text-align: left;
+  padding: 11px clamp(8px, 3vw, 16px); border: 1px solid var(--line); border-radius: var(--control-radius);
+  background: transparent; color: var(--walk-muted); font-size: 12px; line-height: 1.45;
+}
+.citywalk-choice strong { font: 600 18px/1.35 var(--cn-serif); color: var(--ink); }
+.citywalk-choice button[aria-pressed=true] { border-color: transparent; background: var(--walk-selection); }
+.citywalk-choice button[aria-pressed=true] strong, .citywalk-choice-check { color: var(--walk-accent); }
+.citywalk-choice-check { position: absolute; top: 15px; right: 12px; }
+.citywalk-entry-route.walk-route { margin-top: 8px; line-height: 1.75; }
+.citywalk-return-cta[aria-expanded=true] svg { transform: rotate(180deg); }
+.citywalk-guide .citywalk-field-links { margin-left: 0; gap: 14px; }
+.citywalk-field-links :is(button.text-link, a.place-action) { padding: 0; font-size: 13px; font-weight: 500; gap: 4px; }
+.citywalk-current-top { font-variant-numeric: tabular-nums; font-weight: 500; }
+.citywalk-guide .citywalk-stop-controls { margin-top: 20px; padding-bottom: 20px; }
+.citywalk-schematic li small { margin-top: 4px; }
+@media (max-width: 360px) {
+  .citywalk-choice button { padding: 10px 7px; letter-spacing: 0; }
+  .citywalk-choice-check { right: 7px; }
+  .citywalk-guide .citywalk-field-links { gap: 8px; }
+  .citywalk-modes { gap: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .citywalk-choice button, .citywalk-modes button { transition: background-color 150ms, border-color 150ms, color 150ms; }
+  .citywalk-return-cta svg { transition: transform 150ms; }
+}
+
+/* Field guide */
+.citywalk-current-top { align-items: center; padding: 0; gap: 12px; }
+.citywalk-current-top button {
+  display: inline-flex; align-items: center; gap: 3px; padding: 0; min-height: 44px;
+  background: none; border: 0; color: var(--walk-accent); font-weight: 650;
+}
+.citywalk-current-top span { color: var(--walk-muted); }
+.citywalk-current-top span:last-child { margin-left: auto; }
+.citywalk-guide .citywalk-current h2 { margin: 0; line-height: 1.3; }
+.citywalk-stop-title { margin-bottom: 8px; }
+.citywalk-current .disclosure { margin-top: 12px; }
+.citywalk-current .disclosure summary { color: var(--walk-muted); font-size: 14px; font-weight: 500; }
+.citywalk-guide .citywalk-stop-controls { padding-bottom: 0; margin-top: 10px; }
+.citywalk-schematic { padding-top: 18px; }
+.citywalk-schematic p { margin: 9px 0 12px; font-size: 13px; line-height: 1.7; }
+.citywalk-schematic button[aria-current=step] { font-weight: 700; }
+.citywalk-schematic [aria-current=step] .citywalk-node { box-shadow: 0 0 0 4px var(--walk-selection); }
+.citywalk-schematic [aria-current=step] .citywalk-node-time { color: inherit; }
+@media (min-width: 761px) {
+  .citywalk-schematic { border: 0; padding: 10px 0 0 24px; border-left: 1px solid var(--line); }
+}
+@media (max-width: 760px) {
+  .citywalk-field-guide { padding-top: 6px; }
+  .citywalk-schematic { margin-top: 32px; padding-top: 24px; }
+}
+
+body:has(.winter-map[open]) { overflow: hidden; }
+.winter-map {
+  position: fixed; inset: 0; margin: auto; padding: 0; color: var(--ink);
+  width: min(94vw, 620px); max-width: none; max-height: 94dvh;
+  border: 0; background: var(--paper); border-radius: 12px; text-align: left;
+}
+.winter-map::backdrop { background: rgb(15 31 37 / .55); }
+.winter-map header { display: flex; align-items: center; padding: 4px 6px 4px 16px; gap: 12px; }
+.winter-map header strong { margin-right: auto; font-size: 16px; }
+.winter-map header button:last-child { display: grid; place-items: center; width: 44px; color: inherit; }
+.winter-map-scroll { max-height: calc(94dvh - 118px); overscroll-behavior: contain; }
+.winter-map-paper { width: min(100%, max(260px, calc(53dvh - 68px))); margin: auto; }
+.winter-map-paper img { display: block; }
+.winter-map:has([aria-pressed=true]) .winter-map-paper { width: 1000px; }
+.winter-map > p { margin: 0; padding: 10px 16px; font: 400 12px/1.6 var(--sans); color: var(--walk-muted); }
+
+/* Reading */
+#walk-intro { font: 500 clamp(18px, 2vw, 24px)/1.8 var(--cn-serif); max-width: 33em; margin: 8px 0 28px; }
+.walk-chapter { padding: 28px 0 42px; border-top: 1px solid var(--line); }
+.walk-chapter header > span { font-size: 13px; font-weight: 600; color: var(--walk-accent); }
+.walk-chapter h2 { font: 600 clamp(27px, 3vw, 38px)/1.3 var(--cn-serif); margin: 6px 0 18px; }
+.walk-chapter header .citywalk-photo img { aspect-ratio: 1.7; object-fit: cover; }
+.walk-passage + .walk-passage { margin-top: 24px; }
+.walk-passage .text-link {
+  background: none; padding: 0; border: 0; min-height: 44px;
+  font-size: 13px; font-weight: 500; color: var(--walk-accent);
+}
+.walk-passage h3 { font: 600 clamp(21px, 2vw, 26px)/1.4 var(--cn-serif); margin-bottom: 10px; }
+.walk-passage p { font-size: 16px; line-height: 1.95; text-wrap: pretty; }
+.walk-passage p + p { margin-top: 12px; }
+.walk-passage figure, .walk-chapter .disclosure { margin-top: 22px; }
+.walk-chapter .disclosure summary { font-size: 14px; color: var(--walk-muted); }
+.walk-chapter .disclosure-body p + p { margin-top: 10px; }
+.citywalk-reading-guide .citywalk-topics { margin-top: 0; padding-top: 32px; }
+.citywalk-reading-guide .citywalk-topic { padding-block: 26px; }
+.citywalk-reading-guide .citywalk-topic h3 { font-size: 22px; margin-bottom: 14px; }
+@media (min-width: 761px) {
+  .walk-chapter { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 6%; align-items: start; }
+  .walk-chapter header { position: sticky; top: 76px; padding-top: 10px; }
 }

@@ -6,6 +6,7 @@ export interface CitywalkSource {
 }
 
 export interface CitywalkStop {
+  window?: string
   id: string
   name: string
   minutes: number
@@ -134,7 +135,7 @@ export const institutionComparison = [
   { dimension: '现场线索', temple: '祭祀院落、题名碑', academy: '讲学空间、建筑轴线' },
 ]
 
-export const citywalkRoutes: Record<CitywalkRouteId, CitywalkRoute> = {
+export const earlierWalks: Record<CitywalkRouteId, CitywalkRoute> = {
   A: {
     id: 'A',
     title: '城市的记忆',
@@ -388,4 +389,107 @@ export const citywalkRoutes: Record<CitywalkRouteId, CitywalkRoute> = {
       { id: 'lama-temple-replacement', name: '雍和宫', duration: '替换整条方案 B', description: '若当天选择雍和宫，用它替换孔庙与国子监，保留原返酒店及午餐时间。', status: extensionPending + ' 门票及预约待确认。', placeId: 'lama-temple', kind: 'replacement' },
     ],
   },
+}
+
+const beihai = { title: '北海公园 · 游园公告', url: 'https://www.beihaipark.com.cn/' }
+const garden = { title: '北京旅游网 · 濠濮间', url: 'https://lyzz.visitbeijing.com.cn/news/detail?id=24730' }
+const willow = { title: '北京旅游网 · 柳荫街', url: 'https://www.visitbeijing.com.cn/article/4EFuzIOhxHZ' }
+const mansion = { title: '首都之窗 · 醇亲王府', url: 'https://www.beijing.gov.cn/renwen/rwzyd/qgzdwwbhdw/cwf/202210/t20221031_2848545.html' }
+const westStreet = { title: '西城区 · 鼓楼西大街', url: 'https://www.bjxch.gov.cn/xcdt/xxxq/pnidpv882985.html' }
+const subway = { title: '北京地铁 · 8 号线', url: 'https://www.bjsubway.com/station/xltcx/line8/2021-12-29/588.html?sk=1' }
+
+function winterStop(id: string, name: string, window: string, minutes: number, theme: string, summary: string,
+  observations: string[], context: string[], advice: string, sources: CitywalkSource[], priority: CitywalkStop['priority'] = 'core'): CitywalkStop {
+  return { id, name, window, minutes, theme, summary, observations, context, advice, sources, priority, placeId: id,
+    openingStatus: sources.includes(beihai) ? '园中园冬季常规 08:30–17:00，临时关闭或修缮按入口公告绕行。' : '以公共道路和现场通行标识为准。' }
+}
+
+const morning = [
+  winterStop('beihai-south', '永安桥与白塔', '11:00—11:15', 15, '从宫门到园门',
+    '从北海南门入园，先在永安桥南端停一停。白塔在远处，桥栏把视线牵到岛上。',
+    ['淡季大门票 ¥5 / 人，两人 ¥10。无需联票。', '先把白塔放在中间，再移到桥边，让红墙与湖面各留一半。'],
+    ['昨天从午门正中看向太和殿，今天也从正面看一座建筑。不同的是，走到桥边，水面就把整座岛纳入画面。', '试拍两张。第一张沿桥的中线取景，第二张让一边石栏斜着进画面。留着它们，到了东岸再看一次白塔。'],
+    '公园冬季常规 06:30–20:00。只走东岸，不绕团城。冬季游船停航。', [beihai]),
+  winterStop('qionghua', '琼华岛', '11:15—11:35', 20, '把白塔留在树梢上',
+    '过永安桥，沿岛东侧向陟山桥走。白塔只看外观，不登顶。',
+    ['沿路留意松柏、红墙和白塔交叠的次序。', '从树枝间取景，等白塔刚好露出塔尖。'],
+    ['在桥上看见的是完整的岛。靠近以后，塔身反而会被山石、树木和屋顶分开。沿低处走，看看哪些地方还能望见塔刹。'],
+    '10:45 才离店时，缩短拍照停留，优先给濠濮间留时间。', [beihai]),
+  winterStop('zhishan', '陟山桥', '11:35—11:45', 10, '换一面看岛',
+    '过桥到东岸再回头，看看刚才走过的岛岸。',
+    ['找出桥头和岸线相接的位置。', '过桥后往北，留意濠濮间入口。'],
+    ['从永安桥望白塔，桥和塔是画面的主角。到陟山桥，试着把桥放在画面一角，用曲折的岸线把目光带回岛上。'],
+    '先过桥再停留，让出桥面。', [beihai], 'pass-through'),
+  winterStop('haopujian', '濠濮间', '11:45—12:05', 20, '皇家园林里的江南',
+    '沿东岸走进这座小园。先让山石挡住视线，再看看水池在哪一次转弯后出现。',
+    ['站在亭边，看近处石头、中间池水和远处屋檐。', '两个人各选一处最像杭州的角落，出来再比照片。'],
+    ['在杭州熟悉的池、石、亭、廊，放在北海的大湖旁，忽然显得格外小。试着慢走十步，记住水面第一次被山石遮住又露出来的位置。', '昨天在故宫，站到中轴线上就能把几重门排在一起。这里需要绕一步、侧一点身，才能看见下一处景。'],
+    '这里是北海段的重点。若现场关闭，沿东岸继续北行，把省下的时间留给北门附近。', [beihai, garden]),
+  winterStop('beihai-east', '北海东岸', '12:05—12:20', 15, '湖面作留白',
+    '沿东岸向北走，隔水回望琼华岛。试着用枯枝框出白塔。',
+    ['把岛放在画面上方，留出一大片湖面。', '岸边风大或结冰就退回内侧步道。'],
+    ['把此刻的远景和永安桥上的照片并排看。白塔依然醒目，前景却从笔直的桥栏换成岸边的枝条，岛也显出了完整的轮廓。'],
+    '不往西岸绕九龙壁、五龙亭。', [beihai]),
+  winterStop('beihai-north', '北门与午间休息', '12:20—12:30', 10, '走出园墙',
+    '沿东岸到北门。12:30 出园，午餐休息 40 分钟，13:10 再出发。',
+    ['只有提前 15–20 分钟且开放，才顺看静心斋。', '出北门向西约 180 米，按过街指引到前海西街附近的丁字路口。'],
+    ['北海有明确的园门。走到什刹海，水边逐渐出现院门、街角和等车的人。接下来的路，把镜头从园林转向街坊生活。'],
+    '休息时看风力和体力，在丁字路口选线。午餐时间不计入步行时长。', [beihai], 'pass-through'),
+]
+
+const westBank = [
+  winterStop('gongwang', '前海西街', '13:10—13:30', 20, '王府外的一段街',
+    '北门出发约 805 米。过街到丁字路口左转，沿前海西街往恭王府方向走。',
+    ['郭沫若故居和恭王府只看外围。', '避开门前聚集的人群，向右转入柳荫街。'],
+    ['从相对安静的园林走回街道，看一眼王府门前的人流，再往前走。真正适合停留的是下一条街。'],
+    '若午餐结束较晚、风大或脚累，在路口改走银锭桥近路。', [willow], 'pass-through'),
+  winterStop('liuyin', '柳荫街与羊房胡同', '13:30—13:50', 20, '一条明渠的去向',
+    '沿柳荫街走到底，左转羊房胡同，再走约 200 米到后海公园南门。这段约 755 米。',
+    ['留意树影在哪一扇灰砖院门上停下来。', '让一辆自行车入画，站在公共街巷里拍，不探入院内。'],
+    ['柳荫街长约 560 米，过去这里曾有明渠。今天走在街上，水已经不在眼前，路却仍把人引向后海。', '回头看看屋檐的高低。下午的冬日斜光会让门墩、树枝和自行车辐条各自投下一道影子。'],
+    '在这里慢走，遇到车和居民先让行。', [willow]),
+  winterStop('houhai-north', '后海西岸与北沿', '13:50—14:20', 30, '把半小时留在湖边',
+    '从后海公园南门到水边左转，过沿湖小桥，湖始终在右手边。不必上德胜桥。约 1.1 公里。',
+    ['野鸭岛附近看水面，西沿转弯处沿湖纵深取景。', '北沿 46 号、44 号看老树、院墙和王府旧址。'],
+    ['沿西岸转过弯，先望向远处的城市轮廓，再把视线拉回水边的人。有人晒太阳、散步，湖面是否结冰都不影响这一段。', '北沿 46 号的宋庆龄故居曾是醇亲王府花园的一部分，邻近的 44 号是醇亲王府。溥仪出生在这座王府。昨天看过他生活过的紫禁城，今天从他出生的院墙外走过。'],
+    '默认只看外围。只有上午明显提前才考虑进故居。冰场是否开放看现场，留在岸上。', [mansion]),
+  winterStop('ganlu', '甘露胡同与鼓楼西大街', '14:20—14:45', 25, '从湖边走到红墙下',
+    '从后海北沿穿甘露胡同，右转沿鼓楼西大街向东，绕到鼓楼背后的广场。约 1,123 米。',
+    ['从湖岸进胡同，留意视野突然收窄的一刻。', '广化寺北墙外有约 150 米红墙灰瓦，适合拍一张街景。'],
+    ['红墙在故宫里围起宫院，在鼓楼西大街却伴着行人和自行车。用和昨天相似的构图拍一张，看看墙外的生活改变了什么。'],
+    '14:45 后到广场就简短拍照，优先去地铁。', [westStreet]),
+]
+const shortcut = winterStop('yinding', '银锭桥近路', '13:10 起', 0, '省下一段湖岸',
+  '北门过街到丁字路口，沿前海北沿去银锭桥。过桥经小石碑胡同一带，接鼓楼西大街向东。',
+  ['从桥边看看前海与后海相接的水口。', '客流密集就缩短停留，不进烟袋斜街。'],
+  ['这段跳过恭王府、柳荫街和后海西岸。站在桥边，一面是开阔水面，一面是胡同入口，仍能看见园林到街巷的变化。'],
+  '北门至地铁口全线约 2.1 公里。按实际脚程走，早到可提前回酒店。', [canal])
+const finish = [
+  winterStop('bell-drum-towers', '钟鼓楼广场', '14:45—14:55', 10, '在两座楼之间看时间',
+    '站在广场中央，北边是钟楼，南边是鼓楼。默认只看外围，不等 15:00 击鼓。',
+    ['14:20 前到、体力足且不用久排，才考虑登楼。', '14:20 后看外观，14:45 后简短拍照就走。'],
+    earlierWalks.A.stops[0].context, '14:55 前南行。演出及开放以当天公告为准。', [axis, towers]),
+  winterStop('shichahai-metro', '什刹海站 A2 口', '14:55—15:05', 10, '收起相机，向南走',
+    '从广场向南步行约 446 米到什刹海站，目标 15:05 进站。入口管控时按站方指引走。',
+    ['搭 8 号线往瀛海方向，王府井站下。', '回东方君悦先取行李，最迟 16:00 带行李出门。'],
+    ['经过南锣鼓巷、中国美术馆、金鱼胡同，到王府井。列车运行约 9 分钟，算上安检、候车和步行约 22–31 分钟。'],
+    '早到就提前乘车，不为等计划时间而停留。', [subway], 'pass-through'),
+]
+
+const sharedWalk = {
+  englishTitle: 'FROM THE WHITE PAGODA TO THE HUTONGS',
+  description: '从桥上看白塔，穿过濠濮间，再走到胡同与水岸。昨天沿中轴看宫殿，今天从街上看北京人的冬天。',
+  keywords: ['白塔', '濠濮间', '街巷', '钟鼓楼'],
+  preferences: ['晴朗、风小且脚力好，选后海西岸。', '天冷、午餐晚或昨天爬过景山，选银锭桥近路。'],
+  bufferMinutes: 0,
+  timeStrategy: '只用提前走完省下的时间，不推迟 15:05 进站。',
+  topics: earlierWalks.A.topics,
+  experiences: [
+    { id: 'jingxin', name: '静心斋', duration: '15–20 分钟', description: '提前走到北门附近才去，12:30 照常出园。', status: '按园内当日公告。', kind: 'optional' as const },
+    { id: 'drum', name: '登鼓楼', duration: '视排队而定', description: '仅限 14:20 前到达且体力充足。默认在广场看两楼。', status: '不等 15:00 的表演。', kind: 'optional' as const },
+  ],
+}
+export const citywalkRoutes: Record<CitywalkRouteId, CitywalkRoute> = {
+  A: { ...sharedWalk, id: 'A', title: '后海西岸', area: '约 4.23 公里', preferenceLabel: '主线', stops: [...morning, ...westBank, ...finish], geography: '北海北门至什刹海站约 4.23 公里，含广场停留共 115 分钟。全日步行估计 6–7 公里。' },
+  B: { ...sharedWalk, id: 'B', title: '银锭桥', area: '约 2.1 公里', preferenceLabel: '近路', stops: [...morning, shortcut, ...finish], geography: '北海北门至什刹海站约 2.1 公里。广场与进站时间是最晚参考，早到早走。' },
 }

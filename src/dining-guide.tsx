@@ -17,7 +17,7 @@ type DiningPhoto = NonNullable<typeof hotpotPhoto>
 type DiningMode = 'visit' | 'reading'
 
 const chapterPhotos = { 'yaer-li': hotpotPhoto, 'yuhuatai': huaiyangPhoto, 'made-in-china': duckPhoto } satisfies Record<RestaurantId, DiningPhoto | undefined>
-const diningChecklistIds = ['hotpot', 'yuhuatai', 'roast-duck', 'duck-reserve', 'credit']
+const diningChecklistIds = ['meal-hours', 'credit']
 
 function MealPhoto({ photo, className = '', priority = false }: {
   photo: DiningPhoto | undefined; className?: string; priority?: boolean
@@ -37,7 +37,7 @@ function ChapterStamp({ restaurant }: { restaurant: RestaurantProfile }) {
   const date = featuredMeals[restaurant.id].date
   return <p className="dining-stamp">
     <span lang="en">Chapter {restaurant.chapter}</span>
-    <time dateTime={date}>{date.replaceAll('-', '.')}</time>
+    {restaurant.id !== 'made-in-china' && <time dateTime={date}>{date.replaceAll('-', '.')}</time>}
     <span>{restaurant.occasion}</span>
   </p>
 }
@@ -102,14 +102,14 @@ function DiningHome({ state, update }: { state: TripState; update: UpdateTrip })
         <p>从市井烟火，到百年饭庄，再到精致京味。</p>
         <nav className="meal-index" aria-label="直接查看餐厅">
           {restaurantProfiles.map(({ id, name }) => <a key={id} href={`#dining/${id}`}>
-            <time>{featuredMeals[id].dateLabel}</time>{name}<ArrowRight size={16} aria-hidden="true" />
+            <time>{id === 'made-in-china' ? '备选' : featuredMeals[id].dateLabel}</time>{name}<ArrowRight size={16} aria-hidden="true" />
           </a>)}
         </nav>
       </div>
       <MealPhoto photo={coverPhoto} className="dining-cover-media" priority />
     </header>
     <section className="dining-chapters" aria-labelledby="dining-chapters">
-      <h2 id="dining-chapters" tabIndex={-1}>三顿正餐</h2>
+      <h2 id="dining-chapters" tabIndex={-1}>餐厅手记</h2>
       {restaurantProfiles.map(restaurant => <DiningChapter key={restaurant.id} restaurant={restaurant} />)}
     </section>
     <div className="dining-home-tools">
@@ -163,9 +163,10 @@ function DiningVisit({ restaurant, state, update }: { restaurant: RestaurantProf
     <section className="dining-service" aria-label="到店与订位">
       <div className="dining-service-start">
         <div>
+          {!timelineEntry ? <><span>用餐安排</span><strong>备选</strong><span>未排入行程</span></> : <>
           <span>{schedule?.adjusted ? '已调整的到店时间' : '预计到店'}</span>
           <strong><time dateTime={`${visit.date}T${start}:00+08:00`}>{start}</time></strong>
-          <span>预计用餐至 {end}</span>
+          <span>预计用餐至 {end}</span></>}
         </div>
         <div>
           <span>两人参考价</span><strong>{priceLabel(restaurant)}</strong>
@@ -259,7 +260,7 @@ function DiningDetail({ restaurant, state, update }: { restaurant: RestaurantPro
   return <div className={`dining-detail dining-detail-${restaurant.id}`}>
     <nav className="dining-breadcrumb" aria-label="餐桌位置">
       <a className="dining-text-link" href="#dining"><ArrowLeft size={16} aria-hidden="true" /> 北京餐桌</a>
-      <a className="dining-text-link" href={`#itinerary/${visit.dayId}/${visit.detailId}`}>当天行程 <ArrowUpRight size={15} aria-hidden="true" /></a>
+      <a className="dining-text-link" href={restaurant.id === 'made-in-china' ? '#itinerary/day-04' : `#itinerary/${visit.dayId}/${visit.detailId}`}>当天行程 <ArrowUpRight size={15} aria-hidden="true" /></a>
     </nav>
     <header className="dining-detail-title">
       <ChapterStamp restaurant={restaurant} />

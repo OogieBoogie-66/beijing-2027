@@ -67,8 +67,8 @@ const yuhuataiListing = 'https://you.ctrip.com/food/mengtougou120093/4936332.htm
 const duckListing = 'https://you.ctrip.com/food/1/245091.html'
 const duckInterview = 'https://www.chinahotel.org.cn/articles/17231'
 const verifiedAt = '2026-12-22'
-const [arrivalTrain, returnTrain] = trains
-const finalLunch = featuredMeals['made-in-china']
+const [arrivalTrain] = trains
+
 const hotpotTablePhoto: DiningPhoto = {
   src: 'images/editorial/hotpot-table.webp',
   width: 960,
@@ -232,14 +232,14 @@ export const restaurantProfiles: RestaurantProfile[] = [
     englishTheme: 'The Peking Duck',
     englishName: 'Made in China',
     culinaryName: '传统北京烤鸭',
-    intro: '把最后一餐留给片好的北京烤鸭。先尝脆皮、净肉和皮肉相连三种口感，再用荷叶饼与配料比较不同搭配。',
+    intro: '酒店内的京味备选。先尝脆皮、净肉和皮肉相连三种口感，再用荷叶饼与配料比较不同搭配。',
     booking: '尚未订位',
     phone: '010-65109608',
     hours: '午市 11:30—14:30',
     verifiedAt,
-    urgent: `“两位想订 ${finalLunch.start}，能预留半只烤鸭吗？我们 ${finalLunch.end} 前要吃完，退房后还能用酒店餐饮额度吗？”`,
+    urgent: '若另行安排，订位时询问半只烤鸭和餐饮额度。',
     techniquePhoto: duckCarvingPhoto,
-    visitNote: `计划 ${finalLunch.end} 结束午餐、15:15 前往${returnTrain.from}，${returnTrain.departure} 乘 ${returnTrain.id}。午餐留出 75 分钟，到店先点烤鸭，餐后取行李。`,
+    visitNote: '仅保留餐厅资料和点菜记录，未排入第四天午餐。',
     topics: [
       {
         title: '挂炉与焖炉的热源逻辑',

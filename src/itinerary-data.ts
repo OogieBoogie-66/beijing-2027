@@ -1,6 +1,6 @@
 import { experiences } from './universal'
 import { citywalkRoutes, type CitywalkRouteId } from './citywalk-data'
-import { diningCredit, featuredMeals, type RestaurantId } from './trip-data'
+import { featuredMeals, type RestaurantId } from './trip-data'
 
 export type DayId = 'day-01' | 'day-02' | 'day-03' | 'day-04'
 export type TimelineType = 'fixed' | 'estimated' | 'optional'
@@ -130,7 +130,7 @@ export const itinerary: ItineraryDay[] = [
       },
       {
         id: 'universal-meals', title: '全天餐饮安排',
-        points: ['早餐：外卖或简单早餐。', '午餐：环球影城园区内解决。', '晚餐：可在园区、城市大道或返回酒店后灵活解决。北京烤鸭安排在 1 月 3 日午餐。'],
+        points: ['早餐：外卖或简单早餐。', '午餐：环球影城园区内解决。', '晚餐：可在园区、城市大道或返回酒店后灵活解决。'],
       },
       {
         id: 'day-two-hotel-transfer', title: '诺金 → 东方君悦', placeId: 'grand-hyatt',
@@ -202,43 +202,32 @@ export const itinerary: ItineraryDay[] = [
     title: '胡同与告别',
     englishTitle: 'OLD BEIJING, ONE LAST TIME',
     forecast: '晴转多云 · −5 至 3°C',
-    goal: '选一条胡同路线，回酒店吃烤鸭。湖面风大或路滑时，走到银锭桥就收尾。',
-    overview: '老北京文化 Citywalk',
-    dining: '长安壹号北京烤鸭',
+    goal: '从北海白塔走到什刹海，把午后的光留给院墙、老树和湖边的人。15:05 进地铁，16:00 带行李离店。',
+    overview: '北海公园、什刹海、钟鼓楼',
+    dining: '北门附近午餐休息',
     stay: '返回杭州',
     timeline: [
       { id: 'day-four-wake', time: '09:00 左右', start: '09:00', title: '自然醒', type: 'estimated' },
-      { id: 'day-four-breakfast', time: '09:20—10:00', start: '09:20', end: '10:00', title: '嘉宾轩早餐', type: 'estimated', placeId: 'grand-hyatt' },
-      { id: 'grand-hyatt-check-out', time: '10:00—10:30', start: '10:00', end: '10:30', title: '整理行李、退房寄存', note: '先问退房后能否抵扣午餐，再结账。', type: 'estimated', placeId: 'grand-hyatt', key: true },
-      { id: 'citywalk-arrival', time: '10:30—11:00', start: '10:30', end: '11:00', title: '前往文化游览区域', type: 'estimated' },
-      { id: 'beijing-citywalk', time: '11:00—12:30', start: '11:00', end: '12:30', title: '北京文化 Citywalk', type: 'estimated', note: '根据天气、体力和兴趣在两套方案中择一。' },
-      { id: 'day-four-hotel-return', time: '12:30—13:15', start: '12:30', end: '13:15', title: '返回东方君悦', type: 'estimated', placeId: 'grand-hyatt' },
-      mealTimeline('made-in-china', '长安壹号午餐'),
-      { id: 'grand-hyatt-luggage-pickup', time: '14:30—15:15', start: '14:30', end: '15:15', title: '酒店休息、领取行李', note: '先取行李，14:45 查路况。等车加车程超过一小时就提前出发，目标 16:15 到站。', type: 'estimated', placeId: 'grand-hyatt', key: true },
-      { id: 'taxi-to-beijing-south', time: '15:15', start: '15:15', title: '出发前往北京南站', type: 'estimated', placeId: 'beijing-south', key: true },
-      { id: 'beijing-south-return-arrival', time: '16:15 左右', start: '16:15', title: '抵达北京南站', type: 'estimated', placeId: 'beijing-south' },
+      { id: 'day-four-breakfast', time: '09:20—10:15', start: '09:20', end: '10:15', title: '嘉宾轩早餐', type: 'estimated', placeId: 'grand-hyatt' },
+      { id: 'grand-hyatt-check-out', time: '10:15—10:30', start: '10:15', end: '10:30', title: '退房、寄存行李', note: '前晚整理好行李，寄存凭证随身带。', type: 'estimated', placeId: 'grand-hyatt', key: true },
+      { id: 'citywalk-arrival', time: '10:30—11:00', start: '10:30', end: '11:00', title: '打车到北海公园南门', type: 'estimated' },
+      { id: 'beijing-citywalk', time: '11:00—12:30', start: '11:00', end: '12:30', title: '北海公园 · 南进北出', type: 'estimated', note: '永安桥看白塔，沿琼华岛东侧过陟山桥。11:45–12:05 留给濠濮间，再沿东岸向北。' },
+      { id: 'north-gate-break', time: '12:30—13:10', start: '12:30', end: '13:10', title: '午餐与休息', note: '北门附近休息，出发前按风力和体力选线。', type: 'estimated', placeId: 'beihai-north' },
+      ...afternoonWalk('A'),
+      { id: 'day-four-hotel-return', time: '15:05—15:35', start: '15:05', end: '15:35', title: '地铁返回东方君悦', type: 'estimated', note: '什刹海站乘 8 号线往瀛海，王府井下车。含安检、候车和步行约 22–31 分钟。', placeId: 'grand-hyatt' },
+      { id: 'grand-hyatt-luggage-pickup', time: '15:35—16:00', start: '15:35', end: '16:00', title: '先取行李，再休息', note: '拿到行李即可出发，遇到客流高峰不等整点。', type: 'estimated', placeId: 'grand-hyatt', key: true },
+      { id: 'metro-to-south', time: '16:00', start: '16:00', title: '带行李离店去北京南站', note: '王府井乘 8 号线往瀛海，永定门外换 14 号线往张郭庄，至北京南站。', type: 'estimated', placeId: 'wangfujing-metro', key: true },
+      { id: 'south-rail-entry', time: '16:33—16:48', start: '16:33', end: '16:48', title: '预计抵达铁路进站区', note: '距发车约 21–36 分钟，仍需安检、找检票口。时间紧先问站务人员能否走快速进站厅。', type: 'estimated', placeId: 'beijing-south' },
       { id: 'g1097-departure', time: '17:09', start: '17:09', title: 'G1097 出发', type: 'fixed', placeId: 'beijing-south', key: true },
       { id: 'g1097-arrival', time: '22:14', start: '22:14', title: '抵达杭州东站', type: 'fixed', placeId: 'hangzhou-east', key: true },
       { id: 'home-arrival', time: '23:10 左右', start: '23:10', title: '预计到家', type: 'estimated' },
     ],
-    timelineNote: '12:15 查回程，等车加车程超过 35 分钟就提前收尾。预计 16:15 到北京南，距发车 54 分钟，先安检再找检票口。',
+    timelineNote: '全日步行约 6–7 公里。若 10:45 才离店，压缩北海拍照时间，或在北门改走银锭桥近路。',
     sections: [
-      {
-        id: featuredMeals['made-in-china'].detailId, title: '长安壹号 · Made in China', status: '午餐首选', placeId: 'made-in-china',
-        intro: '午餐以北京烤鸭为核心。午市 11:30—14:30，计划 13:15 到店。',
-        points: ['优先看半只烤鸭、一道京菜和一道蔬菜，面点或甜品按食量决定。'],
-      },
-      {
-        id: 'day-four-travel', title: '东方君悦 → 北京南站', placeId: 'beijing-south',
-        intro: '午餐后在酒店领取行李，15:15 左右出发，预计 16:15 抵达北京南站。晚餐在高铁途中解决。',
-      },
+      { id: 'park-ticket', title: '北海公园 · 大门票', placeId: 'beihai-south', intro: '淡季每人 ¥5，两人 ¥10。只看白塔外观，不买联票，不环湖。' },
+      { id: 'day-four-travel', title: '东方君悦 → 北京南站', placeId: 'beijing-south', intro: '从酒店到铁路进站口预估 33–48 分钟。16:00 是带行李离店的时间。假期客流大，能早走就早走。' },
     ],
-    notes: [
-      '确认半只烤鸭是否供应及是否需要预留。',
-      `午餐留出 75 分钟。退房前查看 ¥${diningCredit} 餐饮额度的使用条件。`,
-      '用餐后取行李，15:15 左右出发前往北京南站。',
-      '游览以预留足够返程时间为准。',
-    ],
+    notes: ['13:10 之后才结束午餐或路面湿滑，优先走近路。', '钟鼓楼以广场外观为主，不等 15:00 击鼓。', '步行、换乘和到站时间均为估算，以现场通行和列车信息为准。'],
   },
 ]
 
@@ -265,6 +254,21 @@ export const palaceVisit = {
   galleryNote: '入院后扫码购买钟表馆、珍宝馆门票，每馆每人 10 元，两人共 40 元。',
   ticketUrl: 'https://ticket.dpm.org.cn/',
   duration: '3 小时 45 分钟',
+}
+
+function afternoonWalk(walk: CitywalkRouteId): TimelineEntry[] {
+  return citywalkRoutes[walk].stops.slice(6).map(stop => {
+    const time = stop.id === 'yinding' ? '13:10—14:45' : stop.window!
+    const [start, end] = time.split('—')
+    return { id: 'walk-' + stop.id, time, start, end, title: stop.name, type: 'estimated', placeId: stop.placeId,
+      note: stop.id === 'yinding' ? '预留到 14:45，走前海北沿、银锭桥，早到可提前返程。' : stop.summary }
+  })
+}
+
+export function dayForWalk(day: ItineraryDay, walk: CitywalkRouteId): ItineraryDay {
+  if (day.id !== 'day-04' || walk === 'A') return day
+  return { ...day, timeline: day.timeline.flatMap(entry => entry.id === 'walk-gongwang' ? afternoonWalk(walk)
+    : entry.id.startsWith('walk-') ? [] : [entry]) }
 }
 
 export function timelinePlaceId(entry: TimelineEntry, walk: CitywalkRouteId) {

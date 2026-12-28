@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260">
+  <title>北海冬日 · 永安桥与白塔意景</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c7dadb"/><stop offset="1" stop-color="#fff5e2"/></linearGradient>
+    <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#a8c7c5"/><stop offset="1" stop-color="#e0e7e0"/></linearGradient>
+    <g id="pine" fill="#284c46"><path d="M-1 0l-2-39 4 3L2 0zM0-16l-18-11 19 8 14-17-13 20z"/><path d="M-23-26q-6-4 1-8 2-6 12-4-3-5 6-7 5-8 16-3 9 0 8 6 10 0 6 7l-18 1-8 5z"/></g>
+    <g id="pavilion"><path fill="#983f2f" d="M-34 0v-25h68V0z"/><path fill="#353f3c" d="M-47-25Q-20-25-13-39h26q6 14 34 14l-5 4h-84z"/><path stroke="#e8c694" stroke-width="2" d="M-42-21h84M-15-39h30"/><path stroke="#452d26" stroke-width="9" d="M-20-15v15M0-15v15M20-15v15"/></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h720v200H0z"/><circle cx="548" cy="65" r="34" fill="#fcf2d9"/>
+  <path fill="#9badab" d="M0 147l74-22 42 7 80-23 80 24 107-23 108 21 87-18 142 23v58H0z"/>
+  <path fill="#627f74" d="M0 155q98 3 162-21t107-17q87-43 170 3 48-5 106 23t175 10v41H0z"/>
+  <g transform="translate(353 101)" stroke="#82867a" stroke-width="1.2" fill="#fffbed">
+    <path d="M-23 0v-5h5v-6q-13-22 6-32l4-2 3-24H5l3 24 4 2q19 10 6 32v6h5v5z"/>
+    <path d="M-10-46H10M-16-11H16M-18-6H18M-6-52H6M-6-56H6M-6-60H6M-6-64H6"/>
+    <path fill="#97744c" d="M-10-70L0-77l10 7zM0-77v-7"/><path fill="#b67850" d="M-4-37h8v8h-8z"/>
+  </g>
+  <path fill="#375b50" d="M0 175l130-26 64 6 78-37 44-4 18-14h43l40 24 61 3 59 27 89-2 94 20v20H0z"/>
+  <use href="#pine" transform="translate(280 140) scale(.75)"/><use href="#pine" transform="translate(408 134) scale(.68)"/><use href="#pine" transform="translate(487 160) scale(.9)"/><use href="#pine" transform="translate(180 160) scale(.7)"/>
+  <path fill="#aa503c" d="M160 169l106-15 33-32 8 4-34 37 198-7 88 18v14H160z"/>
+  <use href="#pavilion" transform="translate(352 134) scale(.72)"/><use href="#pavilion" transform="translate(352 174)"/>
+  <use href="#pine" transform="translate(245 177)"/><use href="#pine" transform="translate(444 176)"/>
+  <path fill="url(#lake)" d="M0 183h720v77H0z"/>
+  <path stroke="#fffbed" stroke-width="2" d="M45 203h175m-87 13h156m121-9h160m-76 19h172M167 238h94m16 9h111m197-51h110"/>
+  <path fill="#e3dece" stroke="#888e83" stroke-width="2" d="M-5 248Q158 175 353 165v14q-32 2-37 16h-15q-6-22-53 6l-15 2q-15-30-72 16l-20 4q-16-39-88 27L0 263z"/>
+  <path stroke="#fff9e9" stroke-width="5" fill="none" d="M0 228Q161 159 350 156M16 217v22m45-38v21m49-37v20m46-32v18m42-28v17m38-23v14m34-20v15m29-16v13m25-15v14m22-15v13"/>
+  <path stroke="#3d4844" stroke-linecap="round" fill="none" d="M728 204Q660 150 641 52L601-4M661 115l-61-42-20-45M625 89l-53-10-32-23M655 95l20-57-4-40" stroke-width="6"/>
+  <path stroke="#46534e" fill="none" stroke-width="2" d="M600 72l-54-39-10-32m36 78-44 7-25-5m144-15 6-43 20-21m-87 37 6-39m80 49 48-31m-77 44-44-17-46-60m-13 71-29-30m36 8-44-13m126 27-1-36"/>
+</svg>

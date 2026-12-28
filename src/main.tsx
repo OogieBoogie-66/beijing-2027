@@ -9,7 +9,7 @@ import CitywalkGuide from './citywalk-guide'
 import DiningGuide from './dining-guide'
 import Places from './places'
 import Checklist from './checklist'
-import { itinerary, type DayId } from './itinerary-data'
+import { dayForWalk, itinerary, type DayId } from './itinerary-data'
 import { beijingTime, useTripState } from './state'
 import { featuredMeals, isFeaturedRestaurant } from './trip-data'
 import './styles.css'
@@ -58,14 +58,14 @@ function App() {
   const [now, setNow] = useState(() => new Date())
   const local = beijingTime(now)
   const defaultDay = itinerary.find(day => day.date === local.date) ?? itinerary[0]
-  const selectedDay = route.day ?? defaultDay
+  const selectedDay = dayForWalk(route.day ?? defaultDay, state.winterWalk)
   const view = route.universal ? 'universal' : route.palace ? 'palace' : route.citywalk ? 'citywalk' : route.section
   const viewTitle = {
     overview: siteTitle,
     itinerary: `${selectedDay.title} · 四日行程`,
     universal: '电影世界的一日冒险',
     palace: '故宫建筑导览',
-    citywalk: '老北京城市文化导览',
+    citywalk: '从北海走到什刹海',
     dining: route.restaurantId ? `${featuredMeals[route.restaurantId].name} · 北京餐桌` : '北京餐桌',
     places: '地点索引',
     checklist: '出发准备',
@@ -146,7 +146,7 @@ function App() {
       {route.section === 'overview' && <Overview now={now} state={state} onDay={openDay} dailyHref="#itinerary" />}
       {route.universal && <UniversalGuide state={state} update={setState} now={now} />}
       {route.palace && <PalaceGuide progress={state.palace} update={change => setState(previous => ({ ...previous, palace: change(previous.palace) }))} />}
-      {route.citywalk && <CitywalkGuide selected={state.walk} times={state.times} onSelect={walk => setState(previous => ({ ...previous, walk }))} />}
+      {route.citywalk && <CitywalkGuide selected={state.winterWalk} times={state.times} onSelect={walk => setState(previous => ({ ...previous, winterWalk: walk }))} />}
       {route.section === 'dining' && <DiningGuide key={route.restaurantId ?? 'dining'} restaurantId={route.restaurantId} state={state} update={setState} />}
       {route.section === 'itinerary' && !route.universal && !route.palace && !route.citywalk &&
         <Itinerary day={selectedDay} detailId={route.detailId} onDay={openDay} today={local.date} time={local.time} state={state} update={setState} />}
