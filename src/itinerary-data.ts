@@ -34,6 +34,7 @@ export interface ItineraryDay {
   weekdayEnglish: string
   title: string
   englishTitle: string
+  forecast: string
   goal: string
   overview: string
   dining: string
@@ -58,7 +59,8 @@ export const itinerary: ItineraryDay[] = [
     weekdayEnglish: 'THU',
     title: '抵达与烟火',
     englishTitle: 'ARRIVAL & LOCAL FLAVOURS',
-    goal: '舒适抵达北京，体验老北京铜锅涮肉，入住诺金度假酒店，为次日环球影城做好准备。',
+    forecast: '晴 · −10 至 1°C',
+    goal: '抵京后吃一顿铜锅涮肉，早点回诺金休息。下车前把外套、帽子和手套拿出来。',
     overview: '杭州前往北京',
     dining: '鸦儿李记铜锅涮肉',
     stay: '北京环球度假区诺金度假酒店',
@@ -67,7 +69,7 @@ export const itinerary: ItineraryDay[] = [
       { id: 'hangzhou-lunch', time: '12:00—13:00', start: '12:00', end: '13:00', title: '午餐', type: 'estimated' },
       { id: 'hangzhou-west-arrival', time: '14:15 前', start: '14:15', title: '抵达杭州西站', type: 'estimated', placeId: 'hangzhou-west', key: true },
       { id: 'g550-departure', time: '14:58', start: '14:58', title: 'G550 出发', type: 'fixed', placeId: 'hangzhou-west', key: true },
-      { id: 'g550-arrival', time: '19:36', start: '19:36', title: '抵达北京南站', type: 'fixed', placeId: 'beijing-south', key: true },
+      { id: 'g550-arrival', time: '19:36', start: '19:36', title: '抵达北京南站', note: '带齐行李，按站内指引前往网约车上客区。', type: 'fixed', placeId: 'beijing-south', key: true },
       { id: 'beijing-south-pickup', time: '19:36—20:00', start: '19:36', end: '20:00', title: '出站、前往网约车上客区', type: 'estimated', placeId: 'beijing-south' },
       { id: 'taxi-to-yaer-li', time: '20:00—20:25', start: '20:00', end: '20:25', title: '打车前往鸦儿李记天坛店', type: 'estimated', placeId: 'yaer-li' },
       mealTimeline('yaer-li', '铜锅涮肉晚餐'),
@@ -75,11 +77,11 @@ export const itinerary: ItineraryDay[] = [
       { id: 'nuo-check-in', time: '22:40—23:10', start: '22:40', end: '23:10', title: '入住、洗漱', type: 'estimated', placeId: 'nuo', key: true },
       { id: 'day-one-rest', time: '23:10 左右', start: '23:10', title: '休息', type: 'estimated' },
     ],
-    timelineNote: '除高铁时间外，其余均为预计时间。',
+    timelineNote: '杭州西出发，回程到杭州东。北京南出站留了 24 分钟，若取行李或候车慢，晚餐顺延，别赶路。',
     sections: [
       {
         id: featuredMeals['yaer-li'].detailId, title: '鸦儿李记·天坛店（龙潭湖）', status: '晚餐首选', placeId: 'yaer-li',
-        intro: '老北京铜锅涮肉。确认晚间接待与最后点单时间后再出发。',
+        intro: '天坛店营业至 22:30，预计 20:25 到店吃铜锅涮肉。',
         points: ['鲜切羊肉、手切羊肉', '麻酱蘸料、糖蒜、烧饼和适量蔬菜'],
       },
       {
@@ -88,12 +90,11 @@ export const itinerary: ItineraryDay[] = [
       },
       {
         id: 'day-one-hotel', title: '北京环球度假区诺金度假酒店', placeId: 'nuo',
-        intro: '入住一晚，方便次日利用提前入园权益。简单解决早餐，退房后寄存行李，离园后取回。',
+        intro: '到店后先问早享入口和时间，收好次日要寄存的行李。争取 23:10 休息，早上退房后直接寄存。',
       },
     ],
     notes: [
-      '核实鸦儿李记最后点单时间。',
-      '根据列车实际到站时间及餐厅排队情况决定是否切换备选。',
+      '若天坛店排队较久，可改去赵公口店。两店都要久等，就在车站附近简餐后直奔诺金。',
       '晚餐后直接回酒店休息，当晚不安排跨年活动、其他景点或前往通州老城区觅食。',
     ],
   },
@@ -105,13 +106,14 @@ export const itinerary: ItineraryDay[] = [
     weekdayEnglish: 'FRI',
     title: '奇幻与冒险',
     englishTitle: 'A DAY OF WONDER',
-    goal: '把一整天留给北京环球影城，按排队和游玩体验决定项目及用餐。',
+    forecast: '晴转多云 · −8 至 0°C',
+    goal: '早享先玩一个核心项目，午后留给演出和街景。风大时去功夫熊猫区暖一暖。',
     overview: '北京环球影城全天',
     dining: '根据游玩情况灵活决定',
     stay: '北京东方君悦大酒店',
     timeline: [
-      { id: 'universal-breakfast', time: '早晨', title: '起床、简单早餐', type: 'estimated' },
-      { id: 'nuo-check-out', time: '入园前', title: '诺金退房、寄存行李', type: 'estimated', placeId: 'nuo', key: true },
+      { id: 'universal-breakfast', time: '早晨', title: '起床、简单早餐', note: '从酒店通知的入园时刻往前推 75 分钟，起床后先吃早餐。', type: 'estimated' },
+      { id: 'nuo-check-out', time: '入园前', title: '诺金退房、寄存行李', note: '早餐和整理约 30 分钟，退房寄存约 15 分钟，步行、安检和排队留 30 分钟。', type: 'estimated', placeId: 'nuo', key: true },
       { id: 'universal-entry', time: '上午', title: '利用提前入园权益进入环球影城', type: 'estimated', placeId: 'universal', key: true },
       { id: 'universal-lunch', time: '中午', title: '园区内午餐', type: 'estimated', placeId: 'universal' },
       { id: 'universal-afternoon', time: '下午', title: '游乐项目、主题区域、演出及拍照', type: 'estimated', placeId: 'universal' },
@@ -119,12 +121,12 @@ export const itinerary: ItineraryDay[] = [
       { id: 'nuo-luggage-pickup', time: '离园后', title: '诺金取行李', type: 'estimated', placeId: 'nuo', key: true },
       { id: 'grand-hyatt-check-in', time: '夜间', title: '打车前往东方君悦，办理入住', type: 'estimated', placeId: 'grand-hyatt', key: true },
     ],
-    timelineNote: '起床时间、提前入园时间、项目顺序和演出安排临近出发后更新。',
+    timelineNote: '门票和双人早享均已确认。前一晚问清入园时刻，留约 75 分钟吃早餐、退房、寄存和安检。',
     sections: [
       {
         id: 'universal-visit', title: '北京环球影城', placeId: 'universal', status: '全天游玩',
         intro: '按实时排队调整游玩顺序。优先级用于取舍，完成项目的数量随当天体验决定。',
-        points: ['实际园区营业时间、提前入园权益与适用项目待核实。', '两人门票预算 ¥1,300—1,600，实际成交价格待填写。'],
+        points: ['元旦园区 09:00–20:00，城市大道 07:00–22:00。以当天公告为准。', '用官方 App 看实时排队和演出，选一场两个人都想看的，先记下最晚入场时间。'],
       },
       {
         id: 'universal-meals', title: '全天餐饮安排',
@@ -132,14 +134,14 @@ export const itinerary: ItineraryDay[] = [
       },
       {
         id: 'day-two-hotel-transfer', title: '诺金 → 东方君悦', placeId: 'grand-hyatt',
-        intro: '离园后回诺金取行李，再打车前往东方君悦入住。交通预算 ¥90—140。',
+        intro: '离园后回诺金取行李，给步行、取件和等车留约 30 分钟。去东方君悦的车程看实时导航，交通预算 ¥90—140。',
       },
     ],
     notes: [
       '暂不购买优速通。',
-      '确认提前入园权益、适用项目及实际园区营业时间。',
-      '根据实时排队调整顺序，以游玩体验为优先。',
-      '离园后返回诺金取行李。',
+      '先看早享开放清单，再决定是否直奔霍格沃茨。',
+      '连续玩过两个刺激项目就换一场演出。11 点多找室内座位，避开午餐高峰。',
+      '离园先回诺金取行李。若抵店较晚，提前告知东方君悦。',
     ],
   },
   {
@@ -150,25 +152,26 @@ export const itinerary: ItineraryDay[] = [
     weekdayEnglish: 'SAT',
     title: '宫阙与人文',
     englishTitle: 'THE IMPERIAL CITY',
-    goal: '感受故宫的皇家建筑与历史文化，体验北京传统饭庄，晚上充分休息。',
-    overview: '故宫、景山公园（可选）',
+    forecast: '多云 · −7 至 1°C',
+    goal: '故宫下午场已订。看过三大殿，向东逛钟表馆和珍宝馆，再从神武门出宫。',
+    overview: '故宫中轴线、钟表馆、珍宝馆',
     dining: '玉华台、嘉宾轩',
     stay: '北京东方君悦大酒店',
     timeline: [
-      { id: 'day-three-wake', time: '09:00', start: '09:00', title: '起床', type: 'fixed', note: '是否改为自然醒待确认。' },
+      { id: 'day-three-wake', time: '09:00', start: '09:00', title: '起床', type: 'estimated', note: '前晚若睡得迟，可压缩早餐后的整理时间。' },
       { id: 'day-three-breakfast', time: '09:20—10:15', start: '09:20', end: '10:15', title: '嘉宾轩早餐', type: 'estimated', placeId: 'grand-hyatt' },
-      { id: 'day-three-hotel-morning', time: '10:15—11:00', start: '10:15', end: '11:00', title: '酒店休息、整理', type: 'estimated', placeId: 'grand-hyatt' },
-      { id: 'meridian-gate-arrival', time: '11:00—11:45', start: '11:00', end: '11:45', title: '前往故宫午门，预留安检时间', type: 'estimated', placeId: 'meridian-gate', key: true },
-      { id: 'palace-walk', time: '11:45—14:15', start: '11:45', end: '14:15', title: '故宫游览', type: 'estimated', note: '下午场待预约。', placeId: 'forbidden-city', key: true },
-      { id: 'jingshan-walk', time: '14:15—15:00', start: '14:15', end: '15:00', title: '景山公园', type: 'optional', placeId: 'jingshan' },
-      { id: 'taxi-to-yuhuatai', time: '15:00—15:30', start: '15:00', end: '15:30', title: '打车前往玉华台', type: 'estimated', placeId: 'yuhuatai' },
-      mealTimeline('yuhuatai', '玉华台午餐'),
-      { id: 'day-three-hotel-return', time: '16:30—17:10', start: '16:30', end: '17:10', title: '返回东方君悦', type: 'estimated', placeId: 'grand-hyatt' },
-      { id: 'day-three-hotel-rest', time: '17:10 以后', start: '17:10', title: '酒店休息', type: 'estimated', placeId: 'grand-hyatt' },
+      { id: 'day-three-hotel-morning', time: '10:15—10:45', start: '10:15', end: '10:45', title: '整理随身物品，备好小食和水', type: 'estimated', placeId: 'grand-hyatt' },
+      { id: 'meridian-gate-arrival', time: '10:45—11:45', start: '10:45', end: '11:45', title: '前往故宫午门，预留安检时间', type: 'estimated', placeId: 'meridian-gate', key: true },
+      { id: 'palace-walk', time: '11:45—15:30', start: '11:45', end: '15:30', title: '故宫游览', type: 'estimated', note: '午门验票后扫码购两馆票。先看三大殿，约 13:00 转东侧，14:40 前后往御花园方向走。', placeId: 'forbidden-city', key: true },
+      { id: 'jingshan-walk', time: '出宫后', title: '景山公园', note: '14:45 前已出神武门、体力充足才考虑。15:30 前回到上车点。', type: 'optional', placeId: 'jingshan' },
+      { id: 'taxi-to-yuhuatai', time: '15:30—16:00', start: '15:30', end: '16:00', title: '打车前往玉华台', note: '出神武门后按导航走到可上车处，再叫车去裕中西里店。等车久就顺延午餐。', type: 'estimated', placeId: 'yuhuatai' },
+      mealTimeline('yuhuatai', '玉华台延迟午餐'),
+      { id: 'day-three-hotel-return', time: '17:00—17:40', start: '17:00', end: '17:40', title: '返回东方君悦', type: 'estimated', placeId: 'grand-hyatt' },
+      { id: 'day-three-hotel-rest', time: '17:40 以后', start: '17:40', title: '酒店休息', type: 'estimated', placeId: 'grand-hyatt' },
       { id: 'grand-club-evening', time: '傍晚', title: '嘉宾轩欢乐时光', type: 'estimated', placeId: 'grand-hyatt' },
       { id: 'day-three-hotel-evening', time: '晚间', title: '酒店自由活动', type: 'estimated', placeId: 'grand-hyatt' },
     ],
-    timelineNote: '故宫可以适当延长，跳过景山时可提前午餐。',
+    timelineNote: '两馆优先，景山机动。午餐较晚，中途留 15 分钟在允许用餐处休息、补充体力。',
     sections: [
       {
         id: 'jingshan-visit', title: '景山公园', status: '可选', placeId: 'jingshan',
@@ -176,7 +179,7 @@ export const itinerary: ItineraryDay[] = [
       },
       {
         id: featuredMeals.yuhuatai.detailId, title: '玉华台饭庄 · 裕中西里店', status: '午餐首选', placeId: 'yuhuatai',
-        intro: '传统淮扬菜，午后连续点单待确认。用餐时间随故宫游览进度调整。',
+        intro: '传统淮扬菜，营业时间 11:00—21:00。用餐时间随故宫游览进度调整。',
         points: ['若供应，炝虎尾与响油鳝糊二选一。', '清炖狮子头、豆制品和时令蔬菜按当天菜单及份量取舍。'],
       },
       {
@@ -185,10 +188,9 @@ export const itinerary: ItineraryDay[] = [
       },
     ],
     notes: [
-      '预约 1 月 2 日故宫下午场，提醒为 2026 年 12 月 26 日 19:50。',
+      '仅预约故宫，可沿东筒子河经阙左门前往午门，随现场指引通行。',
       '故宫游览优先，午餐及餐厅备选随游览进度调整。',
-      '核实玉华台午后连续点餐情况。',
-      '返回东方君悦后安排酒店休息。',
+      '嘉宾轩按到店时间和食量决定。睡前收好行李，次早只留洗漱用品。',
     ],
   },
   {
@@ -199,30 +201,31 @@ export const itinerary: ItineraryDay[] = [
     weekdayEnglish: 'SUN',
     title: '胡同与告别',
     englishTitle: 'OLD BEIJING, ONE LAST TIME',
-    goal: '自然醒，体验老北京城市文化，享用北京烤鸭，从容返回杭州。',
+    forecast: '晴转多云 · −5 至 3°C',
+    goal: '选一条胡同路线，回酒店吃烤鸭。湖面风大或路滑时，走到银锭桥就收尾。',
     overview: '老北京文化 Citywalk',
     dining: '长安壹号北京烤鸭',
     stay: '返回杭州',
     timeline: [
       { id: 'day-four-wake', time: '09:00 左右', start: '09:00', title: '自然醒', type: 'estimated' },
-      { id: 'day-four-breakfast', time: '09:20—10:15', start: '09:20', end: '10:15', title: '嘉宾轩早餐', type: 'estimated', placeId: 'grand-hyatt' },
-      { id: 'grand-hyatt-check-out', time: '10:15—10:45', start: '10:15', end: '10:45', title: '整理行李、退房寄存', type: 'estimated', placeId: 'grand-hyatt', key: true },
-      { id: 'citywalk-arrival', time: '10:45—11:15', start: '10:45', end: '11:15', title: '前往文化游览区域', type: 'estimated' },
-      { id: 'beijing-citywalk', time: '11:15—12:45', start: '11:15', end: '12:45', title: '北京文化 Citywalk', type: 'estimated', note: '根据天气、体力和兴趣在两套方案中择一。' },
-      { id: 'day-four-hotel-return', time: '12:45—13:15', start: '12:45', end: '13:15', title: '返回东方君悦', type: 'estimated', placeId: 'grand-hyatt' },
+      { id: 'day-four-breakfast', time: '09:20—10:00', start: '09:20', end: '10:00', title: '嘉宾轩早餐', type: 'estimated', placeId: 'grand-hyatt' },
+      { id: 'grand-hyatt-check-out', time: '10:00—10:30', start: '10:00', end: '10:30', title: '整理行李、退房寄存', note: '先问退房后能否抵扣午餐，再结账。', type: 'estimated', placeId: 'grand-hyatt', key: true },
+      { id: 'citywalk-arrival', time: '10:30—11:00', start: '10:30', end: '11:00', title: '前往文化游览区域', type: 'estimated' },
+      { id: 'beijing-citywalk', time: '11:00—12:30', start: '11:00', end: '12:30', title: '北京文化 Citywalk', type: 'estimated', note: '根据天气、体力和兴趣在两套方案中择一。' },
+      { id: 'day-four-hotel-return', time: '12:30—13:15', start: '12:30', end: '13:15', title: '返回东方君悦', type: 'estimated', placeId: 'grand-hyatt' },
       mealTimeline('made-in-china', '长安壹号午餐'),
-      { id: 'grand-hyatt-luggage-pickup', time: '14:30—15:15', start: '14:30', end: '15:15', title: '酒店休息、领取行李', type: 'estimated', placeId: 'grand-hyatt', key: true },
+      { id: 'grand-hyatt-luggage-pickup', time: '14:30—15:15', start: '14:30', end: '15:15', title: '酒店休息、领取行李', note: '先取行李，14:45 查路况。等车加车程超过一小时就提前出发，目标 16:15 到站。', type: 'estimated', placeId: 'grand-hyatt', key: true },
       { id: 'taxi-to-beijing-south', time: '15:15', start: '15:15', title: '出发前往北京南站', type: 'estimated', placeId: 'beijing-south', key: true },
       { id: 'beijing-south-return-arrival', time: '16:15 左右', start: '16:15', title: '抵达北京南站', type: 'estimated', placeId: 'beijing-south' },
       { id: 'g1097-departure', time: '17:09', start: '17:09', title: 'G1097 出发', type: 'fixed', placeId: 'beijing-south', key: true },
       { id: 'g1097-arrival', time: '22:14', start: '22:14', title: '抵达杭州东站', type: 'fixed', placeId: 'hangzhou-east', key: true },
       { id: 'home-arrival', time: '23:10 左右', start: '23:10', title: '预计到家', type: 'estimated' },
     ],
-    timelineNote: '当天选择一条 Citywalk 路线。15:15 左右从酒店出发，返程车次 G1097 于 17:09 发车。',
+    timelineNote: '12:15 查回程，等车加车程超过 35 分钟就提前收尾。预计 16:15 到北京南，距发车 54 分钟，先安检再找检票口。',
     sections: [
       {
         id: featuredMeals['made-in-china'].detailId, title: '长安壹号 · Made in China', status: '午餐首选', placeId: 'made-in-china',
-        intro: '午餐以北京烤鸭为核心。到店时段、半只供应与烤鸭预留一并确认。',
+        intro: '午餐以北京烤鸭为核心。午市 11:30—14:30，计划 13:15 到店。',
         points: ['优先看半只烤鸭、一道京菜和一道蔬菜，面点或甜品按食量决定。'],
       },
       {
@@ -232,7 +235,7 @@ export const itinerary: ItineraryDay[] = [
     ],
     notes: [
       '确认半只烤鸭是否供应及是否需要预留。',
-      `确认 ${featuredMeals['made-in-china'].start} 到店是否能够正常完成用餐，并核实 ¥${diningCredit} 餐饮额度适用规则。`,
+      `午餐留出 75 分钟。退房前查看 ¥${diningCredit} 餐饮额度的使用条件。`,
       '用餐后取行李，15:15 左右出发前往北京南站。',
       '游览以预留足够返程时间为准。',
     ],
@@ -258,12 +261,10 @@ export const universalProjectGroups = [
 
 export const palaceVisit = {
   date: '2027-01-02',
-  session: '下午场',
-  status: '待预约',
-  reminder: '2026 年 12 月 26 日 19:50',
-  releaseNote: '预计 20:00 放票，以官方规则为准。',
+  status: '下午场已预订',
+  galleryNote: '入院后扫码购买钟表馆、珍宝馆门票，每馆每人 10 元，两人共 40 元。',
   ticketUrl: 'https://ticket.dpm.org.cn/',
-  duration: '2.5—3 小时',
+  duration: '3 小时 45 分钟',
 }
 
 export function timelinePlaceId(entry: TimelineEntry, walk: CitywalkRouteId) {

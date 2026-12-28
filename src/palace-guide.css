@@ -45,15 +45,7 @@
 
 .palace-live-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(235px, .43fr); align-items: start; gap: clamp(26px, 4vw, 58px); margin-top: 22px; }
 .palace-live-stop { min-width: 0; }
-.palace-stop-header { position: relative; padding: clamp(19px, 3.3vw, 34px); background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--accent); }
-.palace-stop-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 11px; }
-.palace-stop-top .kicker { font-size: 10px; }
-.palace-stop-top .kicker span { letter-spacing: .04em; }
-.palace-stop-progress { font-size: 11px; color: var(--muted); }
-.palace-stop-header h2 { font-size: clamp(44px, 6.6vw, 76px); line-height: 1.11; letter-spacing: .035em; margin: 4px 0 9px; overflow-wrap: anywhere; }
 .palace-stop-summary { font-size: 15px; line-height: 1.55; }
-.palace-stop-meta { display: flex; flex-wrap: wrap; gap: 1px 13px; margin-top: 8px; color: var(--muted); font-size: 11px; }
-.palace-stop-meta > span:first-child { font-weight: 650; color: var(--accent); }
 
 .palace-look { padding: 14px 0; }
 .palace-look h3, .palace-exit-plans h3 { font-size: 21px; margin-bottom: 4px; }
@@ -69,7 +61,7 @@
 .palace-stop-actions .outline-button:disabled { color: var(--muted); opacity: .55; cursor: default; background: transparent; }
 .palace-visited-button[aria-pressed="true"] { color: var(--green); border-color: var(--green); background: #e7ecdf; }
 .palace-quick-actions { display: flex; justify-content: space-between; gap: 5px; }
-.palace-quick-actions button, .palace-read-to-stop { min-height: 44px; padding: 0 4px; background: transparent; border: 0; }
+.palace-quick-actions button, .palace-detour button, .palace-read-to-stop { min-height: 44px; padding: 0 4px; background: transparent; border: 0; }
 .palace-live-stop .disclosure-body { color: var(--ink); }
 .palace-live-stop .disclosure-body .palace-photo { max-width: 520px; }
 
@@ -178,8 +170,6 @@
   .palace-guide-title > p span { font-size: 10px; }
   .palace-mode button { flex: 1; min-height: 46px; }
   .palace-live-layout { grid-template-columns: 1fr; gap: 16px; margin-top: 13px; }
-  .palace-stop-header { padding: 13px 14px; }
-  .palace-stop-header h2 { font-size: clamp(37px, 9.7vw, 52px); margin: 3px 0 5px; }
   .palace-look { padding: 10px 0; }
   .palace-shortcuts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .palace-route-panel { padding-top: 9px; }
@@ -199,28 +189,64 @@
 }
 
 .palace-tools { display: flex; justify-content: space-between; align-items: center; }
-.palace-stop-header { background: var(--night); color: white; padding: clamp(15px, 3vw, 28px); }
-.palace-stop-header :is(.kicker, .kicker span, .palace-stop-progress, .palace-stop-summary, .palace-stop-meta span) { color: #e4edf0; }
-.palace-stop-header h2 { color: white; }
 
 @media (max-width: 760px) {
   .palace-guide-title h1 { font-size: 31px; margin: 8px 0; }
   .palace-mode { border-top: 0; }
   .palace-guide-title > p, .palace-guide-title > p span { font-size: 12px; }
   .palace-guide-title { flex-wrap: wrap; gap: 4px 14px; }
-  .palace-stop-header .kicker { font-size: 12px; letter-spacing: .06em; }
-  .palace-stop-header { padding: 18px; border: 0; }
-  .palace-stop-header h2 { font-size: 34px; margin-block: 8px; }
   .palace-reading-intro .kicker { display: none; }
   .palace-reading-intro h2 { font-size: 32px; margin: 10px 0 12px; }
   .palace-reading-intro p:not(.kicker) { font-size: 15px; line-height: 1.75; }
 }
 
 @media (max-width: 760px) {
-  .palace-stop-header h2 { font-size: 36px; margin-block: 10px; }
-  .palace-stop-header .kicker { font-weight: 500; letter-spacing: .025em; }
   .palace-stop-summary, .palace-reading-stop p { line-height: 1.75; }
   .palace-stop-actions .outline-button { border-color: transparent; background: none; }
   .palace-stop-actions button { border-radius: var(--control-radius); }
   .palace-reading-stop { padding-block: var(--section-gap); }
+}
+
+.palace-detour { margin-block: var(--group-gap); padding-left: 14px; border-left: 2px solid var(--accent); }
+.palace-detour strong { color: var(--accent); font-size: 16px; }
+.palace-detour p { margin-top: 6px; line-height: 1.7; }
+
+.palace-mode { position: sticky; top: 0; z-index: 6; background: var(--paper); }
+.palace-mode button[aria-pressed=true] { background: transparent; }
+.palace-live-stop, .palace-reading-stop, .palace-reading-intro, .palace-chapter, .palace-architecture,
+.palace-all-stops, #palace-extension-title { scroll-margin-top: 62px; }
+.palace-scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  aspect-ratio: 2 / 1;
+  color: white;
+  background: var(--night);
+}
+.palace-scene img, .palace-scene::after { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.palace-scene::after { content: ''; z-index: -1; background: linear-gradient(transparent 28%, #10171435 48%, #10181ce6); }
+.palace-scene-caption { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 5px; padding: clamp(16px,3vw,30px); }
+.palace-scene-caption p { grid-column: 1/-1; font-size: 13px; font-weight: 550; letter-spacing: .04em; }
+.palace-scene-caption h2 { font-size: clamp(32px,8vw,54px); line-height: 1.14; letter-spacing: .05em; }
+.palace-scene-caption span { font-size: 13px; padding-bottom: 2px; }
+.palace-scene-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; margin: 8px 0 16px; color: var(--muted); font-size: 11px; }
+.palace-scene-meta span:first-child { color: var(--accent); font-weight: 550; font-size: 12px; }
+.palace-scene-meta a { text-decoration: underline; text-underline-offset: 2px; }
+.palace-stop-summary { font-size: 16px; }
+.palace-look { padding: 18px 0; }
+.palace-look h3 { margin-bottom: 8px; }
+.palace-look li { line-height: 1.7; font-size: 15px; }
+.palace-next-stop p { font-size: 13px; }
+.palace-guide .palace-tools button { min-height: 44px; border: none; padding: 0; background: transparent; }
+@media (max-width: 760px) {
+  .palace-guide-title { display: block; padding: 0 0 12px; }
+  .palace-guide-title > p { display: flex; gap: 8px; }
+  .palace-guide-title > p span::before { content: '·'; margin-right: 8px; }
+  .palace-live-layout { margin-top: 0; }
+  .palace-scene { margin-inline: calc(-1 * var(--gutter)); }
+  .palace-scene-caption { padding: 0 var(--gutter) 17px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .palace-scene { animation: reveal 180ms ease-out; }
 }

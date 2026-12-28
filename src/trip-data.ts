@@ -21,7 +21,7 @@ export const diningCredit = 200
 
 export const featuredMeals = {
   'yaer-li': { name: '鸦儿李记', dayId: 'day-01', date: '2026-12-31', dateLabel: '12.31', timelineId: 'copper-hotpot-dinner', detailId: 'yaer-li-dinner', start: '20:25', end: '21:40', min: 220, max: 300, occasion: '晚餐' },
-  yuhuatai: { name: '玉华台', dayId: 'day-03', date: '2027-01-02', dateLabel: '01.02', timelineId: 'yuhuatai-lunch', detailId: 'yuhuatai-meal', start: '15:30', end: '16:30', min: 250, max: 350, occasion: '午餐' },
+  yuhuatai: { name: '玉华台', dayId: 'day-03', date: '2027-01-02', dateLabel: '01.02', timelineId: 'yuhuatai-lunch', detailId: 'yuhuatai-meal', start: '16:00', end: '17:00', min: 250, max: 350, occasion: '午餐' },
   'made-in-china': { name: '长安壹号', dayId: 'day-04', date: '2027-01-03', dateLabel: '01.03', timelineId: 'made-in-china-lunch', detailId: 'made-in-china-meal', start: '13:15', end: '14:30', min: 450, max: 650, occasion: '午餐' },
 } as const
 
@@ -32,8 +32,8 @@ export function isFeaturedRestaurant(placeId: string | undefined): placeId is Re
 }
 
 export const hotels = [
-  { id: 'nuo', name: '北京环球度假区诺金度假酒店', english: 'NUO Resort Hotel – Universal Beijing Resort', dates: '2026.12.31 — 2027.01.01', nights: 1, inclusion: '不含早餐', benefits: ['套餐含 4 人提前入园名额，实际使用及转让规则待确认。', '1月1日简单解决早餐，退房后寄存行李，离园后取回。'], area: '环球度假区' },
-  { id: 'hyatt', name: '北京东方君悦大酒店', english: 'Grand Hyatt Beijing', dates: '2027.01.01 — 2027.01.03', nights: 2, inclusion: '嘉宾轩权益', benefits: ['两人嘉宾轩早餐及欢乐时光。', `¥${diningCredit} 餐饮额度，适用规则待确认。`, '1月2日晚留在酒店休息。1月3日退房寄存行李，午餐在长安壹号，离京前取回。'], area: '北京中心城区' },
+  { id: 'nuo', name: '北京环球度假区诺金度假酒店', english: 'NUO Resort Hotel – Universal Beijing Resort', dates: '2026.12.31 — 2027.01.01', nights: 1, inclusion: '不含早餐', benefits: ['两人提前入园权益已确认。入住时问清集合时间、入口和核验凭证。', '前一晚备好早餐。退房寄存行李，拍下寄存凭证，离园后取回。'], area: '环球度假区' },
+  { id: 'hyatt', name: '北京东方君悦大酒店', english: 'Grand Hyatt Beijing', dates: '2027.01.01 — 2027.01.03', nights: 2, inclusion: '嘉宾轩权益', benefits: ['入住时核对两人嘉宾轩早餐、欢乐时光的时段和地点。', `¥${diningCredit} 餐饮额度，先问长安壹号能否使用、退房后如何结账。`, '1月2日晚留在酒店休息。1月3日退房寄存行李，午餐在长安壹号，离京前取回。'], area: '北京中心城区' },
 ] as const
 
 export const diningOverview = [
@@ -65,9 +65,10 @@ export const moneyRange = (min: number, max: number) => min === max ? money(min)
 
 export const checklistGroups = [
   { title: '门票', items: [
-    { id: 'palace-alert', label: '故宫门票预约提醒已设置', done: true },
-    { id: 'universal', label: '确认环球影城门票', detail: '记录两人的实际购票金额。' },
-    { id: 'palace', label: '12月26日预约故宫下午场', detail: '19:50 提醒，预计 20:00 放票。', url: 'https://ticket.dpm.org.cn/' },
+    { id: 'universal-booked', label: '环球影城双人门票已确认', done: true },
+    { id: 'palace-booked', label: '1月2日故宫下午场已预订', done: true, url: 'https://ticket.dpm.org.cn/' },
+    { id: 'clock-ticket', label: '入院后扫码购买钟表馆门票' },
+    { id: 'treasure-ticket', label: '入院后扫码购买珍宝馆门票' },
   ] },
   { title: '交通', items: [
     { id: 'outbound', label: '去程 G550 已出票', done: true },
@@ -76,24 +77,23 @@ export const checklistGroups = [
   { title: '酒店', items: [
     { id: 'nuo', label: '诺金度假酒店住宿方案已确定', done: true },
     { id: 'hyatt', label: '东方君悦住宿方案已确定', done: true },
-    { id: 'early', label: '核实诺金提前入园权益', detail: '确认可使用名额、使用规则及适用项目。' },
-    { id: 'club', label: '核实东方君悦嘉宾轩权益' },
-    { id: 'credit', label: `确认 ¥${diningCredit} 餐饮额度使用规则` },
+    { id: 'early-confirmed', label: '诺金双人提前入园权益已确认', done: true },
+    { id: 'club', label: '核实嘉宾轩早餐及欢乐时光时段' },
+    { id: 'credit', label: `确认 ¥${diningCredit} 餐饮额度使用规则`, detail: '重点确认退房后在长安壹号用餐能否抵扣。' },
   ] },
   { title: '餐饮', items: [
     { id: 'meals', label: '重点餐厅已确定', done: true },
-    { id: 'hotpot', label: '核实鸦儿李记最后点单时间' },
-    { id: 'yuhuatai', label: '核实玉华台午后连续点餐情况' },
-    { id: 'roast-duck', label: `预约${featuredMeals['made-in-china'].name}`, detail: `确认 ${featuredMeals['made-in-china'].start} 到店是否能正常完成午餐。` },
+    { id: 'meal-hours', label: '三家餐厅营业时间已确认', done: true },
+    { id: 'roast-duck', label: `预约${featuredMeals['made-in-china'].name}`, detail: `1 月 3 日 ${featuredMeals['made-in-china'].start}，两位。` },
     { id: 'duck-reserve', label: '确认烤鸭预留规则', detail: '同时确认可否点半只。' },
   ] },
   { title: '行李', items: [
-    { id: 'packing', label: '准备冬季衣物及旅行装备' },
+    { id: 'packing', label: '准备冬季衣物及旅行装备', detail: '防风外套、保暖中层、帽子、触屏手套、防滑鞋和充电宝。' },
   ] },
   { title: '出发前核实', items: [
     { id: 'planning', label: '四天整体行程已定稿', done: true },
-    { id: 'universal-plan', label: '临近出发完善环球影城游玩策略' },
-    { id: 'weather', label: '核实天气及景点开放情况' },
+    { id: 'universal-plan', label: '入住诺金时核对早享时间与开放项目' },
+    { id: 'weather', label: '出发前复查天气及开放公告', detail: '两人带好购票所用的证件原件，提前保存车票和酒店地址。' },
   ] },
 ] satisfies { title: string; items: { id: string; label: string; done?: boolean; detail?: string; url?: string }[] }[]
 

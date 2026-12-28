@@ -2,6 +2,7 @@ import type { TripState } from './state'
 import type { parkPhotos } from './universal-photos'
 
 export const resort = 'https://www.universalbeijingresort.com/zh_CN/'
+export const newYearHours = { open: '09:00', close: '20:00' }
 export const parkHref = '#itinerary/day-02/universal'
 export const verified = '2026.12.22'
 export const lands = {
@@ -318,7 +319,7 @@ export const initialPark: ParkState = {
   priorities: {},
 }
 export function earlyText(park: ParkState) {
-  return park.start ? '提前入园 ' + park.start + '（手记）' : '提前入园时间待确认'
+  return park.start ? '提前入园 ' + park.start + '（手记）' : '早享已确认 · 时刻待核实'
 }
 export const completionKey = (id: string) => 'universal-' + id
 export function waitLevel(ride: Experience, park: ParkState, now: number) {

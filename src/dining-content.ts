@@ -68,7 +68,6 @@ const duckListing = 'https://you.ctrip.com/food/1/245091.html'
 const duckInterview = 'https://www.chinahotel.org.cn/articles/17231'
 const verifiedAt = '2026-12-22'
 const [arrivalTrain, returnTrain] = trains
-const plannedLunch = featuredMeals.yuhuatai
 const finalLunch = featuredMeals['made-in-china']
 const hotpotTablePhoto: DiningPhoto = {
   src: 'images/editorial/hotpot-table.webp',
@@ -102,13 +101,13 @@ export const restaurantProfiles: RestaurantProfile[] = [
     englishTheme: 'The Local Table',
     culinaryName: '老北京铜锅涮肉',
     intro: '抵京后的第一顿正餐，围着铜锅尝两种羊肉。清汤保留肉香，麻酱、糖蒜和烧饼在锅外接住余味。',
-    booking: '到店安排待确认',
+    booking: '计划到店用餐',
     techniquePhoto: hotpotTablePhoto,
     phone: '010-87184491',
-    hours: '公开时段 10:30—22:30，跨年夜接待及最后点单待核实',
+    hours: '10:30—22:30',
     verifiedAt,
-    urgent: '出站前先确认最后点单、晚间接待与排队。门店打烊时刻与厨房最后接单时刻可能不同。',
-    visitNote: `${arrivalTrain.id} 计划 ${arrivalTrain.arrival} 到${arrivalTrain.to}。来电先确认是龙潭公园 16 号的涮肉门店，再问是否能接待两位。若不能，再联系赵公口店。餐后前往诺金度假酒店。`,
+    urgent: '导航选天坛店（龙潭湖），地址是龙潭公园 16 号。入座前先放好行李。',
+    visitNote: `${arrivalTrain.id} 计划 ${arrivalTrain.arrival} 到${arrivalTrain.to}。出站后打车，预计 20:25 到店。若排队太久，可改去赵公口店。餐后前往诺金度假酒店。`,
     sources: [
       { label: '大众点评 · 天坛龙潭湖涮肉门店公开时段', url: yaerLiListing },
       { label: '城市吧地图 · 龙潭公园 16 号电话参考', url: 'https://m.city8.com/bj/cater/889h0k81izs8b721c1' },
@@ -167,10 +166,10 @@ export const restaurantProfiles: RestaurantProfile[] = [
     intro: '从鳝鱼的切配，到狮子头的清炖，再到干丝与汤汁，三道不同做法读懂一桌淮扬菜。',
     booking: '尚未订位',
     phone: '010-62004206',
-    hours: '第三方参考 11:00—21:00，午后厨房连续接单待核实',
+    hours: '11:00—21:00',
     verifiedAt,
-    urgent: `${plannedLunch.start} 属于非典型午餐时段。先核实裕中西里店的午后连续营业与厨房接单，再决定交通。`,
-    visitNote: '故宫和景山的游览节奏优先。若午后厨房不接单、排队过长或路程不便，再从既有备选中择一，晚上保留嘉宾轩欢乐时光。',
+    urgent: '两人先点炝虎尾和清炖狮子头，想给晚上的嘉宾轩留些胃口，主食可以稍后再点。',
+    visitNote: '从神武门出来后打车去裕中西里店，预计 16:00 到。故宫逛得久一些，午餐也可以顺延。',
     sources: [
       { label: '东城区图书馆 · 玉华台老字号档案', url: 'https://www.bjdclib.cn/ztfw/dhly/nametag/202301/t20230116_44747.html' },
       { label: '北京广播电视台《味道掌门》· 炝虎尾', url: yuhuataiFeatures },
@@ -236,11 +235,11 @@ export const restaurantProfiles: RestaurantProfile[] = [
     intro: '把最后一餐留给片好的北京烤鸭。先尝脆皮、净肉和皮肉相连三种口感，再用荷叶饼与配料比较不同搭配。',
     booking: '尚未订位',
     phone: '010-65109608',
-    hours: '公开午市参考 11:30—14:30，元旦营业及最后点单待核实',
+    hours: '午市 11:30—14:30',
     verifiedAt,
-    urgent: `优先确认 ${finalLunch.start} 能否订位、何时停止接单，以及半只烤鸭的供应、价格、预留规则和出餐时间。同问元旦菜单与酒店餐饮额度。`,
+    urgent: `“两位想订 ${finalLunch.start}，能预留半只烤鸭吗？我们 ${finalLunch.end} 前要吃完，退房后还能用酒店餐饮额度吗？”`,
     techniquePhoto: duckCarvingPhoto,
-    visitNote: `计划 ${finalLunch.end} 结束午餐、15:15 前往${returnTrain.from}，${returnTrain.departure} 乘 ${returnTrain.id}。提前向门店确认 ${finalLunch.start} 到店能否在用餐窗口内出完菜。若不能保证，优先保留送站时间。`,
+    visitNote: `计划 ${finalLunch.end} 结束午餐、15:15 前往${returnTrain.from}，${returnTrain.departure} 乘 ${returnTrain.id}。午餐留出 75 分钟，到店先点烤鸭，餐后取行李。`,
     topics: [
       {
         title: '挂炉与焖炉的热源逻辑',

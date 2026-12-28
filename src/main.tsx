@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { CalendarDays, CircleAlert, ClipboardList, Compass, MapPin, Utensils } from 'lucide-react'
 import Overview from './overview'
@@ -41,7 +41,8 @@ function readRoute() {
 }
 
 function Nav({ section, mobile }: { section: PageId; mobile?: boolean }) {
-  return <nav className={mobile ? 'mobile-nav' : 'desktop-nav'} aria-label={mobile ? '底部导航' : '主导航'}>
+  return <nav className={mobile ? 'mobile-nav' : 'desktop-nav'} aria-label={mobile ? '底部导航' : '主导航'}
+    style={{ '--active-index': navigation.findIndex(item => item.id === section) } as CSSProperties}>
     {navigation.map(({ id, text, icon: Icon }) => <a key={id} href={`#${id}`} onClick={() => {
       if (location.hash === '#' + id) window.scrollTo(0, 0)
     }} aria-current={section === id ? 'page' : undefined}>
@@ -99,8 +100,12 @@ function App() {
   useEffect(() => {
     const timer = window.setInterval(() => setNow(new Date()), 15000)
     const readHash = () => {
-      setRoute(readRoute())
-      window.scrollTo(0, 0)
+      const next = readRoute()
+      const header = document.querySelector('.itinerary-header')
+      const switchingDay = header && next.day && !next.universal && !next.palace && !next.citywalk && !next.detailId
+      const top = switchingDay ? Math.min(window.scrollY, window.scrollY + header.getBoundingClientRect().bottom) : 0
+      setRoute(next)
+      window.scrollTo(0, top)
     }
     const refreshTime = () => setNow(new Date())
     window.addEventListener('hashchange', readHash)

@@ -302,7 +302,23 @@ button, a, summary, label { touch-action: manipulation; }
 .checklist-group .check-label small { font-size: 13px; }
 @media (max-width: 760px) {
   .mobile-nav a[aria-current] { position: relative; font-weight: 650; }
-  .mobile-nav a[aria-current]::before { content: ""; position: absolute; top: -1px; left: calc(50% - 12px); width: 24px; height: 2px; background: currentColor; }
+  .mobile-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  @supports (backdrop-filter: blur(12px)) {
+    .mobile-nav { background: #fffffff2; backdrop-filter: blur(12px); }
+  }
+  .mobile-nav::before, .day-selector::before {
+    content: "";
+    position: absolute;
+    grid-column: 1 / 2;
+    inset-inline: 0;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(var(--accent), var(--accent)) center / var(--mark-width, 24px) 100% no-repeat;
+    translate: calc(var(--active-index) * 100%) 0;
+  }
+  .mobile-nav::before { top: -1px; }
+  .day-selector::before { bottom: 0; --mark-width: 64%; }
+  .day-selector { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
   .day-tab { flex-direction: column; align-items: center; padding: 5px 0; min-height: 48px; }
   .timeline-time time { font-size: 14px; }
   .itinerary-grid .content-section { margin-top: 16px; }
@@ -360,13 +376,19 @@ figure:has(img.image-unavailable) { display: none; }
   .checklist-group .check-label small { margin-top: 3px; }
   .checklist-group .check-row { gap: 12px; }
   .checklist-link { margin-left: 31px; }
-  .checklist-summary .outline-button { border-color: var(--line); border-radius: 5px; }
+  .checklist-summary .outline-button { border-color: var(--line); border-radius: var(--control-radius); gap: 5px; padding-inline: 11px; }
+  .checklist-summary button[aria-pressed=true] { background: #e4efeb; color: var(--green); border-color: #accac0; }
+  .checklist-progress progress { background: #dfe7e3; border-radius: 3px; overflow: hidden; }
+  .checklist-progress progress::-webkit-progress-bar { background: #dfe7e3; }
+  .checklist-progress progress::-webkit-progress-value { border-radius: 3px; }
+  .checklist-summary strong { font-variant-numeric: tabular-nums; }
   .checklist-grid { margin-top: 30px; gap: 28px; }
   .checklist-group h2 { padding-bottom: 10px; }
   .checklist-item .check-label { text-wrap: pretty; }
   .checklist-group h2 small { font-size: 13px; }
   .checklist-progress .checklist-summary { gap: 6px 10px; }
-  .checklist-summary button { padding-inline: 10px; }
+  .checklist-summary button { padding-inline: 8px; }
+  .checklist-summary button svg { display: none; }
   .checklist-link { margin-top: 0; }
 }
 
@@ -388,15 +410,24 @@ figure:has(img.image-unavailable) { display: none; }
   :where(button, .mobile-nav a, .desktop-nav a, .check-square, .place-action, summary, .meal-index a) {
     transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, opacity 120ms ease;
   }
-  :where(button:enabled, a, summary):active { opacity: .68; }
-  .check-row.is-checked .check-square svg { animation: reveal 140ms ease-out; }
-  .check-label > span, .mobile-nav-icon, .winter-days a { transition: color 150ms ease, background-color 150ms ease; }
+  :where(button:enabled, a, summary):active { opacity: .78; }
+  .mobile-nav-icon { transition: translate 150ms ease-out; }
+  .mobile-nav a:active .mobile-nav-icon { translate: 0 1px; }
+  .check-row.is-checked .check-square svg path { animation: tick 160ms ease-out; }
+  @keyframes tick { from { stroke-dasharray: 22; stroke-dashoffset: 22; } to { stroke-dasharray: 22; stroke-dashoffset: 0; } }
+  .check-label, .check-label > span, .winter-days a { transition: color 150ms ease, background-color 150ms ease; }
   .check-row:active .check-square { box-shadow: 0 0 0 4px #285e5415; }
   details > summary svg { transition: rotate 190ms ease, transform 190ms ease; }
   details[open] > :is(.disclosure-body, .place-entry-details),
   .palace-reading, .citywalk-reading-guide, .dining-reading, .itinerary-grid, main > :first-child:not(.itinerary-page) { animation: reveal 190ms ease-out; }
-  .park-sheet[open] { animation: sheet-in 210ms ease-out; }
-  .park-sheet[open]::backdrop { animation: reveal 180ms ease-out; }
+  .mobile-nav::before, .day-selector::before { transition: translate 220ms cubic-bezier(.22,.7,.24,1); }
+  .itinerary-day-heading { animation: reveal 180ms ease-out; }
+  .park-sheet[open], .time-sheet[open] { animation: sheet-in 210ms cubic-bezier(.2,.75,.25,1); }
+  :is(.park-sheet, .time-sheet)[open]::backdrop { animation: shade 180ms ease-out; }
+  :is(.park-sheet, .time-sheet)[data-closing]::backdrop { animation: unshade 150ms ease-in forwards; }
+  :is(.park-sheet, .time-sheet)[data-closing] { pointer-events: none; }
+  @keyframes shade { from { opacity: 0; } }
+  @keyframes unshade { to { opacity: 0; } }
   @keyframes reveal { from { opacity: .35; } }
   @keyframes sheet-in { from { opacity: .4; translate: 0 14px; } }
 }
@@ -419,8 +450,16 @@ figure:has(img.image-unavailable) { display: none; }
 /* Shared native dialogs keep the underlying itinerary in place. */
 body:has(.time-sheet[open]) { overflow: hidden; }
 .time-sheet { width: min(100%, 420px); max-width: 100%; padding: 24px; border: 0; border-radius: 16px; color: var(--ink); background: var(--paper); }
-.time-sheet::backdrop { background: #0a1b29a8; }
-.time-sheet h3 { font: 650 20px/1.4 var(--sans); }
+.time-sheet::backdrop, .park-sheet::backdrop { background: #0a1b297d; backdrop-filter: blur(3px); }
+.time-sheet header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.time-sheet header small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.time-sheet h3 { margin-top: 4px; font: 650 22px/1.4 var(--sans); }
+.sheet-close { display: grid; place-items: center; width: 44px; height: 44px; flex: none; margin: -6px -10px 0 0; background: none; color: var(--muted); border: none; }
+.time-sheet .timeline-edit label { gap: 7px; color: var(--muted); font-size: 14px; }
+.time-sheet .timeline-edit input { height: 54px; padding-inline: 14px; font: 600 21px/1.3 var(--number); color: var(--night); border-radius: var(--control-radius); }
+.time-sheet .timeline-edit input:focus { outline: 2px solid var(--green); outline-offset: -2px; }
+.time-sheet .timeline-edit .outline-button { flex: 1; min-height: 48px; }
+.time-sheet .timeline-edit .text-link { font-size: 14px; padding-inline: 4px; }
 .time-sheet .timeline-edit { margin-top: var(--group-gap); gap: 8px; padding: 0; }
 .time-sheet label, .time-sheet button { font-size: 15px; }
 .time-sheet small { font-size: 13px; }
@@ -435,7 +474,6 @@ body:has(.time-sheet[open]) { overflow: hidden; }
   .masthead[data-level=section] .masthead-date { display: none; }
   .mobile-nav a { min-height: 61px; }
   .day-tab[aria-pressed=true] { background: transparent; color: var(--accent); }
-  .day-tab[aria-pressed=true]::after { content: ""; position: absolute; bottom: -4px; height: 2px; inset-inline: 18%; background: currentColor; }
   .day-tab[aria-pressed=true] span { font-weight: 650; }
   .day-selector { padding-block: 6px 4px; }
   .timeline-row { grid-template-columns: 62px minmax(0, 1fr) 34px; gap: 0 10px; border: 0; padding: 7px 0; }
@@ -462,14 +500,25 @@ body:has(.time-sheet[open]) { overflow: hidden; }
   .checklist-group .check-row { padding-block: 12px; }
   .checklist-progress strong { font-size: 32px; }
   .checklist-progress progress { height: 4px; }
+  .timeline-edit-button { border-radius: 50%; }
+  .timeline-edit-button:active, .sheet-close:active { color: var(--accent); background: #923f360d; }
   .checklist-item .check-label { font-size: 16px; }
   .checklist-item .check-square { flex-basis: 21px; height: 21px; border-radius: 6px; }
   :is(input, select, textarea):focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  dialog.time-sheet { transition: opacity 180ms ease, translate 200ms ease, display 200ms allow-discrete, overlay 200ms allow-discrete; }
-  dialog.time-sheet:not([open]) { opacity: 0; translate: 0 14px; }
-  @starting-style { dialog.time-sheet[open] { opacity: 0; translate: 0 14px; } }
+  .checklist-progress progress::-webkit-progress-value { transition: width 220ms ease-out; }
+  .checklist-progress progress::-moz-progress-bar { transition: width 220ms ease-out; }
+  @supports (interpolate-size: allow-keywords) {
+    .checklist-item[hidden], .checklist-group[hidden] {
+      interpolate-size: allow-keywords;
+      transition: opacity 120ms 120ms ease, block-size 180ms 120ms ease, display 300ms allow-discrete;
+      opacity: 0;
+      block-size: 0;
+      pointer-events: none;
+      overflow: clip;
+    }
+  }
 }
 
 @media (max-width: 760px) {
@@ -499,3 +548,15 @@ body:has(.time-sheet[open]) { overflow: hidden; }
   }
   .citywalk-photo figcaption .citywalk-credit { font-size: inherit; }
 }
+
+.day-forecast {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--green);
+  font: 600 14px/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.day-forecast span { margin-left: 4px; color: var(--muted); font-size: 12px; font-weight: 400; }
+.next-plan-hint { margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.65; }

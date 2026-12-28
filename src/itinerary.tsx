@@ -1,6 +1,6 @@
 import { completionKey, earlyText, parkHref } from './universal'
-import { ArrowUpRight, Pencil } from 'lucide-react'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { ArrowUpRight, Pencil, X } from 'lucide-react'
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
 import {
   itinerary, palaceVisit, restaurantAlternatives, timelinePlaceId, universalProjectGroups,
   type DayId, type ItineraryDay, type TimelineEntry,
@@ -12,7 +12,7 @@ import { PlaceActions, PlaceMapLink } from './places'
 import type { TripState } from './state'
 import { currentPlan, isTimelineStart, timelineTime } from './timeline-time'
 import { featuredMeals, isFeaturedRestaurant, moneyRange } from './trip-data'
-import { CheckRow, Disclosure, SectionHeading } from './ui'
+import { CheckRow, Disclosure, dismissSheet, SectionHeading } from './ui'
 
 type UpdateTrip = (change: (previous: TripState) => TripState) => void
 
@@ -62,8 +62,7 @@ function TimelineRow({ node, current, day, customTime, completed, walk, update }
   }, [editing])
 
   function closeEditor() {
-    editor.current?.close()
-    editButton.current?.focus()
+    if (editor.current) dismissSheet(editor.current)
   }
 
   function saveTime(event: FormEvent<HTMLFormElement>) {
@@ -89,7 +88,7 @@ function TimelineRow({ node, current, day, customTime, completed, walk, update }
     <li className={rowClass} aria-current={current ? 'step' : undefined} tabIndex={-1}>
       <div className="timeline-time">
         {start ? <time dateTime={`${day.date}T${start}:00+08:00`}>{clock}{qualifier && <span className="time-qualifier">{qualifier}</span>}{until && <span className="time-end">—{until}</span>}</time> : <span>{shownTime}</span>}
-        <small>{node.id === 'day-three-wake' ? '待确认' : adjusted ? (node.type === 'optional' ? '可选 · 已调整' : '已调整') : timingLabels[node.type]}</small>
+        <small>{adjusted ? (node.type === 'optional' ? '可选 · 已调整' : '已调整') : timingLabels[node.type]}</small>
       </div>
       <div className="timeline-entry">
         <CheckRow checked={completed} onChange={() => toggleCompletion(update, node.id)}>
@@ -98,18 +97,21 @@ function TimelineRow({ node, current, day, customTime, completed, walk, update }
         {placeId && isFeaturedRestaurant(placeId) && featuredMeals[placeId].timelineId === node.id &&
           <a className="text-link" href={`#dining/${placeId}`}>到店与点菜 <ArrowUpRight size={14} /></a>}
         {node.note && <p className="section-note">{node.note}</p>}
-        {editing && <dialog className="time-sheet" ref={editor} onClose={() => setEditing(false)} aria-label={`调整${node.title}的时间`}>
-          <h3>{node.title}</h3>
+        {editing && <dialog className="time-sheet" ref={editor}
+          onCancel={event => { event.preventDefault(); closeEditor() }}
+          onClose={() => { setEditing(false); editButton.current?.focus({ preventScroll: true }) }} aria-label={`调整${node.title}的时间`}>
+          <header>
+            <div><small>原安排 · {node.time}</small><h3>{node.title}</h3></div>
+            <button type="button" className="sheet-close" aria-label="取消" onClick={closeEditor}><X size={20} /></button>
+          </header>
           <form className="timeline-edit" onSubmit={saveTime}>
             <label>
               <span>开始时间</span>
               <input type="time" required value={draft} onChange={event => setDraft(event.target.value)} />
             </label>
-            <small>原安排 {node.time}</small>
             <div>
-              <button className="outline-button" type="submit">保存</button>
               {adjusted && <button className="text-link" type="button" onClick={restoreTime}>恢复原时间</button>}
-              <button className="text-link" type="button" onClick={closeEditor}>取消</button>
+              <button className="outline-button" type="submit">保存时间</button>
             </div>
           </form>
         </dialog>}
@@ -172,10 +174,10 @@ function PalaceBooking() {
     <section className="content-section itinerary-feature">
       <SectionHeading title="故宫预约" />
       <div className="palace-reservation">
-        <strong>{Number(month)} 月 {Number(day)} 日{palaceVisit.session} · {palaceVisit.status}</strong>
-        <p>预约提醒 {palaceVisit.reminder}。{palaceVisit.releaseNote}</p>
+        <strong>{Number(month)} 月 {Number(day)} 日 · {palaceVisit.status}</strong>
+        <p>下午场最早 11:00 检票，带好预约证件原件。{palaceVisit.galleryNote}</p>
         <a className="text-link" href={palaceVisit.ticketUrl} target="_blank" rel="noreferrer">
-          故宫官方购票（需联网） <ArrowUpRight size={15} aria-hidden="true" />
+          故宫官方票务 <ArrowUpRight size={15} aria-hidden="true" />
         </a>
       </div>
     </section>
@@ -246,7 +248,8 @@ export default function Itinerary({ day, detailId, onDay, today, time, state, up
         <h1>四日行程</h1><span aria-hidden="true">12.31 — 01.03</span>
       </header>
 
-      <div className="day-selector" role="group" aria-label="行程日期">
+      <div className="day-selector" role="group" aria-label="行程日期"
+        style={{ '--active-index': itinerary.indexOf(day) } as CSSProperties}>
         {itinerary.map(option => (
           <button
             className={`day-tab${option.date === today ? ' is-current' : ''}`}
@@ -263,14 +266,17 @@ export default function Itinerary({ day, detailId, onDay, today, time, state, up
         ))}
       </div>
 
-      <header className="itinerary-day-heading">
+      <header className="itinerary-day-heading" key={day.id + "-heading"}>
         <h2>{day.title}</h2>
         <p>{day.goal}</p>
+        <a className="day-forecast" href="https://www.weather.com.cn/weather/101010100.shtml" target="_blank" rel="noreferrer">
+          {day.forecast} <span>12 月 28 日预报</span><ArrowUpRight size={14} aria-hidden="true" />
+        </a>
         {day.id === 'day-02' && <a className="park-entry" href={parkHref}>
           <span>环球影城现场助手<small>{earlyText(state.park)} · 七区攻略</small></span><ArrowUpRight size={20} />
         </a>}
         {day.id === 'day-03' && <a className="palace-entry-link" href="#itinerary/day-03/palace">
-          <span><strong>故宫建筑导览</strong><small>午门至神武门 · 约 {palaceVisit.duration}</small></span>
+          <span><strong>故宫建筑导览</strong><small>中轴线与两馆 · 约 {palaceVisit.duration}</small></span>
           <ArrowUpRight size={20} aria-hidden="true" />
         </a>}
       </header>
@@ -288,7 +294,7 @@ export default function Itinerary({ day, detailId, onDay, today, time, state, up
           <p className="section-note">{day.timelineNote}</p>
           <ol className="timeline">
             {day.timeline.map(node => (
-              <TimelineRow current={plan?.target?.entry.id === node.id} key={node.id} node={node.id === 'universal-entry' ? { ...node, note: earlyText(state.park) + '，开放项目以当天公告为准。' } : node} day={day} customTime={state.times[node.id]}
+              <TimelineRow current={plan?.target?.entry.id === node.id} key={node.id} node={node.id === 'universal-entry' ? { ...node, note: earlyText(state.park) + '。先看指定项目清单，再决定第一站。' } : node} day={day} customTime={state.times[node.id]}
                 completed={!!state.completed[node.id]} walk={state.walk} update={update} />
             ))}
           </ol>

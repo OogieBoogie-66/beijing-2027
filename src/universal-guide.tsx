@@ -5,7 +5,7 @@ import { PlaceMapLink } from './places'
 import { placeById } from './places-data'
 import { beijingTime, type TripState } from './state'
 import { checklistItems, hotels } from './trip-data'
-import { CheckRow, Disclosure } from './ui'
+import { CheckRow, Disclosure, dismissSheet } from './ui'
 import { parkPhotos } from './universal-photos'
 import {
   completionKey,
@@ -21,6 +21,7 @@ import {
   resort,
   suggestions,
   verified,
+  newYearHours,
   waitLevel,
   type Experience,
   type Land,
@@ -125,13 +126,7 @@ function RideSheet({
     return () => element.close()
   }, [])
   function dismiss() {
-    const sheet = dialog.current!
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      sheet.close()
-      return
-    }
-    const motion = sheet.animate([{ opacity: 1 }, { opacity: 0, translate: '0 10px' }], 140)
-    motion.onfinish = () => sheet.close()
+    dismissSheet(dialog.current!)
   }
   const rideGuide = ride.guide
   const hasEffects = !['hippogriff', 'jurassic-flyers'].includes(ride.id)
@@ -355,9 +350,7 @@ export default function UniversalGuide({ state, update, now }: { state: TripStat
         )}
         <div className="park-hours">
           <Official path="park-schedule">
-            营业 {park.open || '待确认'}
-            {park.close ? ' – ' + park.close : park.open ? ' – 待确认' : ''}
-            {(park.open || park.close) && ' · 手记'}
+            {park.open || park.close ? '手记' : '元旦'} {park.open || newYearHours.open}–{park.close || newYearHours.close}
           </Official>
           <button onClick={() => jump('check')}>
             {earlyText(park)} <ChevronRight size={14} />
@@ -504,22 +497,21 @@ export default function UniversalGuide({ state, update, now }: { state: TripStat
       <section id="park-strategy" tabIndex={-1}>
         <h2>从诺金出发</h2>
         <p>
-          两位成人 · 套餐 4 个提前入园名额，本次计划用 2
-          个。简单早餐后退房，行李寄在诺金。带好有效门票，向前台确认贵宾体验入口、安检路线与核验凭证。
+          两人门票和早享权益均已确认。前一晚备好早餐，问清贵宾体验入口和核验凭证。早上退房寄存行李，拍下寄存单再出发。
         </p>
         <p>
-          酒店公布的礼遇为最多提前一小时，只适用于指定范围。实际时刻、可进入区域和项目仍待核实。核验异常先问工作人员，再按正式开园安排。
+          早享最多提前一小时，按酒店通知倒推 75 分钟起床。早餐整理 30 分钟，退房寄存 15 分钟，步行和安检留 30 分钟。
         </p>
         <Official path="hotels/nuo-resort">诺金礼遇说明</Official>
         <ol className="park-plan">
           <li>
-            <b>城堡先开放</b>先去禁忌之旅，看走廊和教室。出来再看鹰马的队，短逛街景或转向另一项已开放的核心体验。
+            <b>城堡先开放</b>先玩禁忌之旅。出来看鹰马飞行，排队太久就逛霍格莫德。正式开园后再看侏罗纪大冒险。
           </li>
           <li>
-            <b>其他核心先开放</b>从开放清单选一个顺路的项目。不为等城堡错过低客流窗口，购物与长时间拍照留到稍后。
+            <b>其他核心先开放</b>若变形金刚区开放，霸天虎运行且队短就先坐，再看同区的火种源争夺战。遇大风停运，直接选已开放的室内项目。
           </li>
           <li>
-            <b>只开放少量区域</b>在允许范围轻松逛，到正式开放再前往目标区，不越过管控线。
+            <b>只开放少量区域</b>先拍街景。正式开园后，把「现场」切回常规游玩，比较侏罗纪和变形金刚区的等候时间，选一片玩。
           </li>
         </ol>
         <Disclosure title="排多久值得等" meta="个人参考，非官方预测">
@@ -600,7 +592,7 @@ export default function UniversalGuide({ state, update, now }: { state: TripStat
       <section id="park-shows" tabIndex={-1}>
         <h2>给演出留一场</h2>
         <p>
-          想坐下看舞台就选不可驯服，想看实景特技先查水世界。以下元旦场次、时长、冬季开放及候场截止均待确认。只挑一场也足够。
+          午后优先看《不可驯服》。先在官方 App 找到场次和入场要求，按最晚入场时间倒推步行和候场时间。水世界是露天场，冬季有场次再去。
         </p>
         {experiences.filter((ride) => ride.show).map(row)}
         <div className="park-season">
@@ -610,7 +602,7 @@ export default function UniversalGuide({ state, update, now }: { state: TripStat
             官方活动期覆盖元旦。若当晚安排「霍格沃茨城堡圣诞魔法庆典」，可在魔法世界户外看投影与灯光。另有冬季舞台剧《最棒的礼物》和环球流行乐冬季假日限定版。
           </p>
           <p>
-            当日是否上演、具体位置、时长与场次待确认。候场前比较下一项的等待时间，给步行和入场留余量。巡游另查当天公告。
+            例如距停止入场还有 45 分钟，走过去要 15 分钟，再留 15 分钟候场，余下 15 分钟只够在附近逛逛。具体场次、巡游和冬季开放看当天公告。
           </p>
           <Official path="2026winter">官方冬季活动</Official>
         </div>
@@ -637,7 +629,7 @@ export default function UniversalGuide({ state, update, now }: { state: TripStat
           <Luggage size={26} />
           <h3>先回诺金取行李</h3>
           <p>
-            晚餐灵活安排，园内或离园后的城市大道都可以。凭寄存凭证取回行李，核对件数，再打车到东方君悦办理入住。
+            晚餐可选园内或城市大道。从出园到上车预留约 30 分钟，先回诺金凭寄存单取行李，核对件数再叫车去东方君悦。
           </p>
           {['nuo', 'grand-hyatt'].map((id, i) => {
             const place = placeById.get(id)
@@ -659,8 +651,7 @@ export default function UniversalGuide({ state, update, now }: { state: TripStat
       <section id="park-check" tabIndex={-1}>
         <h2>出发前再确认</h2>
         <p>
-          到官方日历选 2027 年 1 月 1
-          日，再向诺金核实。以下为个人手记，未确认请留空，提前入园时间同步到酒店、行程和准备清单。
+          12 月 28 日查阅元旦日历，园区 {newYearHours.open}–{newYearHours.close}，城市大道 07:00–22:00。以当日公告为准。早享时刻按酒店通知填写，同步到行程与酒店。
         </p>
         <div className="park-times">
           {(['start', 'open', 'close'] as const).map((key, i) => (
@@ -672,7 +663,7 @@ export default function UniversalGuide({ state, update, now }: { state: TripStat
         </div>
         <Official path="park-schedule">官方运营日历</Official>
         {checklistItems
-          .filter((item) => ['universal', 'early', 'universal-plan', 'weather'].includes(item.id))
+          .filter((item) => ['universal-booked', 'early-confirmed', 'universal-plan', 'weather'].includes(item.id))
           .map((item) => (
             <CheckRow
               key={item.id}

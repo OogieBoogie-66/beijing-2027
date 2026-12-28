@@ -179,12 +179,12 @@ function DiningVisit({ restaurant, state, update }: { restaurant: RestaurantProf
         {place && <PlaceActions place={place} />}
       </div>
       <dl className="dining-service-list">
+        <div><dt>{restaurant.phone ? '公开电话' : '门店电话'}</dt><dd>{restaurant.phone ? <a className="dining-text-link dining-phone" href={`tel:${restaurant.phone.replace(/[^+\d]/g, '')}`}><Phone size={15} aria-hidden="true" />{restaurant.phone}</a> : '待核实'}</dd></div>
         <div><dt>订位状态</dt><dd>{restaurant.booking}</dd></div>
         <div><dt>营业时段</dt><dd>{restaurant.hours ?? place?.hours ?? '待核实'}</dd></div>
       </dl>
-      <div className="dining-service-urgent"><Kicker>到店前确认</Kicker><p>{restaurant.urgent}</p></div>
+      <div className="dining-service-urgent"><Kicker>{restaurant.id === 'made-in-china' ? '订位时问' : '用餐提示'}</Kicker><p>{restaurant.urgent}</p></div>
       <dl className="dining-service-list">
-        <div><dt>{restaurant.phone ? '公开电话' : '门店电话'}</dt><dd>{restaurant.phone ? <a className="dining-text-link dining-phone" href={`tel:${restaurant.phone.replace(/[^+\d]/g, '')}`}><Phone size={15} aria-hidden="true" />{restaurant.phone}</a> : '待核实'}</dd></div>
         {defaultDishes?.length ? <div><dt>默认组合</dt><dd>{defaultDishes.join('、')}</dd></div> : null}
         {restaurant.id === 'made-in-china' && <div><dt>额度估算</dt><dd>若可全额使用，实付参考 <strong>¥{moneyRange(visit.min - diningCredit, visit.max - diningCredit)}</strong>。</dd></div>}
       </dl>

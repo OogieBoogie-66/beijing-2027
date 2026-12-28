@@ -100,18 +100,18 @@ export const palaceChapters: PalaceChapter[] = [
 export const palaceBuildings: PalaceBuilding[] = [
   {
     id: 'meridian-gate', name: '午门', chapterId: 'entering', order: 1,
-    summary: '从高城台下穿门而入，读懂紫禁城如何用空间组织入宫礼仪。',
+    summary: '走进午门，留意天空是怎样变窄又变宽的。',
     historicalFunction: '午门是紫禁城正门。宫城的入口序列在此由城墙外转进内侧，威仪首先来自建筑的体量和围合。',
     architectureFeatures: ['中央城楼与两侧翼楼围成凹字形。', '高城台抬起上部建筑，门洞将宽阔的外部空间收紧。'],
-    observationPoints: ['在门外抬头，观察中央城楼与两翼如何围合前场。', '穿过门洞后回望，比一比门外、门洞和门内的视野。'],
+    observationPoints: ['站在门外，看两翼怎样向你伸来。', '出门洞再回望，两侧翼楼还看得见吗？'],
     suggestedDuration: '10–15 分钟', priority: '核心',
     nextBuildingId: 'inner-golden-water-bridges',
-    nextRelation: '门洞压缩了视野，出门后广场重新展开，内金水河横过前方。',
+    nextRelation: '出门向前，在白石栏杆间找中间那座桥。',
     openingStatus: museumOpeningPending, sourceReferences: [meridianGateSource],
   },
   {
     id: 'inner-golden-water-bridges', name: '内金水桥', chapterId: 'entering', order: 2,
-    summary: '桥、河和广场把午门到太和门的距离变成一段可感知的礼仪过渡。',
+    summary: '内金水河在这里弯了一道，五座桥并排跨过水面。',
     historicalFunction: '内金水河横过太和门前的广场，石桥承接南北方向的通行，把宫门和外朝庭院连接起来。',
     architectureFeatures: ['桥身成组排列，与横向的河道形成对照。', '石栏杆沿桥身展开，连起靠近地面的细节与开阔的广场。'],
     observationPoints: ['看五座桥如何排开，再找正对中轴的一座。', '沿汉白玉栏杆看向水面，比较横向河道与纵向轴线。'],
@@ -122,7 +122,7 @@ export const palaceBuildings: PalaceBuilding[] = [
   },
   {
     id: 'gate-of-supreme-harmony', name: '太和门', chapterId: 'entering', order: 3,
-    summary: '太和门把视线收回到轴线，为下一院中太和殿的出现做铺垫。',
+    summary: '先别急着穿门。太和殿要走到哪里才看得全？',
     historicalFunction: '太和门是外朝宫殿的正门。明代曾在这里御门听政，清初这一活动移到乾清门。',
     architectureFeatures: ['重檐歇山顶覆盖门身，太和门、门前广场与内金水桥共同界定外朝的入口。', '门前铜狮为近距离观察提供参照。'],
     observationPoints: ['在能看见铜狮的地方留意它们与入口的相对位置。', '穿过后回想视野怎样由河、广场和门一步步导向太和殿。'],
@@ -133,7 +133,7 @@ export const palaceBuildings: PalaceBuilding[] = [
   },
   {
     id: 'hall-of-supreme-harmony', name: '太和殿', chapterId: 'ceremonial', order: 4,
-    summary: '全程最值得停留的一站。从广场前望正面，再到侧向位置看屋顶与台基。',
+    summary: '从广场一侧走向正中，看看太和殿是怎样被三层白石台基托起来的。',
     historicalFunction: '太和殿用于皇帝登极、大婚、重大节庆等国家典礼。日常政务另有场所。',
     architectureFeatures: ['重檐庑殿顶有两层檐口，上部四面出坡。', '三层汉白玉台基抬高殿身，黄色琉璃瓦、斗栱和彩画共同构成视觉层次。', '太和殿檐角设十个走兽，是故宫博物院建筑条目记载的特例。'],
     observationPoints: ['从广场比一比殿身、台基和人的尺度。', '移到侧面看两层檐口的曲线、四面坡面和台基层次。', '抬头找檐下的斗栱与彩画，再用局部照片辨认屋脊上的走兽。'],
@@ -144,7 +144,7 @@ export const palaceBuildings: PalaceBuilding[] = [
   },
   {
     id: 'hall-of-central-harmony', name: '中和殿', chapterId: 'ceremonial', order: 5,
-    summary: '在三大殿中找一座方形小殿，理解国家典礼也需要独立的准备空间。',
+    summary: '大典开始前，皇帝可以在这座方形小殿里稍作休息。',
     historicalFunction: '皇帝赴太和殿举行重大典礼前，可在中和殿暂歇并作准备。',
     architectureFeatures: ['方形平面上为四角攒尖顶，屋面向顶部集中。', '位于太和殿与保和殿之间，体量较两侧大殿收敛。'],
     observationPoints: ['沿屋脊看四面如何汇聚到顶部。', '回看太和殿，比较两座殿宇的屋顶轮廓和尺度。'],
@@ -155,10 +155,10 @@ export const palaceBuildings: PalaceBuilding[] = [
   },
   {
     id: 'hall-of-preserving-harmony', name: '保和殿', chapterId: 'ceremonial', order: 6,
-    summary: '从宴会到殿试，外朝三大殿的最后一站展示同一建筑如何承担多种礼仪。',
+    summary: '这座殿里办过宴席，也举行过清代的殿试。',
     historicalFunction: '保和殿在不同历史时期用于宴会、礼仪等，清代殿试也曾在此举行。',
     architectureFeatures: ['重檐歇山顶的上部在两侧形成山面，并有下层檐口。', '殿后的大型云龙石雕与台阶、台基共同形成仪式化的中轴。'],
-    observationPoints: ['侧望屋顶，找上部山面与下层檐口。', '若通行条件允许，绕到殿后看云龙石雕与两侧踏跺的关系。'],
+    observationPoints: ['站到侧面，找找屋顶上半部的三角形山面。', '若能走到殿后，看两道石阶之间的云龙石雕。'],
     suggestedDuration: '8–12 分钟', priority: '核心',
     nextBuildingId: 'gate-of-heavenly-purity',
     nextRelation: '离开三大殿的高台后到乾清门，从典礼院落走向内廷。',
@@ -166,7 +166,7 @@ export const palaceBuildings: PalaceBuilding[] = [
   },
   {
     id: 'gate-of-heavenly-purity', name: '乾清门', chapterId: 'inner-court', order: 7,
-    summary: '站在门前回看三大殿，再向北观察外朝与内廷如何在尺度上分开。',
+    summary: '走到乾清门，身后的外朝与眼前的内廷在这里相接。',
     historicalFunction: '乾清门是内廷中轴的入口，也是外朝与内廷的分界。清代御门听政曾在这里举行。',
     architectureFeatures: ['门前的鎏金铜狮与太和门前的铜狮可对照观看。', '通过门与前后院落的组织，礼仪空间过渡为内廷空间。'],
     observationPoints: ['比较门南与门北庭院的开阔程度。', '从允许停留的位置看鎏金铜狮，再回想太和门前的空间。'],
@@ -177,7 +177,7 @@ export const palaceBuildings: PalaceBuilding[] = [
   },
   {
     id: 'palace-of-heavenly-purity', name: '乾清宫', chapterId: 'inner-court', order: 8,
-    summary: '由寝宫走向政务与礼仪，乾清宫最适合观察宫殿功能随制度演变。',
+    summary: '皇帝曾在乾清宫起居，也在这里处理政务、举行典礼。',
     historicalFunction: '乾清宫曾是明代及清初皇帝的寝宫，后来承担政务与礼仪等功能。清代秘密建储制度下，建储匣曾存放在「正大光明」匾后。',
     architectureFeatures: ['和太和殿一样是重檐庑殿顶，但乾清宫位于单层汉白玉台基上。', '宫内匾额和陈设反映政治、礼仪功能。'],
     observationPoints: ['比一比乾清宫与外朝殿宇的庭院进深和人的尺度。', '若开放条件允许，从参观位置找「正大光明」匾与中央陈设。'],
@@ -188,7 +188,7 @@ export const palaceBuildings: PalaceBuilding[] = [
   },
   {
     id: 'hall-of-union', name: '交泰殿', chapterId: 'inner-court', order: 9,
-    summary: '把这座小殿与中和殿对照。同为攒尖顶，在两组宫殿中承担的功能各有侧重。',
+    summary: '还记得中和殿吗？后三宫的中间也有一座攒尖顶小殿。',
     historicalFunction: '交泰殿用于皇后相关礼仪，也与清代宝玺的存放有关。',
     architectureFeatures: ['攒尖顶将屋脊向中央收拢。', '处于乾清宫与坤宁宫之间，从体量到屋顶均可与中和殿对照。'],
     observationPoints: ['找屋脊汇聚的位置，回想中和殿的方形轮廓。', '站在允许通行的位置，看小殿怎样衔接南北两座宫殿。'],
@@ -199,7 +199,7 @@ export const palaceBuildings: PalaceBuilding[] = [
   },
   {
     id: 'palace-of-earthly-tranquility', name: '坤宁宫', chapterId: 'inner-court', order: 10,
-    summary: '这里的空间变化留下两代宫廷生活的不同做法。',
+    summary: '明代皇后的寝宫，到了清代，西侧用于祭祀，东侧暖阁曾用作大婚礼房。',
     historicalFunction: '坤宁宫在明代是皇后寝宫。清代改建后，西侧用于萨满祭祀，东侧暖阁曾用于皇帝大婚仪式。',
     architectureFeatures: ['殿内不同空间曾承担不同的礼仪与生活功能。', '同一座宫殿通过内部格局的调整响应不同历史时期的使用方式。'],
     observationPoints: ['若可观看内景，留意入口、分隔和陈设怎样提示不同用途。', '在院中回望后三宫的顺序，比较典礼、政务和生活空间彼此的距离。'],
@@ -210,7 +210,7 @@ export const palaceBuildings: PalaceBuilding[] = [
   },
   {
     id: 'imperial-garden', name: '御花园', chapterId: 'garden', order: 11,
-    summary: '进入园林后放慢脚步，从大殿的正面视线换成绕行、抬头和低头观察。',
+    summary: '走了这么久的直路，现在可以沿着树和石头绕一绕了。',
     historicalFunction: '御花园位于内廷中轴北段，用于宫廷游憩。亭台、山石和植物使建筑尺度由宫殿转向园林。',
     architectureFeatures: ['堆秀山与御景亭把人工山石和亭台结合。', '古柏、亭台和石子铺地在不同高度展开细部。'],
     observationPoints: ['抬头找堆秀山与御景亭，再比较古树和亭台的轮廓。', '低头看石子铺地的图案，感受从大广场进入园林后的尺度变化。'],
@@ -221,7 +221,7 @@ export const palaceBuildings: PalaceBuilding[] = [
   },
   {
     id: 'gate-of-divine-prowess', name: '神武门', chapterId: 'garden', order: 12,
-    summary: '走到紫禁城北门，中轴线告一段落。景山随天气和体力决定，也可以直接去玉华台。',
+    summary: '出神武门前，再回头看一眼这条从午门开始的路。',
     historicalFunction: '神武门是紫禁城北门，与南端午门一起标定宫城中轴的南北边界。',
     architectureFeatures: ['城台及门楼把视线从内廷院落重新带回城墙和城外街道。'],
     observationPoints: ['出门前后各看一次空间如何打开，并回忆午门的入口体验。', '到出口后根据剩余时间决定前往景山或直接去玉华台。'],
@@ -298,6 +298,16 @@ export const architectureTopics: ArchitectureTopic[] = [
 
 export const optionalAreas: OptionalArea[] = [
   {
+    id: 'clock-gallery', name: '钟表馆', duration: '20–30 分钟', durationMin: 20, durationMax: 30,
+    description: '在奉先殿一带看钟表。先找表盘和指针，再找人物、水景或花饰，想想同一套机械怎样让它们动起来。',
+    openingStatus: '入院后现场扫码购票，淡季 15:40 停止入馆。', placeId: 'clock-gallery', sourceReferences: [museumVisit],
+  },
+  {
+    id: 'treasure-gallery', name: '珍宝馆', duration: '40–60 分钟', durationMin: 40, durationMax: 60,
+    description: '进宁寿宫区先看九龙壁，找一找正面朝向你的龙。入展厅挑一件金器或玉器，先猜用途，再读展签看纹样和工艺。',
+    openingStatus: '入院后现场扫码购票，淡季 15:40 停止入馆。', placeId: 'treasure-gallery', sourceReferences: [museumVisit],
+  },
+  {
     id: 'hall-of-mental-cultivation', name: '养心殿', duration: '20–30 分钟', durationMin: 20, durationMax: 30,
     description: '观察清代皇帝生活与政务如何容纳在相对紧凑的院落内。',
     openingStatus: '2027年1月2日实际开放、参观动线与预约要求待确认。', sourceReferences: [mentalCultivationHallSource, museumVisit],
@@ -307,16 +317,6 @@ export const optionalAreas: OptionalArea[] = [
     description: '择一处开放院落感受宫廷日常，比较院落尺度与中轴大殿的差异。',
     openingStatus: '2027年1月2日实际可进入的院落待确认。', placeId: 'east-west-six-palaces',
     sourceReferences: [museumOverview, museumVisit],
-  },
-  {
-    id: 'treasure-gallery', name: '珍宝馆', duration: '40–60 分钟', durationMin: 40, durationMax: 60,
-    description: '想看皇家工艺与珍贵文物时选这一项，预留额外入馆及观看时间。',
-    openingStatus: '2027年1月2日开放、展品和票务安排待确认。', placeId: 'treasure-gallery', sourceReferences: [museumVisit],
-  },
-  {
-    id: 'clock-gallery', name: '钟表馆', duration: '20–30 分钟', durationMin: 20, durationMax: 30,
-    description: '从机械工艺观察宫廷收藏与中西文化交流。',
-    openingStatus: '2027年1月2日开放、展品和票务安排待确认。', placeId: 'clock-gallery', sourceReferences: [museumVisit],
   },
   {
     id: 'jingshan', name: '景山公园', duration: '30–45 分钟', durationMin: 30, durationMax: 45,

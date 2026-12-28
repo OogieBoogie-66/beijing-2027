@@ -145,7 +145,6 @@
 .place-entry-chevron {
   flex: none;
   color: var(--muted, #6c625a);
-  transition: transform 150ms ease;
 }
 
 .place-entry details[open] .place-entry-chevron {
@@ -269,15 +268,23 @@
 .place-entry-name { font-size: 15px; }
 .place-entry-meta { font-size: 12px; }
 
-.place-search { font-size: 16px; }
+.place-search-field { position: relative; display: block; color: var(--muted); }
+.place-search-field > svg { position: absolute; left: 14px; top: calc(50% - 9px); pointer-events: none; }
+.place-search-field:focus-within { color: var(--green); }
+.place-search-field .place-search { padding-left: 42px; font-size: 16px; }
+.place-search-field .place-search:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px #285e5412; }
+.places-view > [role=status] { padding-block: 22px; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .place-search { transition: border-color 150ms, box-shadow 150ms; }
+}
 .places-filters button { border: 0; padding-inline: 10px; font-size: 13px; border-radius: 4px; }
 .places-filters button[aria-pressed=true] { font-weight: 650; }
 .place-entry:has(details[open]) { border-bottom-color: var(--night); }
 .place-entry details[open] .place-entry-name { color: var(--accent); font-weight: 650; }
 .place-entry-details p { font-size: 15px; line-height: 1.75; }
 @media (max-width: 760px) {
-  .places-filters { justify-content: space-between; gap: 2px; padding-block: 9px; }
-  .places-filters button { padding-inline: 5px; gap: 4px; }
+  .places-filters { display: grid; grid-template-columns: repeat(4, 1fr) 1.35fr; gap: 2px; padding-block: 9px; }
+  .places-filters button { padding-inline: 0; gap: 4px; }
   .places-category { margin-top: 12px; }
 }
 
@@ -286,7 +293,6 @@
   .places-map-note { font-size: 12px; }
   .places-filters button { font-size: 14px; }
   .places-filters button svg { display: none; }
-  .places-filters button[aria-pressed=true] { padding-inline: 12px; }
   .places-filters { margin-top: 4px; }
   .place-entry-name { font-size: 16px; font-weight: 600; }
   .place-entry-meta { gap: 9px; margin-top: 3px; }

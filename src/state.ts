@@ -15,7 +15,7 @@ export type Expense = {
 export type PalaceProgress = {
   currentId: string
   visited: Record<string, boolean>
-  optionalChoices: Record<string, 'selected' | 'skipped'>
+  optionalChoices: Record<string, 'selected' | 'skipped' | 'undecided'>
 }
 
 export type TripState = {
@@ -45,7 +45,7 @@ function defaultState(): TripState {
     expenses: [],
     notes: {},
     times: {},
-    palace: { currentId: '', visited: {}, optionalChoices: {} },
+    palace: { currentId: '', visited: {}, optionalChoices: { 'treasure-gallery': 'selected', 'clock-gallery': 'selected' } },
     dining: {},
     park: initialPark,
   }
@@ -87,7 +87,7 @@ function restoreTrip(record: Record<string, unknown>, defaults: TripState): Stor
 
   const isChecked = (entry: unknown): entry is boolean => typeof entry === 'boolean'
   const isText = (entry: unknown): entry is string => typeof entry === 'string'
-  const isPalaceChoice = (entry: unknown): entry is PalaceProgress['optionalChoices'][string] => entry === 'selected' || entry === 'skipped'
+  const isPalaceChoice = (entry: unknown): entry is PalaceProgress['optionalChoices'][string] => entry === 'selected' || entry === 'skipped' || entry === 'undecided'
   const palace = isRecord(record.palace) ? record.palace : {}
   if (record.palace !== undefined && !isRecord(record.palace)) invalidFields.add('故宫导览')
   if (palace.currentId !== undefined && !isText(palace.currentId)) invalidFields.add('当前建筑')
@@ -140,7 +140,7 @@ function restoreTrip(record: Record<string, unknown>, defaults: TripState): Stor
       ...palace,
       currentId: isText(palace.currentId) ? palace.currentId : defaults.palace.currentId,
       visited: readEntries(palace.visited, '故宫游览进度', isChecked),
-      optionalChoices: readEntries(palace.optionalChoices, '故宫可选区域', isPalaceChoice),
+      optionalChoices: { ...defaults.palace.optionalChoices, ...readEntries(palace.optionalChoices, '故宫可选区域', isPalaceChoice) },
     },
   }
   const error = invalidFields.size

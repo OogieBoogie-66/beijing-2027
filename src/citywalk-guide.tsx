@@ -58,13 +58,11 @@ function CitywalkMapLink({ placeId }: { placeId?: string }) {
   return place ? <PlaceMapLink place={place} /> : null
 }
 
-function RoutePicker({ selected, onSelect, compact }: RouteSelection & { compact?: boolean }) {
+function RoutePicker({ selected, onSelect }: RouteSelection) {
   return <div className="citywalk-picker" role="group" aria-label="选择 Citywalk 路线">
     {Object.values(citywalkRoutes).map(route => {
-      const cover = compact ? undefined : citywalkCovers[route.id]
-      return <div className={`citywalk-choice choice-${route.id.toLowerCase()}${cover ? '' : ' citywalk-choice-text'}`} key={route.id}>
+      return <div className={`citywalk-choice choice-${route.id.toLowerCase()} citywalk-choice-text`} key={route.id}>
         <button type="button" aria-pressed={selected === route.id} onClick={() => onSelect(route.id)}>
-          {cover && <img src={`${import.meta.env.BASE_URL}${cover.src}`} width={cover.width} height={cover.height} alt="" decoding="async" />}
           <span className="citywalk-choice-copy">
             <span className="citywalk-choice-label">方案 {route.id} <small>{route.preferenceLabel}</small></span>
             <strong>{route.title}</strong>
@@ -72,7 +70,6 @@ function RoutePicker({ selected, onSelect, compact }: RouteSelection & { compact
           </span>
           {selected === route.id && <Check className="citywalk-choice-check" size={16} aria-hidden="true" />}
         </button>
-        {cover && <PhotoCredit photo={cover} />}
       </div>
     })}
   </div>
@@ -82,7 +79,7 @@ export function CitywalkEntry({ selected, onSelect }: RouteSelection) {
   const route = citywalkRoutes[selected]
   return <section className="citywalk-entry" aria-labelledby="citywalk-entry-title">
     <header><h3 id="citywalk-entry-title">老北京城市文化导览</h3><p>两条路线择一 · 核心约 {citywalkMinutes(route)} 分钟</p></header>
-    <RoutePicker compact selected={selected} onSelect={onSelect} />
+    <RoutePicker selected={selected} onSelect={onSelect} />
 
     <p className="walk-route citywalk-entry-route">{route.stops.map(stop => stop.name).join(' → ')}</p>
     <a className="text-link citywalk-entry-link" href={citywalkHref}>进入步行导览 <ArrowUpRight size={17} aria-hidden="true" /></a>
@@ -110,14 +107,14 @@ function ReturnPlan({ times, onClose }: { times: TripState['times']; onClose: ()
       <div><p>DAY 04 · 返程</p><h2 id="citywalk-return-title">返回东方君悦</h2></div>
       <button className="outline-button" type="button" onClick={onClose}>继续探索</button>
     </header>
-    <p>想早点休息，随时可以从当前位置回酒店。返回酒店的参考时段为 {returnWindow.label}。</p>
+    <p>回酒店预留 {returnWindow.label}。12:15 查导航，等车加车程超过 35 分钟就提前走，留 10 分钟进酒店、去餐厅。</p>
     <div className="citywalk-return-address">
       <strong>北京东方君悦大酒店</strong><CitywalkMapLink placeId={returnWindow.placeId} />
     </div>
     <p className="citywalk-return-luggage">{deposit.label} 退房后寄存行李，午餐后记得领取。</p>
     <dl>
       <div><dt>{lunch.label}</dt><dd>长安壹号午餐</dd></div>
-      <div><dt>{retrieve.label}</dt><dd>酒店休息、取行李。</dd></div>
+      <div><dt>{retrieve.label}</dt><dd>先取行李，14:45 查去北京南的路况。等车加车程超过一小时就提前走。</dd></div>
       <div><dt>{leaveForStation.label}</dt><dd>出发前往北京南站。<CitywalkMapLink placeId={leaveForStation.placeId} /></dd></div>
       <div><dt>{train.id} · {train.departure} 发车</dt><dd>{train.from} → {train.to} · {train.arrival} 抵达</dd></div>
     </dl>
@@ -151,13 +148,18 @@ function FieldGuide({ route, current, onStop, onReturn }: {
 }) {
   const stop = route.stops[current]
   const next = route.stops[current + 1]
+  const photo = citywalkPhotos[stop.id]
   return <div className="citywalk-field-guide">
-    <article className="citywalk-current" aria-labelledby="citywalk-current">
-      <div className="citywalk-current-top"><span>当前地点 · {stopPriorities[stop.priority]}</span><span>参考 {stop.minutes} 分钟</span></div>
+    <article className="citywalk-current" key={stop.id} id="walk-station" tabIndex={-1} aria-labelledby="citywalk-current">
+      <div className="citywalk-current-top"><span>{String(current + 1).padStart(2, '0')} / {String(route.stops.length).padStart(2, '0')}　{stopPriorities[stop.priority]}</span><span>参考 {stop.minutes} 分钟</span></div>
       <div className="citywalk-stop-title">
         <h2 id="citywalk-current" tabIndex={-1}>{stop.name}</h2>
         <div className="citywalk-field-links"><CitywalkMapLink placeId={stop.placeId} /><button type="button" className="text-link" onClick={() => focusContent('citywalk-schematic')}>路线示意 <ArrowDown size={15} aria-hidden="true" /></button></div>
       </div>
+      {photo && <figure className="walk-view">
+        <img src={import.meta.env.BASE_URL + photo.src} width={photo.width} height={photo.height} alt={photo.alt} />
+        <figcaption><PhotoCredit photo={photo} /></figcaption>
+      </figure>}
       <p className="citywalk-current-summary">{stop.summary}</p>
       <ul className="citywalk-observations">{stop.observations.map(observation => <li key={observation}>{observation}</li>)}</ul>
       <div className="citywalk-stop-controls">
@@ -187,7 +189,7 @@ function ReadingStop({ stop, index, onStop }: { stop: CitywalkStop; index: numbe
     const detail = citywalkPhotos[id]
     return detail && detail.src !== photo?.src ? [detail] : []
   })
-  return <article className={`citywalk-reading-stop${photo ? ' has-photo' : ''}`}>
+  return <article tabIndex={-1} id={`read-${stop.id}`} className={`citywalk-reading-stop${photo ? ' has-photo' : ''}`}>
     <div className="citywalk-reading-copy">
       <p className="citywalk-reading-theme">{stop.theme}</p>
       <h3>{stop.name}</h3>
@@ -205,7 +207,7 @@ function ReadingGuide({ route, onStop }: { route: CitywalkRoute; onStop: (index:
   const editorialCover = route.id === 'A' ? citywalkPhotos['houhai-north'] : citywalkPhotos['imperial-college-arch']
   const cover = editorialCover ?? citywalkCovers[route.id]
   return <div className="citywalk-reading-guide">
-    <div className="citywalk-reading-lead">
+    <div id="walk-intro" tabIndex={-1} className="citywalk-reading-lead">
       <div><p lang="en">{route.englishTitle}</p><h2>{route.title}</h2><p>{route.description}</p></div>
       {cover && <CitywalkPhoto photo={cover} />}
     </div>
@@ -268,7 +270,7 @@ export default function CitywalkGuide({ selected, onSelect, times }: RouteSelect
     setStopIndexes(previous => ({ ...previous, [selected]: index }))
     setShowReturn(false)
     setMode('field')
-    focusContent('citywalk-current')
+    focusContent('walk-station')
   }
 
   function openReturn(trigger: HTMLButtonElement) {
@@ -285,22 +287,26 @@ export default function CitywalkGuide({ selected, onSelect, times }: RouteSelect
 
   return <div className={`citywalk-guide route-${selected.toLowerCase()}`}>
     <header className="citywalk-header">
-      <a className="text-link citywalk-back" href={dayFourHref}><ArrowLeft size={16} aria-hidden="true" />DAY 04 行程</a>
+      <div className="walk-timing"><a className="text-link citywalk-back" href={dayFourHref}><ArrowLeft size={16} aria-hidden="true" />1 月 3 日行程</a>
+        <span>约 {citywalkMinutes(route)} 分钟 · {hotelReturn.start} 返酒店</span>
+      </div>
       <h1>老北京城市文化导览</h1>
 
     </header>
     <RoutePicker selected={selected} onSelect={id => { onSelect(id); setShowReturn(false) }} />
     <div className="citywalk-mode-bar">
       <div className="citywalk-modes" role="group" aria-label="导览模式">
-        <button type="button" aria-pressed={mode === 'field'} onClick={() => { setMode('field'); setShowReturn(false) }}>现场探索</button>
-        <button type="button" aria-pressed={mode === 'reading'} onClick={() => { setMode('reading'); setShowReturn(false) }}>深度阅读</button>
+        <button type="button" aria-pressed={mode === 'field'} onClick={() => selectStop(stopIndexes[selected])}>现场探索</button>
+        <button type="button" aria-pressed={mode === 'reading'} onClick={() => {
+          setMode('reading')
+          setShowReturn(false)
+          const index = stopIndexes[selected]
+          focusContent(index ? `read-${route.stops[index].id}` : 'walk-intro')
+        }}>深度阅读</button>
       </div>
       <button id="citywalk-open-return" className="text-link citywalk-return-cta" type="button" aria-label="结束游览，返回酒店" aria-expanded={showReturn} onClick={event => openReturn(event.currentTarget)}>返回酒店 <ArrowUpRight size={15} aria-hidden="true" /></button>
     </div>
     {showReturn && <ReturnPlan times={times} onClose={closeReturn} />}
-    <section className="citywalk-route-info" aria-label={`方案 ${route.id} 概况`}>
-      <p><strong>{route.area}</strong><span>核心约 {citywalkMinutes(route)} 分钟 · 参考 {hotelReturn.start} 开始返回</span></p>
-    </section>
     {mode === 'field' ? <FieldGuide route={route} current={stopIndexes[selected]} onStop={selectStop} onReturn={openReturn} />
       : <ReadingGuide route={route} onStop={selectStop} />}
     <div className="citywalk-route-preferences">

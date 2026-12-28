@@ -33,7 +33,8 @@ function NextPlan({ day, now, state, onDay }: { day: ItineraryDay; now: Date; st
     <div className="next-plan-node">
       <span>{planLabel}</span>
       <strong>{target?.entry.title ?? (flexibleDay ? day.overview : '今日暂无后续计划')}</strong>
-      {target && <span>{target.label}{target.entry.id === 'day-three-wake' ? ' · 时间待确认' : target.entry.type === 'fixed' ? ' · 固定时间' : ' · 参考安排'}</span>}
+      {target && <span>{target.label}{target.entry.type === 'fixed' ? ' · 固定时间' : ' · 参考安排'}</span>}
+      {target?.entry.note && <p className="next-plan-hint">{target.entry.note}</p>}
       {day.id === 'day-02' && <a className="text-link" href={parkHref}>环球影城现场助手 <ArrowUpRight size={15} /></a>}
       {flexibleDay && <span>按现场进度安排</span>}
       {target?.entry.id === 'beijing-citywalk' && <a className="text-link" href="#itinerary/day-04/citywalk">步行导览 · 方案 {state.walk} <ArrowUpRight size={15} /></a>}
@@ -59,7 +60,7 @@ const chapters = {
     photo: arrivalPhoto ?? hotpotPhoto,
   },
   'day-02': { summary: '北京环球影城 · 东方君悦', photo: universalPhoto },
-  'day-03': { summary: '故宫 · 玉华台 · 嘉宾轩', photo: palaceDetailPhotos['supreme-harmony-side'] },
+  'day-03': { summary: '故宫中轴线与两馆 · 玉华台 · 嘉宾轩', photo: palaceDetailPhotos['supreme-harmony-side'] },
   'day-04': {
     summary: '钟鼓楼与什刹海／孔庙与国子监 · 长安壹号',
     photo: {

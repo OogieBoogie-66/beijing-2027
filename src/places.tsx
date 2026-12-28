@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import {
-  ArrowUpRight, BedDouble, Check, ChevronDown, Compass, Copy, Landmark, MapPin,
+  ArrowUpRight, BedDouble, Check, ChevronDown, Compass, Copy, Landmark, MapPin, Search,
   TrainFront, Utensils,
 } from 'lucide-react'
 import { placeCategories, places, type Place, type PlaceCategory } from './places-data'
@@ -160,8 +160,10 @@ export default function Places() {
         </div>
         <p className="places-map-note"><MapPin aria-hidden="true" size={15} /> 高德地图导航需联网</p>
       </header>
-      <input className="place-search" type="search" placeholder="搜索地点或地址" aria-label="搜索地点或地址" value={query} onChange={event => setQuery(event.target.value)} />
-      {!matches.length && <p role="status">当前分类下没有匹配地点，请换个关键词或选择全部。</p>}
+      <label className="place-search-field">
+        <Search size={18} aria-hidden="true" />
+        <input className="place-search" type="search" placeholder="搜索地点或地址" aria-label="搜索地点或地址" value={query} onChange={event => setQuery(event.target.value)} />
+      </label>
       <div className="places-filters" role="group" aria-label="按地点分类">
         <button type="button" aria-pressed={category === 'all'} onClick={() => setCategory('all')}>
           <Compass aria-hidden="true" size={15} /> 全部
@@ -175,6 +177,7 @@ export default function Places() {
           )
         })}
       </div>
+      {!matches.length && <p role="status">当前分类下没有匹配地点，请换个关键词或选择全部。</p>}
       {shownCategories.map(({ id, label }) => (
         <section key={id} className="places-category" aria-labelledby={`place-category-${id}`}>
           <h2 id={`place-category-${id}`}>{label}</h2>

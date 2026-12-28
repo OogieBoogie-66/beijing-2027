@@ -91,8 +91,8 @@ function ExitPlans() {
   return <div className="palace-exit-plans">
     <h3>离开神武门后</h3>
     <dl>
-      <div><dt>直接去玉华台</dt><dd>用餐时间随实际离宫时间调整。{lunch && <PlaceMapLink place={lunch} />}</dd></div>
-      <div><dt>景山公园 <small>可选</small></dt><dd>天气和体力允许时，可俯瞰故宫及北京中轴线。{park && <PlaceMapLink place={park} />}</dd></div>
+      <div><dt>直接去玉华台</dt><dd>神武门出宫后打车去裕中西里店，预计 16:00 到。{lunch && <PlaceMapLink place={lunch} />}</dd></div>
+      <div><dt>景山公园 <small>可选</small></dt><dd>14:45 前出宫、体力充足再去。风大或上车点较远就跳过。{park && <PlaceMapLink place={park} />}</dd></div>
       <div><dt>按体力调整</dt><dd>需要休息时，缩减后续游览，按实际情况调整午餐与休息节奏。</dd></div>
     </dl>
   </div>
@@ -107,24 +107,37 @@ function LiveStop({ building, progress, onSelect, update, jumpToExtensions }: {
   const next = palaceBuildings.find(stop => stop.id === building.nextBuildingId)
   const remaining = palaceBuildings.filter(stop => !progress.visited[stop.id]).length
   const visited = !!progress.visited[building.id]
+  const galleries = building.id === 'hall-of-preserving-harmony' ? optionalAreas.filter(area =>
+    (area.id === 'clock-gallery' || area.id === 'treasure-gallery') && progress.optionalChoices[area.id] === 'selected'
+  ) : []
   const photo = palacePhotos[building.id]
 
   return <article className="palace-live-stop">
-    <header className="palace-stop-header">
-      <div className="palace-stop-top">
-        {chapter && <p className="kicker">Chapter {chapter.number}<span> · {chapter.title}</span></p>}
-        <p className="palace-stop-progress" aria-live="polite">核心路线还剩 {remaining} 站</p>
+    <header className="palace-scene" key={`scene-${building.id}`}>
+      {photo && <img src={import.meta.env.BASE_URL + photo.src} width={photo.width} height={photo.height} alt={photo.alt} />}
+      <div className="palace-scene-caption">
+        <p>{String(building.order).padStart(2, '0')} / {palaceBuildings.length}　{chapter?.title}</p>
+        <h2 id="palace-current" tabIndex={-1}>{building.name}</h2>
+        <span>{building.suggestedDuration}</span>
       </div>
-      <h2 id="palace-current" tabIndex={-1}>{building.name}</h2>
-      <p className="palace-stop-summary">{building.summary}</p>
-      <p className="palace-stop-meta"><span>{building.priority} · {building.suggestedDuration}</span><span>{building.openingStatus}</span></p>
     </header>
+    <div className="palace-scene-meta">
+      <span aria-live="polite">{building.priority} · 已游览 {palaceBuildings.length - remaining} 站</span>
+      {photo && <span><a href={photo.sourceUrl} target="_blank" rel="noreferrer">{photo.author}</a> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a></span>}
+    </div>
+    <p className="palace-stop-summary">{building.summary}</p>
     <div className="palace-look">
       <h3>现场看什么</h3>
       <ul>{building.observationPoints.map(point => <li key={point}>{point}</li>)}</ul>
     </div>
+    {galleries.length > 0 && <div className="palace-detour">
+      <strong>向东走 · {galleries.map(area => area.name).join(' → ')}</strong>
+      <p>约 13:00 离开保和殿，按现场标识向东。争取 14:40 结束看展，沿开放路线去御花园，15:30 从神武门出宫。</p>
+      <button type="button" className="text-link" onClick={() => onSelect('imperial-garden')}>看完展去御花园 <ArrowRight size={15} /></button>
+      <button type="button" className="text-link" onClick={jumpToExtensions}>查看展馆安排 <ArrowDown size={15} /></button>
+    </div>}
     {next ? <div className="palace-next-stop">
-      <span>下一站</span><div><strong>{next.name}</strong><p>{building.nextRelation}</p></div>
+      <span>{galleries.length ? '有余力再去' : '下一站'}</span><div><strong>{next.name}</strong><p>{galleries.length ? '若看展后时间充裕，可回乾清门看内廷。' : building.nextRelation}</p></div>
     </div> : <ExitPlans />}
     <div className="palace-stop-actions">
       <button className="outline-button" type="button" disabled={!previous} onClick={() => onSelect(previous.id)}>
@@ -139,13 +152,13 @@ function LiveStop({ building, progress, onSelect, update, jumpToExtensions }: {
         下一站<ArrowRight size={16} aria-hidden="true" />
       </button> : <a className="solid-button" href="#itinerary/day-03">返回行程<ArrowRight size={16} aria-hidden="true" /></a>}
     </div>
-    <div className="palace-quick-actions">
-
-      <button className="text-link" type="button" onClick={jumpToExtensions}>可选延伸 <ArrowDown size={15} aria-hidden="true" /></button>
-    </div>
-    <Disclosure key={building.id} title="历史与建筑细节">
+    {!galleries.length && <div className="palace-quick-actions">
+      <button className="text-link" type="button" onClick={jumpToExtensions}>两馆与延伸 <ArrowDown size={15} aria-hidden="true" /></button>
+    </div>}
+    <Disclosure key={building.id} title="历史、建筑与开放情况">
+      <p>{building.openingStatus}</p>
       <StopDetail building={building} />
-      {photo && <Photo photo={photo} />}
+      {photo && <p>{photo.caption}</p>}
       {buildingDetailPhotos(building.id).map(detail => <Photo key={detail.src} photo={detail} />)}
     </Disclosure>
   </article>
@@ -173,7 +186,7 @@ function ReadingGuide({ onSelect }: { onSelect: (id: string) => void }) {
   }
 
   return <div className="palace-reading">
-    <section className="palace-reading-intro" aria-labelledby="palace-reading-title">
+    <section id="palace-reading-intro" tabIndex={-1} className="palace-reading-intro" aria-labelledby="palace-reading-title">
       <div>
         <Kicker>From the Gate to the Garden</Kicker>
         <h2 id="palace-reading-title">沿中轴线，<br />读懂一座宫城</h2>
@@ -202,7 +215,7 @@ function ReadingGuide({ onSelect }: { onSelect: (id: string) => void }) {
       {palaceBuildings.filter(building => building.chapterId === chapter.id).map(building => {
         const photo = palacePhotos[building.id]
         const detailPhotos = buildingDetailPhotos(building.id)
-        return <article key={building.id} className={`palace-reading-stop${photo ? ' has-photo' : ''}`}>
+        return <article key={building.id} tabIndex={-1} id={`read-${building.id}`} className={`palace-reading-stop${photo ? ' has-photo' : ''}`}>
           <div>
             <h3>{building.name}</h3>
             <p className="palace-reading-stop-summary">{building.summary}</p>
@@ -243,9 +256,9 @@ function Extensions({ progress, update }: { progress: PalaceProgress; update: Up
   return <section className="palace-extensions" aria-labelledby="palace-extension-title">
     <header>
       <Kicker>Beyond the Axis</Kicker>
-      <h2 id="palace-extension-title" tabIndex={-1}>延伸探索</h2>
-      <p>走到内廷时，若时间允许，可选一处开放的院落。出了神武门，再按天气和体力决定是否登景山。时间紧时略过侧院和展馆，优先在太和殿停留。</p>
-      <p className="palace-extra-time" aria-live="polite">{time.max ? `已选延伸预计增加 ${time.min}–${time.max} 分钟` : '备选时间在中轴线游览之外，视当天开放与体力取舍。'}</p>
+      <h2 id="palace-extension-title" tabIndex={-1}>两馆与延伸</h2>
+      <p>{palaceVisit.galleryNote} 淡季两馆 15:40 停止入馆，故宫 16:30 闭馆。</p>
+      <p className="palace-extra-time" aria-live="polite">{time.max ? `已选项目约 ${time.min}–${time.max} 分钟，两馆已计入原计划，其他项目另加。` : '备选时间在中轴线游览之外，视当天开放与体力取舍。'}</p>
     </header>
     <ul>{optionalAreas.map(area => {
       const choice = progress.optionalChoices[area.id]
@@ -253,8 +266,7 @@ function Extensions({ progress, update }: { progress: PalaceProgress; update: Up
       function chooseArea(nextChoice: 'selected' | 'skipped') {
         update(previous => {
           const optionalChoices = { ...previous.optionalChoices }
-          if (optionalChoices[area.id] === nextChoice) delete optionalChoices[area.id]
-          else optionalChoices[area.id] = nextChoice
+          optionalChoices[area.id] = optionalChoices[area.id] === nextChoice ? 'undecided' : nextChoice
           return { ...previous, optionalChoices }
         })
       }
@@ -279,7 +291,6 @@ export default function PalaceGuide({ progress, update }: { progress: PalaceProg
   const [mode, setMode] = useState<'live' | 'reading'>('live')
   const routeRef = useRef<HTMLDetailsElement | null>(null)
   const building = palaceBuildings.find(stop => stop.id === progress.currentId) ?? palaceBuildings[0]
-  const [, month, date] = palaceVisit.date.split('-')
 
   function showStop(id: string) {
     update(previous => ({ ...previous, currentId: id }))
@@ -287,7 +298,7 @@ export default function PalaceGuide({ progress, update }: { progress: PalaceProg
     window.requestAnimationFrame(() => {
       const heading = document.getElementById('palace-current')
       heading?.focus({ preventScroll: true })
-      heading?.scrollIntoView({ block: 'center' })
+      heading?.closest('article')?.scrollIntoView({ block: 'start' })
     })
   }
 
@@ -301,7 +312,7 @@ export default function PalaceGuide({ progress, update }: { progress: PalaceProg
 
   return <div className="palace-guide">
     <header className="palace-guide-header">
-      <div className="palace-tools"><a className="palace-back text-link" href="#itinerary/day-03"><ArrowLeft size={16} aria-hidden="true" />DAY 03 行程</a>
+      <div className="palace-tools"><a className="palace-back text-link" href="#itinerary/day-03"><ArrowLeft size={16} aria-hidden="true" />1 月 2 日行程</a>
         {mode === 'live' && <button className="text-link" type="button" onClick={showCompleteRoute}>查看完整路线 <ArrowDown size={15} aria-hidden="true" /></button>}
       </div>
       <div className="palace-guide-title">
@@ -309,13 +320,16 @@ export default function PalaceGuide({ progress, update }: { progress: PalaceProg
 
           <h1>故宫建筑导览</h1>
         </div>
-        <p>{Number(month)} 月 {Number(date)} 日 · 中轴线 <span>约 {palaceVisit.duration}</span></p>
-      </div>
-      <div className="palace-mode" role="group" aria-label="导览模式">
-        <button type="button" aria-pressed={mode === 'live'} onClick={() => setMode('live')}>现场导览</button>
-        <button type="button" aria-pressed={mode === 'reading'} onClick={() => setMode('reading')}>深度阅读</button>
+        <p>{palaceVisit.status} <span>含两馆约 {palaceVisit.duration}</span></p>
       </div>
     </header>
+      <div className="palace-mode" role="group" aria-label="导览模式">
+        <button type="button" aria-pressed={mode === 'live'} onClick={() => showStop(building.id)}>现场导览</button>
+        <button type="button" aria-pressed={mode === 'reading'} onClick={() => {
+          setMode('reading')
+          requestAnimationFrame(() => focusSection(building.order === 1 ? 'palace-reading-intro' : `read-${building.id}`))
+        }}>深度阅读</button>
+      </div>
     {mode === 'live' ? <div className="palace-live-layout">
       <LiveStop building={building} progress={progress} onSelect={showStop} update={update}
         jumpToExtensions={() => focusSection('palace-extension-title')} />

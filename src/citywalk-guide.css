@@ -14,7 +14,7 @@
 .citywalk-header { padding-top: 20px; padding-bottom: 19px; }
 .citywalk-back { min-height: 44px; }
 .citywalk-header h1 { font: 600 clamp(38px, 5.45vw, 72px)/1.12 var(--cn-serif); margin: 4px 0 6px; letter-spacing: -.028em; }
-.citywalk-header > p, .citywalk-route-info > p span { color: var(--walk-muted); font-size: 13px; }
+.citywalk-header > p { color: var(--walk-muted); font-size: 13px; }
 
 .citywalk-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .citywalk-choice button {
@@ -22,12 +22,6 @@
   border: 0; border-bottom: 2px solid transparent; background: var(--surface); text-align: start;
 }
 .citywalk-choice button[aria-pressed="true"] { border-color: var(--walk-accent); background: var(--walk-selection); }
-.citywalk-choice button img {
-  width: 100%; height: clamp(94px, 12vw, 175px); object-fit: cover; object-position: center 52%;
-  filter: saturate(.78);
-}
-.citywalk-choice.choice-b button img { object-position: center 58%; }
-.citywalk-choice button[aria-pressed="true"] img { filter: saturate(.93); }
 .citywalk-choice-copy { display: grid; gap: 2px; padding: 9px 24px 9px 12px; }
 .citywalk-choice-label { color: var(--walk-accent); font-size: 10px; letter-spacing: .06em; font-weight: 650; }
 .citywalk-choice-label small { color: var(--walk-muted); font-size: 10px; padding-left: 2px; }
@@ -38,7 +32,6 @@
 .citywalk-credit a { text-decoration: underline; text-underline-offset: 2px; }
 .citywalk-choice > .citywalk-credit { display: block; margin-top: 3px; padding-inline: 2px; }
 .citywalk-choice-text button { padding-top: 15px; }
-.citywalk-entry .citywalk-choice button img { height: clamp(64px, 9vw, 108px); }
 
 .citywalk-mode-bar {
   position: sticky; z-index: 6; top: 0; display: flex; justify-content: space-between; align-items: stretch;
@@ -52,8 +45,6 @@
 }
 .citywalk-modes button[aria-pressed="true"] { border-color: var(--walk-accent); color: var(--walk-accent); background: var(--walk-selection); }
 .citywalk-mode-bar .citywalk-return-cta { border: 0; background: transparent; padding-inline: 5px; color: var(--walk-accent); white-space: nowrap; }
-.citywalk-route-info { padding: 10px 0 5px; border-bottom: 1px solid var(--line); }
-.citywalk-route-info > p { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; margin-bottom: 5px; }
 .citywalk-route-preferences { margin-top: 15px; }
 .citywalk-route-preferences .disclosure summary { min-height: 44px; }
 .citywalk-route-preferences .disclosure-body { font-size: 13px; }
@@ -178,13 +169,10 @@
   .citywalk-header { padding: 3px 0 10px; }
   .citywalk-header h1 { font-size: clamp(29px, 8vw, 45px); }
   .citywalk-picker { gap: 7px; }
-  .citywalk-choice button img { height: clamp(62px, 19vw, 115px); }
   .citywalk-choice-copy { padding: 6px 17px 6px 7px; }
   .citywalk-choice-check { right: 3px; bottom: 7px; width: 13px; }
   .citywalk-choice-area { font-size: 10px; }
   .citywalk-mode-bar { margin-top: 8px; }
-  .citywalk-route-info { padding-top: 8px; }
-  .citywalk-route-info > p { margin-bottom: 3px; }
   .citywalk-field-guide { display: block; padding-top: 9px; }
   .citywalk-current h2 { font-size: clamp(34px, 9vw, 50px); }
   .citywalk-current-summary { font-size: 15px; }
@@ -198,20 +186,16 @@
 }
 
 @media (max-width: 350px) {
-  .citywalk-choice button img { height: 58px; }
   .citywalk-field-links { gap: 4px; }
   .citywalk-field-links button { font-size: 12px; }
   .citywalk-observations li { padding-block: 1px; }
 }
 
 @media (max-width: 760px) and (max-height: 680px) {
-  .citywalk-guide .citywalk-choice button img { height: 45px; }
   .citywalk-guide .citywalk-choice-copy { gap: 1px; }
 }
 
 .citywalk-entry .citywalk-choice-text button { padding: 0; }
-.citywalk-route-info { background: var(--walk-selection); padding: 10px 12px; }
-.citywalk-route-info > p span, .citywalk-choice-area { font-size: 13px; }
 .citywalk-header h1 { font-size: clamp(30px, 5vw, 56px); }
 
 @media (max-width: 760px) {
@@ -219,19 +203,56 @@
   .citywalk-picker { gap: 12px; }
   .citywalk-choice-copy { padding: 10px 16px 10px 8px; gap: 5px; }
   .citywalk-choice-area, .citywalk-choice-label, .citywalk-choice-label small { font-size: 12px; }
-  .citywalk-choice button img { height: clamp(72px, 22vw, 124px); }
   .citywalk-mode-bar { margin-top: 14px; }
-  .citywalk-route-info > p { margin: 0; }
   .citywalk-field-guide { padding-top: 20px; }
   .citywalk-current h2 { font-size: 32px; }
   .citywalk-reading-lead p[lang] { display: none; }
 }
 
 @media (max-width: 760px) {
-  .citywalk-guide .citywalk-choice button img { height: clamp(76px, 25vw, 140px); }
   .citywalk-choice-copy strong { font-size: 18px; line-height: 1.4; }
   .citywalk-choice-copy .citywalk-choice-label { font-weight: 550; letter-spacing: 0; }
   .citywalk-choice-label small { font-weight: 400; }
   .citywalk-choice > .citywalk-credit { margin-top: 6px; font-size: 11px; }
   .citywalk-choice button[aria-pressed=true] { background: #efe9e1; }
+}
+
+.citywalk-guide .citywalk-choice button { background: none; border-color: var(--line); }
+.citywalk-guide .citywalk-choice button[aria-pressed=true] { color: var(--walk-accent); border-color: var(--walk-accent); }
+.citywalk-guide .citywalk-choice-copy { padding: 0 15px 12px 0; gap: 4px; }
+.citywalk-guide .citywalk-choice-label { font-size: 12px; }
+.citywalk-guide .citywalk-choice-check { bottom: 13px; right: 2px; }
+.citywalk-guide .citywalk-choice-label small { font-size: 12px; }
+.citywalk-guide .citywalk-choice-area { font-size: 13px; }
+.citywalk-guide .citywalk-mode-bar { margin-top: 6px; border-top: none; }
+.citywalk-guide .citywalk-modes button { padding-inline: 10px; font-size: 14px; }
+.citywalk-guide .citywalk-modes button[aria-pressed=true] { background: none; }
+.citywalk-field-guide { padding-top: 13px; }
+.citywalk-current-top { font-size: 13px; color: var(--walk-accent); }
+.citywalk-current h2 { letter-spacing: .015em; }
+.walk-view { margin: 5px 0 10px; }
+.walk-view img { display: block; width: 100%; object-fit: cover; height: auto; aspect-ratio: 2.18; }
+.walk-view figcaption { text-align: right; line-height: 1.2; padding-top: 3px; }
+.walk-view .citywalk-credit { font-size: 11px; }
+.citywalk-current-summary { font-size: 16px; line-height: 1.75; }
+.citywalk-observations li { font-size: 15px; }
+.citywalk-stop-controls { margin-top: 16px; border: none; padding: 0 0 16px; }
+.citywalk-stop-controls small { font-size: 12px; font-weight: 400; }
+.citywalk-stop-controls button { border-radius: var(--control-radius); font-size: 15px; }
+.citywalk-stop-controls .outline-button { background: none; border: 0; padding-inline: 4px 12px; color: var(--walk-accent); }
+.citywalk-stop-controls .solid-button { max-width: none; padding-block: 6px; }
+.citywalk-reading-stop, .citywalk-current, #walk-intro { scroll-margin-top: -6px; }
+@media (prefers-reduced-motion: no-preference) {
+  .citywalk-current { animation: reveal 180ms ease-out; }
+}
+
+.walk-timing { display: flex; justify-content: space-between; gap: 6px; align-items: center; flex-wrap: wrap; color: var(--walk-muted); font-size: 12px; }
+@media (max-width: 760px) {
+  .citywalk-header { padding-bottom: 2px; }
+  .citywalk-guide .citywalk-choice button { padding-top: 0; }
+  .citywalk-guide .citywalk-choice-copy { gap: 2px; padding-bottom: 9px; }
+  .citywalk-field-guide { padding-top: 10px; }
+  .citywalk-observations li { line-height: 1.6; }
+  .citywalk-stop-controls { margin-top: 12px; }
+  .walk-view img { aspect-ratio: 2.25; }
 }
