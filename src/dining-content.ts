@@ -61,9 +61,6 @@ export type RestaurantProfile = (typeof featuredMeals)[RestaurantId] & {
 
 const menuPending = '到店确认供应、份量与价格'
 const hyattDining = 'https://www.hyatt.com/grand-hyatt/zh-CN/beigh-grand-hyatt-beijing/dining'
-const yaerLiListing = 'https://m.dianping.com/shop/507977594'
-const yuhuataiFeatures = 'https://item.btime.com/474pq1u514h957b9df1aqrj32ff'
-const yuhuataiListing = 'https://you.ctrip.com/food/mengtougou120093/4936332.html'
 const duckListing = 'https://you.ctrip.com/food/1/245091.html'
 const duckInterview = 'https://www.chinahotel.org.cn/articles/17231'
 const verifiedAt = '2026-12-22'
@@ -101,16 +98,13 @@ export const restaurantProfiles: RestaurantProfile[] = [
     englishTheme: 'The Local Table',
     culinaryName: '老北京铜锅涮肉',
     intro: '抵京后的第一顿正餐，围着铜锅尝两种羊肉。清汤保留肉香，麻酱、糖蒜和烧饼在锅外接住余味。',
-    booking: '计划到店用餐',
+    booking: '不接受预订 · 支持线上排队',
     techniquePhoto: hotpotTablePhoto,
-    phone: '010-87184491',
-    hours: '10:30—22:30',
-    verifiedAt,
-    urgent: '导航选天坛店（龙潭湖），地址是龙潭公园 16 号。入座前先放好行李。',
-    visitNote: `${arrivalTrain.id} 计划 ${arrivalTrain.arrival} 到${arrivalTrain.to}。出站后打车，预计 20:25 到店。若排队太久，可改去赵公口店。餐后前往诺金度假酒店。`,
+    phone: '010-87313688',
+    hours: '跨年夜最晚接待及停单时间待确认',
+    urgent: '18:30 看两店小桌排队，19:00 结合叫号和到站时间判断。19:15–19:30 仅供参考，避免取号太早。',
+    visitNote: `${arrivalTrain.id} 预计 ${arrivalTrain.arrival} 到${arrivalTrain.to}。上车前定店，预计 20:15–20:30 到武圣路。能在 20:30 前入座且时间充裕就优先选它。若 21:30 打烊，先核算剩余用餐时间，避免到店后转场。`,
     sources: [
-      { label: '大众点评 · 天坛龙潭湖涮肉门店公开时段', url: yaerLiListing },
-      { label: '城市吧地图 · 龙潭公园 16 号电话参考', url: 'https://m.city8.com/bj/cater/889h0k81izs8b721c1' },
       { label: '涮羊肉的锅底、切片与蘸料', url: 'https://zh.wikipedia.org/wiki/%E6%B6%AE%E7%BE%8A%E8%82%89' },
     ],
     topics: [
@@ -157,71 +151,29 @@ export const restaurantProfiles: RestaurantProfile[] = [
     ],
   },
   {
-    ...featuredMeals.yuhuatai,
-    id: 'yuhuatai',
-    chapter: '02',
-    theme: '百年饭庄',
-    englishTheme: 'The Art of Cooking',
-    culinaryName: '传统淮扬菜',
-    intro: '从鳝鱼的切配，到狮子头的清炖，再到干丝与汤汁，三道不同做法读懂一桌淮扬菜。',
-    booking: '尚未订位',
-    phone: '010-62004206',
-    hours: '11:00—21:00',
-    verifiedAt,
-    urgent: '两人先点炝虎尾和清炖狮子头，想给晚上的嘉宾轩留些胃口，主食可以稍后再点。',
-    visitNote: '从神武门出来后打车去裕中西里店，预计 16:00 到。故宫逛得久一些，午餐也可以顺延。',
-    sources: [
-      { label: '东城区图书馆 · 玉华台老字号档案', url: 'https://www.bjdclib.cn/ztfw/dhly/nametag/202301/t20230116_44747.html' },
-      { label: '北京广播电视台《味道掌门》· 炝虎尾', url: yuhuataiFeatures },
-      { label: '携程 · 裕中西里店联系信息及菜名参考', url: yuhuataiListing },
-      { label: '品牌100 · 常规营业时间参考', url: 'https://m.cnpp100.com/shop/17007.html' },
-    ],
+    ...featuredMeals.kaorouwan,
+    id: 'kaorouwan', chapter: '02', theme: '炙子上的葱香', englishTheme: 'Beijing Grill',
+    culinaryName: '清真菜与炙子烤肉',
+    intro: '烤肉宛始创于 1686 年，与烤肉季并称「南宛北季」。首晚吃过涮羊肉，今天换薄切烤牛肉配芝麻烧饼。',
+    booking: '首选 · 未预订', phone: '010-68028180', hours: '正餐参考 10:30—22:00',
+    urgent: '先问 1 月 2 日 16 点左右是否供应招牌烤牛肉。故宫优先，午晚餐可顺延。万春亭观景结束前定店。',
+    visitNote: '景山西门出，西板桥附近按平台指引叫车，含步行候车约 25–40 分钟。餐后南礼士路站乘 1 号线八通线往环球度假区，5 站到王府井，经东方广场回酒店，约 25–35 分钟。',
     topics: [
-      {
-        title: '在北京体验淮扬菜',
-        paragraphs: [
-          '东城区图书馆的老字号档案与北京广播电视台的报道都记载，来自扬州的马氏兄弟于 1921 年在王府井北口八面槽创办玉华台。饭庄几经迁移，后来在马甸裕中西里营业。',
-          '首都饭庄汇集南北厨艺。玉华台把江淮水乡的鲜鱼、豆制品、精细切配与汤菜带到北京。尝一口蒜香明显的鳝鱼，再尝狮子头的汤味和肉粒，更能感受到淮扬菜不同的调味与火候。',
-        ],
-      },
-      {
-        title: '刀工改变受热和入味',
-        paragraphs: [
-          '鳝鱼的切段与切丝带来不同厚度和表面积，决定入口时保留多少弹性，也影响调味附着。干丝均匀细切，线条轻薄，容易带起鲜汤而不失豆香。',
-          '北京广播电视台报道过玉华台的炝虎尾。师傅将鳝鱼汆烫后去骨，取完整尾背肉，再调入蒜香料汁。响油鳝糊则可留意切丝后受热与热油带起的香气。两道菜优先二选一，当日供应和做法以门店为准。',
-        ],
-      },
-      {
-        title: '清炖的重点是对汤和肉的照料',
-        paragraphs: [
-          '狮子头的颗粒感来自肥瘦肉的处理与成形。细密和松嫩取决于肉粒大小、黏合和脂肪分布，火候要兼顾肉团成形、内部受热和汤汁的清鲜。',
-          '同桌的干丝、豆腐和狮子头可以比较汤汁如何附在不同表面上。清炖的表现来自温和受热与食材搭配，菜品版本和按位供应待核实。',
-        ],
-      },
+      { title: '南宛北季', paragraphs: ['烤肉宛以炙子烤牛肉闻名。薄切牛肉受热很快，通常由师傅掌握火候，烤好后端上桌。趁热尝第一片，留意肉汁和葱香。'] },
+      { title: '一只烧饼的两种吃法', paragraphs: ['先掰开烧饼，尝一口芝麻香。再夹入带葱的烤牛肉，让饼瓤吸一点肉汁。两个人各一个，配一盘清爽蔬菜就好。'] },
     ],
     dishes: [
-      { id: 'eel-tail', name: '炝虎尾', category: '鳝鱼', priority: 'S 级候选', description: '关注完整尾背肉的软嫩质感与料汁的蒜香。', portion: '1 份，与响油鳝糊二选一', availability: '门店报道曾介绍，假日供应待核实', technique: '北京广播电视台记录该店先汆烫，后取尾背肉、调料汁。', texture: '取下完整尾背肉，留意鳝皮完整度和肉质。', sourceUrls: [yuhuataiFeatures] },
-      { id: 'hot-oil-eel', name: '响油鳝糊', category: '鳝鱼', priority: 'S 级候选', description: '对比热油带出的香气和鳝肉与料汁的结合。', portion: '1 份，与炝虎尾二选一', availability: '门店公开资料曾列，假日供应待核实', technique: '常见做法用热油激香，玉华台的当日香料和做法待核实。', flavour: '留意热油、调味和鳝肉鲜味的平衡。', sourceUrls: [yuhuataiListing] },
-      { id: 'lions-head', name: '清炖狮子头', category: '炖煮', priority: 'A', description: '尝肉粒的组织与清汤的鲜味，优先询问按位规格。', portion: '适合两人分享的规格，按位供应待核实', availability: '门店公开资料曾列，假日供应待核实', technique: '传统清炖用较温和的火候，让肉团熟透并保持汤味。', texture: '留意肉粒是否细嫩松润，肥瘦如何分布。', sourceUrls: [yuhuataiListing] },
-      { id: 'pocket-tofu', name: '口袋豆腐', category: '豆制品', priority: 'A 级候选', description: '先确认当日版本，留意豆腐外层、内里与汤汁的不同质感。', portion: '1 份，可与干丝互换', availability: '门店公开资料曾列，假日供应待核实', technique: '同名菜有不同做法，玉华台的具体版本待核实。', sourceUrls: [yuhuataiListing] },
-      { id: 'jade-shrimp', name: '翡翠虾仁', category: '海鲜', priority: 'B+ 级候选', description: '适合与鳝鱼对照，观察虾仁火候与调味是否凸显鲜嫩。', portion: '1 份，可替代炖菜', availability: '门店公开资料曾列，假日供应待核实', texture: '留意虾仁的弹嫩程度。', sourceUrls: [yuhuataiListing] },
-      { id: 'tofu-shreds', name: '大煮干丝', category: '豆制品', priority: 'B+ 级候选', description: '看干丝切面是否均匀，尝一口干丝与汤，再分开感受豆香。', portion: '1 份，可与口袋豆腐互换', availability: '门店公开资料曾列，假日供应待核实', technique: '把豆制品细切后煮入鲜汤，均匀的细丝影响吸味与入口形态。', sourceUrls: [yuhuataiListing] },
-      { id: 'soup-dumplings', name: '淮扬汤包', category: '主食', priority: 'B 级候选', description: '两人可先问规格，留少量作主食。', portion: '少量，询问按个或按份', availability: '门店公开资料曾列汤包，假日供应待核实', sourceUrls: [yuhuataiListing] },
-      { id: 'huaiyang-greens', name: '时令蔬菜', category: '蔬菜', priority: '按需', description: '当天想吃轻一点时，可替代一份豆制品。', portion: '1 份', availability: menuPending },
+      { id: 'grilled-beef', name: '招牌烤牛肉', category: '炙子烤肉', priority: 'S', description: '薄切鲜嫩，趁热尝葱香与火候。不再重复点烤羊肉和羊肉串。', portion: '1 份', availability: '下午供应待确认' },
+      { id: 'sesame-bun', name: '芝麻烧饼', category: '主食', priority: 'A', description: '每人一个，夹烤牛肉吃。', portion: '2 个', availability: menuPending },
+      { id: 'tripe', name: '芫爆散丹', category: '爆菜', priority: 'A', description: '传统北京清真爆菜。不喜欢内脏就换清真炒菜。', portion: '1 份', availability: menuPending },
+      { id: 'vegetable', name: '清爽蔬菜或凉菜', category: '配菜', priority: 'A', description: '平衡肉类和油脂。', portion: '1 份', availability: menuPending },
+      { id: 'stir-fry', name: '清真炒菜', category: '替换', priority: '按需', description: '按当天菜单选一道，替换芫爆散丹。', portion: '1 份', availability: menuPending },
+      { id: 'juanguo', name: '糖熘卷果或甜咸卷果', category: '甜菜', priority: '按需', description: '按食量选一种分享，体验传统清真甜菜。', portion: '可选 1 份', availability: menuPending },
     ],
     plans: [
-      {
-        id: 'craft', name: '传统技法体验', description: '鳝鱼、清炖肉类、豆制品各一道。鳝鱼二选一，主食等确认份量后再加。',
-        items: [{ dishId: 'eel-tail', quantity: 1 }, { dishId: 'lions-head', quantity: 1 }, { dishId: 'pocket-tofu', quantity: 1 }],
-      },
-      {
-        id: 'balanced', name: '清爽均衡', description: '用翡翠虾仁替换炖菜，大煮干丝也可换成时令蔬菜，主食随食量。实际预算随菜单。',
-        items: [{ dishId: 'eel-tail', quantity: 1 }, { dishId: 'jade-shrimp', quantity: 1 }, { dishId: 'tofu-shreds', quantity: 1 }],
-      },
-      {
-        id: 'light', name: '轻量用餐', description: '游览稍晚或准备留胃口给嘉宾轩时，先点鳝鱼和一道豆制品或蔬菜，主食可选。',
-        items: [{ dishId: 'eel-tail', quantity: 1 }, { dishId: 'tofu-shreds', quantity: 1 }],
-      },
+      { id: 'grill', name: '两人炙子烤肉', description: '烤牛肉配两个芝麻烧饼、芫爆散丹和蔬菜。散丹可换清真炒菜，卷果按食量加。', items: [
+        { dishId: 'grilled-beef', quantity: 1 }, { dishId: 'sesame-bun', quantity: 2 }, { dishId: 'tripe', quantity: 1 }, { dishId: 'vegetable', quantity: 1 },
+      ] },
     ],
   },
   {

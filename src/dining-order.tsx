@@ -87,7 +87,6 @@ export default function DiningOrder({ restaurant, selection, onChange }: DiningO
   const maxCreditCents = diningCredit * 100
   const eligibleCents = diningAmountCents(current.eligibleAmount)
   const expectedDeduction = Math.min(maxCreditCents, knownCents, eligibleCents ?? maxCreditCents)
-  const repeatsEel = selected.filter(({ dish }) => /鳝|炝虎尾/.test(dish.name)).length > 1
   const { min, max } = featuredMeals[restaurant.id]
   const [customDishName, setCustomDishName] = useState('')
   const [customDishError, setCustomDishError] = useState('')
@@ -176,7 +175,6 @@ export default function DiningOrder({ restaurant, selection, onChange }: DiningO
             onPrice={price => changeItem(dish.id, entry => ({ ...entry, price }))}
             onRemove={() => removeDish(dish.id, index)} />)}
         </ul> : <p className="dining-order-empty">还未选菜。可以添加菜品或切换点菜方案。</p>}
-        {repeatsEel && <p className="dining-order-tip" role="status">已选两道鳝鱼菜，两人用餐可以二选一。</p>}
         <details className="dining-order-add">
           <summary id="dining-add-dish"><Plus size={17} aria-hidden="true" />添加菜品 <ChevronDown size={16} aria-hidden="true" /></summary>
           {availableDishes.length > 0 && <ul>

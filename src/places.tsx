@@ -15,7 +15,8 @@ const categoryIcons = {
   station: TrainFront,
 }
 
-export function mapUrlForPlace(place: Pick<Place, 'name' | 'city' | 'mapName'>) {
+export function mapUrlForPlace(place: Pick<Place, 'name' | 'city' | 'mapName' | 'mapUrl'>) {
+  if (place.mapUrl) return place.mapUrl
   const query = new URLSearchParams({
     keyword: place.mapName ?? place.name,
     city: place.city,
@@ -54,7 +55,7 @@ async function copyToClipboard(address: string) {
   }
 }
 
-export function PlaceMapLink({ place }: { place: Pick<Place, 'name' | 'city' | 'mapName'> }) {
+export function PlaceMapLink({ place }: { place: Pick<Place, 'name' | 'city' | 'mapName' | 'mapUrl'> }) {
   return (
     <a
       className="place-action"
@@ -89,7 +90,11 @@ function PlaceAddressCopy({ address }: { address: string }) {
   )
 }
 
-export function PlaceActions({ place }: { place: Pick<Place, 'name' | 'city' | 'mapName' | 'address'> }) {
+export function PlacePhones({ place }: { place: Place }) {
+  return place.phones?.map((phone, index) => <a className="place-action" key={phone} href={`tel:${phone.replaceAll('-', '')}`}>{index ? '备用 ' : ''}{phone}</a>)
+}
+
+export function PlaceActions({ place }: { place: Pick<Place, 'name' | 'city' | 'mapName' | 'mapUrl' | 'address'> }) {
   return (
     <div className="place-actions">
       {place.address && <PlaceAddressCopy address={place.address} />}
@@ -132,6 +137,7 @@ function PlaceEntry({ place }: { place: Place }) {
             {place.booking && <div><dt>订位</dt><dd>{place.booking}</dd></div>}
           </dl>
           <div className="place-actions">
+            <PlacePhones place={place} />
             {place.address && <PlaceAddressCopy address={place.address} />}
             {place.id === 'universal' && <a className="place-action" href={parkHref}>现场助手 <ArrowUpRight size={15} /></a>}
             {isFeaturedRestaurant(place.id) && <a className="place-action" href={`#dining/${place.id}`}

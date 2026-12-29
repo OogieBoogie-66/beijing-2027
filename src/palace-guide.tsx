@@ -2,7 +2,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Che
 import { useRef, useState } from 'react'
 import { palaceVisit } from './itinerary-data'
 import { AxisDiagram, RoofTypesDiagram } from './palace-diagrams'
-import { architectureTopics, hallComparison, optionalAreas, palaceBuildings, palaceChapters, type PalaceBuilding, type PalaceSource } from './palace-guide-data'
+import { architectureTopics, hallComparison, innerCourtReading, palaceSegments, optionalAreas, palaceBuildings, palaceChapters, type PalaceBuilding, type PalaceStop, type PalaceSource } from './palace-guide-data'
 import { palaceDetailPhotos, palacePhotos, type PalacePhoto } from './palace-guide-images'
 import { PlaceMapLink } from './places'
 import { placeById } from './places-data'
@@ -15,8 +15,8 @@ type UpdateProgress = (change: (previous: PalaceProgress) => PalaceProgress) => 
 const shortcuts = [
   { id: 'meridian-gate', label: '午门' },
   { id: 'hall-of-supreme-harmony', label: '外朝三大殿' },
-  { id: 'palace-of-heavenly-purity', label: '内廷后三宫' },
-  { id: 'imperial-garden', label: '御花园' },
+  { id: 'clock-gallery', label: '钟表馆' },
+  { id: 'treasure-gallery', label: '珍宝馆' },
   { id: 'gate-of-divine-prowess', label: '神武门' },
 ]
 
@@ -48,7 +48,7 @@ function Sources({ references }: { references: readonly PalaceSource[] }) {
   )}</p>
 }
 
-function StopDetail({ building }: { building: PalaceBuilding }) {
+function StopDetail({ building }: { building: PalaceStop }) {
   return <>
     <p>{building.historicalFunction}</p>
     <ul>{building.architectureFeatures.map(feature => <li key={feature}>{feature}</li>)}</ul>
@@ -69,7 +69,7 @@ function RouteGuide({ progress, onSelect, onOpen }: {
         </button>)}
       </div>
       <details ref={onOpen} className="palace-all-stops">
-        <summary>完整中轴线 <ChevronDown size={17} aria-hidden="true" /></summary>
+        <summary>中轴线与外东路 <ChevronDown size={17} aria-hidden="true" /></summary>
         <ol>
           {palaceBuildings.map(building => <li key={building.id}>
             <button type="button" onClick={() => onSelect(building.id)} aria-current={progress.currentId === building.id ? 'step' : undefined}>
@@ -81,20 +81,23 @@ function RouteGuide({ progress, onSelect, onOpen }: {
         </ol>
       </details>
     </nav>
+    <Disclosure title="分段时间参考">
+      {palaceSegments.map(([time, stops]) => <p key={time}><strong>{time}</strong>　{stops}</p>)}
+      <p>以开放区域与通行方向为准。优先三大殿和两馆，乾清宫、御花园量力而行。</p>
+    </Disclosure>
     <p className="palace-route-note">当前位置随手动选站更新，游览记录保存在当前浏览器。</p>
   </aside>
 }
 
 function ExitPlans() {
-  const lunch = placeById.get('yuhuatai')
-  const park = placeById.get('jingshan')
+  const park = placeById.get('jingshan-south')
   return <div className="palace-exit-plans">
     <h3>离开神武门后</h3>
     <dl>
-      <div><dt>直接去玉华台</dt><dd>神武门出宫后打车去裕中西里店，预计 16:00 到。{lunch && <PlaceMapLink place={lunch} />}</dd></div>
-      <div><dt>景山公园 <small>可选</small></dt><dd>14:45 前出宫、体力充足再去。风大或上车点较远就跳过。{park && <PlaceMapLink place={park} />}</dd></div>
-      <div><dt>按体力调整</dt><dd>需要休息时，缩减后续游览，按实际情况调整午餐与休息节奏。</dd></div>
+      <div><dt>景山南门</dt><dd>步行过街，经绮望楼登万春亭。风大、能见度低或疲劳可直接叫车去烤肉宛。{park && <PlaceMapLink place={park} />}</dd></div>
+      <div><dt>万春亭选店</dt><dd>首选南礼士路店，走西门。备选北新桥店，走东门。游览延长就顺延用餐。</dd></div>
     </dl>
+    <a className="text-link" href="#itinerary/day-03/jingshan-visit">查看出口与交通 <ArrowRight size={15} /></a>
   </div>
 }
 
@@ -107,9 +110,6 @@ function LiveStop({ building, progress, onSelect, update, jumpToExtensions }: {
   const next = palaceBuildings.find(stop => stop.id === building.nextBuildingId)
   const remaining = palaceBuildings.filter(stop => !progress.visited[stop.id]).length
   const visited = !!progress.visited[building.id]
-  const galleries = building.id === 'hall-of-preserving-harmony' ? optionalAreas.filter(area =>
-    (area.id === 'clock-gallery' || area.id === 'treasure-gallery') && progress.optionalChoices[area.id] === 'selected'
-  ) : []
   const photo = palacePhotos[building.id]
 
   return <article className="palace-live-stop">
@@ -130,14 +130,8 @@ function LiveStop({ building, progress, onSelect, update, jumpToExtensions }: {
       <h3>现场看什么</h3>
       <ul>{building.observationPoints.map(point => <li key={point}>{point}</li>)}</ul>
     </div>
-    {galleries.length > 0 && <div className="palace-detour">
-      <strong>向东走 · {galleries.map(area => area.name).join(' → ')}</strong>
-      <p>约 13:00 离开保和殿，按现场标识向东。争取 14:40 结束看展，沿开放路线去御花园，15:30 从神武门出宫。</p>
-      <button type="button" className="text-link" onClick={() => onSelect('imperial-garden')}>看完展去御花园 <ArrowRight size={15} /></button>
-      <button type="button" className="text-link" onClick={jumpToExtensions}>查看展馆安排 <ArrowDown size={15} /></button>
-    </div>}
     {next ? <div className="palace-next-stop">
-      <span>{galleries.length ? '有余力再去' : '下一站'}</span><div><strong>{next.name}</strong><p>{galleries.length ? '若看展后时间充裕，可回乾清门看内廷。' : building.nextRelation}</p></div>
+      <span>下一站</span><div><strong>{next.name}</strong><p>{building.nextRelation}</p></div>
     </div> : <ExitPlans />}
     <div className="palace-stop-actions">
       <button className="outline-button" type="button" disabled={!previous} onClick={() => onSelect(previous.id)}>
@@ -152,9 +146,9 @@ function LiveStop({ building, progress, onSelect, update, jumpToExtensions }: {
         下一站<ArrowRight size={16} aria-hidden="true" />
       </button> : <a className="solid-button" href="#itinerary/day-03">返回行程<ArrowRight size={16} aria-hidden="true" /></a>}
     </div>
-    {!galleries.length && <div className="palace-quick-actions">
-      <button className="text-link" type="button" onClick={jumpToExtensions}>两馆与延伸 <ArrowDown size={15} aria-hidden="true" /></button>
-    </div>}
+    <div className="palace-quick-actions">
+      <button className="text-link" type="button" onClick={jumpToExtensions}>两馆与景山 <ArrowDown size={15} aria-hidden="true" /></button>
+    </div>
     <Disclosure key={building.id} title="历史、建筑与开放情况">
       <p>{building.openingStatus}</p>
       <StopDetail building={building} />
@@ -190,7 +184,7 @@ function ReadingGuide({ onSelect }: { onSelect: (id: string) => void }) {
       <div>
         <Kicker>From the Gate to the Garden</Kicker>
         <h2 id="palace-reading-title">沿中轴线，<br />读懂一座宫城</h2>
-        <p>先看门、桥与广场怎样组织视线。穿过外朝三大殿，比较礼仪建筑和内廷院落的尺度，最后在御花园看木构、植物与山石如何相遇。</p>
+        <p>先看门、桥与广场怎样组织视线。穿过外朝三大殿，从乾清门广场转向景运门，看过两馆后由神武门出宫。</p>
         <a className="text-link" href="https://www.dpm.org.cn/explore/buildings.html" target="_blank" rel="noreferrer">故宫博物院 · 故宫建筑 <ArrowUpRight size={15} aria-hidden="true" /></a>
       </div>
       {cover && <Photo photo={cover} />}
@@ -211,7 +205,6 @@ function ReadingGuide({ onSelect }: { onSelect: (id: string) => void }) {
           <p>{chapter.theme}<span>{chapter.optional ? '可选 · ' : ''}{chapter.duration}</span></p>
         </div>
       </header>
-      {chapter.optional && <p className="palace-chapter-optional">有余裕时，可考虑养心殿、东西六宫，或选择实际开放的其他内廷院落。侧院的尺度与日常陈设，能补足中轴线上的礼仪视角。</p>}
       {palaceBuildings.filter(building => building.chapterId === chapter.id).map(building => {
         const photo = palacePhotos[building.id]
         const detailPhotos = buildingDetailPhotos(building.id)
@@ -226,6 +219,13 @@ function ReadingGuide({ onSelect }: { onSelect: (id: string) => void }) {
           {detailPhotos.map(detail => <Photo key={detail.src} photo={detail} />)}
         </article>
       })}
+      {chapter.id === 'inner-court' && <Disclosure title="内廷后三宫 · 建筑延伸阅读" meta="乾清宫视体力安排">
+        {innerCourtReading.map(stop => <article key={stop.id}>
+          <h3>{stop.name}</h3><p>{stop.summary}</p><StopDetail building={stop} />
+          {palacePhotos[stop.id] && <Photo photo={palacePhotos[stop.id]!} />}
+          {buildingDetailPhotos(stop.id).map(photo => <Photo key={photo.src} photo={photo} />)}
+        </article>)}
+      </Disclosure>}
       {chapter.id === 'ceremonial' && <HallComparison />}
     </section>)}
 
@@ -256,9 +256,9 @@ function Extensions({ progress, update }: { progress: PalaceProgress; update: Up
   return <section className="palace-extensions" aria-labelledby="palace-extension-title">
     <header>
       <Kicker>Beyond the Axis</Kicker>
-      <h2 id="palace-extension-title" tabIndex={-1}>两馆与延伸</h2>
-      <p>{palaceVisit.galleryNote} 淡季两馆 15:40 停止入馆，故宫 16:30 闭馆。</p>
-      <p className="palace-extra-time" aria-live="polite">{time.max ? `已选项目约 ${time.min}–${time.max} 分钟，两馆已计入原计划，其他项目另加。` : '备选时间在中轴线游览之外，视当天开放与体力取舍。'}</p>
+      <h2 id="palace-extension-title" tabIndex={-1}>两馆与景山</h2>
+      <p>{palaceVisit.galleryNote} {palaceVisit.hours}</p>
+      <p className="palace-extra-time" aria-live="polite">已选约 {time.max} 分钟。两馆含在故宫计划内，景山另计。勾选只记录游览意向。</p>
     </header>
     <ul>{optionalAreas.map(area => {
       const choice = progress.optionalChoices[area.id]

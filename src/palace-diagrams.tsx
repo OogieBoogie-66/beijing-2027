@@ -58,20 +58,20 @@ const axisStops = [
   },
   {
     zone: '外朝与内廷交界',
-    name: '乾清门',
-    note: '通过这道门，从外朝进入内廷。',
+    name: '乾清门广场 · 景运门',
+    note: '从外朝走向内廷，在广场东转。乾清宫视体力安排。',
     plan: <path d="M9 26h68M27 18h32v15H27zM34 22h18v7H34z" />,
   },
   {
-    zone: '内廷',
-    name: '乾清宫 · 交泰殿 · 坤宁宫',
-    note: '沿轴的后三宫与两侧院落共同组成宫廷生活空间。',
-    plan: <><path d="M8 14h12v24H8zM66 14h12v24H66z" /><path className="palace-diagram-accent" d="M25 10h36v8H25zM37 22h12v7H37zM25 33h36v8H25z" /></>,
+    zone: '外东路',
+    name: '钟表馆 · 珍宝馆',
+    note: '经九龙壁、皇极殿与宁寿宫区域，向乐寿堂、珍妃井方向走。',
+    plan: <path d="M12 38h27V15h29M30 35h18v9H30zM56 8h20v14H56z" />,
   },
   {
     zone: '园林与北门',
-    name: '御花园 · 神武门',
-    note: '从殿堂转入有亭台与古树的园林，再由北门出宫。',
+    name: '御花园附近 · 神武门',
+    note: '有余力再入园，按现场指引向北出宫。',
     plan: <><path d="M13 12q3-4 6 0t6 0m36 0q3-4 6 0t6 0M17 22l7-6 7 6-7 6zM55 22l7-6 7 6-7 6z" /><path d="M23 34h40v9H23z" /></>,
   },
 ]
@@ -99,7 +99,7 @@ export function AxisDiagram() {
   return (
     <figure className="palace-diagram palace-axis">
       <div className="palace-axis-bearing"><span>南</span> 从午门入宫</div>
-      <ol className="palace-axis-stops" aria-label="故宫中轴线各空间由南向北的顺序">
+      <ol className="palace-axis-stops" aria-label="故宫中轴线与外东路游览顺序">
         {axisStops.map(stop => (
           <li key={stop.name}>
             <svg viewBox="0 0 86 52" aria-hidden="true" focusable="false">{stop.plan}</svg>

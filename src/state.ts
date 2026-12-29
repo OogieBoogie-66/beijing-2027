@@ -35,7 +35,7 @@ const storageKey = 'beijing-winter-guide-v1'
 
 export function isDiningExpenseId(id: string) {
   const restaurantId = id.slice('dining-'.length)
-  return isFeaturedRestaurant(restaurantId) && id === diningExpenseId(restaurantId)
+  return id === 'dining-yuhuatai' || isFeaturedRestaurant(restaurantId) && id === diningExpenseId(restaurantId)
 }
 
 function defaultState(): TripState {
@@ -47,7 +47,7 @@ function defaultState(): TripState {
     expenses: [],
     notes: {},
     times: {},
-    palace: { currentId: '', visited: {}, optionalChoices: { 'treasure-gallery': 'selected', 'clock-gallery': 'selected' } },
+    palace: { currentId: '', visited: {}, optionalChoices: { 'treasure-gallery': 'selected', 'clock-gallery': 'selected', jingshan: 'selected' } },
     dining: {},
     park: initialPark,
   }
@@ -118,6 +118,16 @@ function restoreTrip(record: Record<string, unknown>, defaults: TripState): Stor
     invalidFields.add('园区时间')
     return ''
   }
+  const times = readEntries(record.times, '行程时间', isTimelineStart)
+  const completed = readEntries(record.completed, '行程进度', isChecked)
+  // 只继承原时间调整，不把旧餐厅的勾选或菜品套给新门店。
+  for (const [oldId, newId] of [['hangzhou-west-arrival', 'hangzhou-east-arrival'], ['taxi-to-yuhuatai', 'taxi-to-kaorouwan'], ['yuhuatai-lunch', 'kaorouwan-lunch']]) {
+    if (oldId in times) {
+      times[newId] ??= times[oldId]
+      delete times[oldId]
+    }
+  }
+  if ('hangzhou-west-arrival' in completed) completed['hangzhou-east-arrival'] ??= completed['hangzhou-west-arrival']
   const state: TripState = {
     ...record,
     park: {
@@ -132,13 +142,13 @@ function restoreTrip(record: Record<string, unknown>, defaults: TripState): Stor
       flags: readEntries(park.flags, '游玩选择', (entry): entry is ParkState['flags'][string] => decisions.some(flag => flag === entry)),
       priorities: readEntries(park.priorities, '游玩优先级', (entry): entry is Rank => ranks.some(rank => rank === entry)),
     },
-    completed: readEntries(record.completed, '行程进度', isChecked),
+    completed,
     checklist: { ...defaults.checklist, ...readEntries(record.checklist, '准备清单', isChecked) },
     walk,
     winterWalk: record.winterWalk === 'B' ? 'B' : 'A',
     expenses,
     notes: readEntries(record.notes, '备注', isText),
-    times: readEntries(record.times, '行程时间', isTimelineStart),
+    times,
     dining: readEntries(record.dining, '餐饮点菜', isDiningSelection),
     palace: {
       ...palace,

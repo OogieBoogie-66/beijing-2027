@@ -213,22 +213,22 @@
   object-position: center 62%;
 }
 
-.dining-chapter-yuhuatai {
+.dining-chapter-kaorouwan {
   grid-template-columns: minmax(0, 1fr) minmax(0, .97fr);
   border-block: 1px solid var(--dining-line);
   padding-block: clamp(24px, 5vw, 65px);
 }
 
-.dining-chapter-yuhuatai .dining-photo {
+.dining-chapter-kaorouwan .dining-photo {
   grid-column: 1;
   grid-row: 1;
 }
 
-.dining-chapter-yuhuatai .dining-chapter-copy {
+.dining-chapter-kaorouwan .dining-chapter-copy {
   padding-left: clamp(0px, 3vw, 38px);
 }
 
-.dining-chapter-yuhuatai img {
+.dining-chapter-kaorouwan img {
   aspect-ratio: 1.18;
   object-position: 54% 58%;
 }
@@ -327,9 +327,9 @@
 }
 
 .dining-detail-yaer-li { --dining-accent: #783c2c; }
-.dining-detail-yuhuatai { --dining-accent: #4b634e; }
+.dining-detail-kaorouwan { --dining-accent: #4b634e; }
 .dining-detail-made-in-china { --dining-accent: #7c353d; }
-.dining-detail-yuhuatai .dining-service-urgent { background: #e8eee6; }
+.dining-detail-kaorouwan .dining-service-urgent { background: #e8eee6; }
 .dining-detail-made-in-china .dining-service-urgent { background: #f4e6e6; }
 
 .dining-detail {
@@ -571,7 +571,7 @@
   background: var(--dining-cream);
 }
 
-.dining-detail-yuhuatai .dining-reading-hero {
+.dining-detail-kaorouwan .dining-reading-hero {
   background: var(--surface);
   border-block: 1px solid var(--dining-line);
 }
@@ -605,7 +605,7 @@
   object-position: center 57%;
 }
 
-.dining-detail-yuhuatai .dining-reading-hero img {
+.dining-detail-kaorouwan .dining-reading-hero img {
   aspect-ratio: 1.28;
   object-position: center 61%;
 }
@@ -737,29 +737,29 @@
     grid-template-columns: 1fr;
   }
 
-  .dining-chapter-yuhuatai {
+  .dining-chapter-kaorouwan {
     padding-inline: 0;
     grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
     gap: 11px;
   }
 
-  .dining-chapter-yuhuatai .dining-chapter-copy {
+  .dining-chapter-kaorouwan .dining-chapter-copy {
     padding: 0;
   }
 
-  .dining-chapter-yuhuatai .dining-stamp {
+  .dining-chapter-kaorouwan .dining-stamp {
     gap: 2px 7px;
   }
 
-  .dining-chapter-yuhuatai img {
+  .dining-chapter-kaorouwan img {
     aspect-ratio: .92;
   }
 
-  .dining-chapter-yuhuatai .dining-kicker {
+  .dining-chapter-kaorouwan .dining-kicker {
     margin-top: 10px;
   }
 
-  .dining-chapter-yuhuatai .dining-chapter-name span {
+  .dining-chapter-kaorouwan .dining-chapter-name span {
     display: block;
     border: 0;
     margin: 0;
@@ -825,7 +825,7 @@
 }
 
 @media (max-width: 350px) {
-  .dining-chapter-yuhuatai .dining-chapter-intro {
+  .dining-chapter-kaorouwan .dining-chapter-intro {
     font-size: 13px;
   }
 

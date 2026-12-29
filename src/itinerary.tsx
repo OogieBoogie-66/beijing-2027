@@ -8,7 +8,7 @@ import {
 import type { CitywalkRouteId } from './citywalk-data'
 import { CitywalkEntry } from './citywalk-guide'
 import { placeById } from './places-data'
-import { PlaceActions, PlaceMapLink } from './places'
+import { mapUrlForPlace, PlaceActions, PlaceMapLink, PlacePhones } from './places'
 import type { TripState } from './state'
 import { currentPlan, isTimelineStart, timelineTime } from './timeline-time'
 import { featuredMeals, isFeaturedRestaurant, moneyRange } from './trip-data'
@@ -96,6 +96,8 @@ function TimelineRow({ node, current, day, customTime, completed, walk, update }
         </CheckRow>
         {placeId && isFeaturedRestaurant(placeId) && featuredMeals[placeId].timelineId === node.id &&
           <a className="text-link" href={`#dining/${placeId}`}>到店与点菜 <ArrowUpRight size={14} /></a>}
+        {['queue-check', 'beijing-south-pickup'].includes(node.id) && <a className="text-link" href="#dining/yaer-li">两店电话与导航 <ArrowUpRight size={14} /></a>}
+        {node.id === 'jingshan-walk' && <a className="text-link" href="#dining/kaorouwan">查两店与下山方向 <ArrowUpRight size={14} /></a>}
         {node.note && <p className="section-note">{node.note}</p>}
         {editing && <dialog className="time-sheet" ref={editor}
           onCancel={event => { event.preventDefault(); closeEditor() }}
@@ -175,7 +177,7 @@ function PalaceBooking() {
       <SectionHeading title="故宫预约" />
       <div className="palace-reservation">
         <strong>{Number(month)} 月 {Number(day)} 日 · {palaceVisit.status}</strong>
-        <p>下午场最早 11:00 检票，带好预约证件原件。{palaceVisit.galleryNote}</p>
+        <p>计划 11:30 检票，带好预约证件原件。{palaceVisit.galleryNote}</p><p>{palaceVisit.hours}</p>
         <a className="text-link" href={palaceVisit.ticketUrl} target="_blank" rel="noreferrer">
           故宫官方票务 <ArrowUpRight size={15} aria-hidden="true" />
         </a>
@@ -203,7 +205,13 @@ function DayDetails({ day }: { day: ItineraryDay }) {
                 {section.points && <ul>{section.points.map(point => <li key={point}>{point}</li>)}</ul>}
                 {meal && place && <p>{place.address} · 两人参考价 ¥{moneyRange(meal.min, meal.max)}</p>}
                 {restaurantId && <a className="place-action" href={`#dining/${restaurantId}`}>用餐指南与两人点菜 <ArrowUpRight size={15} aria-hidden="true" /></a>}
+                {meal && place && <PlacePhones place={place} />}
                 {place && <PlaceActions place={place} />}
+                {section.stops && <div className="place-actions">{section.stops.map(id => {
+                  const stop = placeById.get(id)
+                  if (!stop) throw new Error(`行程导航缺少地点 ${id}`)
+                  return <a className="place-action" key={id} href={mapUrlForPlace(stop)} target="_blank" rel="noreferrer">{stop.name}<ArrowUpRight size={15} /></a>
+                })}</div>}
               </div>
             </Disclosure>
           )
@@ -217,7 +225,7 @@ function DayDetails({ day }: { day: ItineraryDay }) {
                 return (
                   <li key={restaurant.name}>
                     <div><strong>{restaurant.name}</strong>{restaurant.priority && <small>{restaurant.priority}</small>}
-                      <p>{restaurant.description}</p></div>
+                      <p>{restaurant.description}</p>{place && <><p>{place.address}</p><PlacePhones place={place} /></>}</div>
                     {place && <PlaceMapLink place={place} />}
                   </li>
                 )
@@ -276,7 +284,7 @@ export default function Itinerary({ day, detailId, onDay, today, time, state, up
           <span>环球影城现场助手<small>{earlyText(state.park)} · 七区攻略</small></span><ArrowUpRight size={20} />
         </a>}
         {day.id === 'day-03' && <a className="palace-entry-link" href="#itinerary/day-03/palace">
-          <span><strong>故宫建筑导览</strong><small>中轴线与两馆 · 约 {palaceVisit.duration}</small></span>
+          <span><strong>故宫建筑导览</strong><small>中轴线与外东路 · 约 {palaceVisit.duration}</small></span>
           <ArrowUpRight size={20} aria-hidden="true" />
         </a>}
       </header>

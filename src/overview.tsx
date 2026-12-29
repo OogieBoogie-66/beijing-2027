@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronDown, MapPin } from 'lucide-react'
 import { earlyText, parkHref } from './universal'
-import { arrivalPhoto, duckPhoto, hotpotPhoto, huaiyangPhoto } from './editorial-food-media'
+import { arrivalPhoto, duckPhoto, hotpotPhoto } from './editorial-food-media'
 import { hyattPhoto, nuoPhoto, universalPhoto } from './editorial-stay-media'
 import { dayForWalk, itinerary, timelinePlaceId, type DayId, type ItineraryDay } from './itinerary-data'
 import { palaceDetailPhotos, type PalacePhoto } from './palace-guide-images'
@@ -39,6 +39,8 @@ function NextPlan({ day, now, state, onDay }: { day: ItineraryDay; now: Date; st
       {flexibleDay && <span>按现场进度安排</span>}
       {day.id === 'day-04' && target && (target.entry.id.startsWith('walk-') || ['beijing-citywalk', 'north-gate-break'].includes(target.entry.id)) && <a className="text-link" href="#itinerary/day-04/citywalk">步行导览 · 方案 {state.winterWalk} <ArrowUpRight size={15} /></a>}
       {target?.entry.id === 'palace-walk' && <a className="text-link" href="#itinerary/day-03/palace">故宫建筑导览 <ArrowUpRight size={15} /></a>}
+      {target && (target.entry.id.startsWith('queue-') || target.entry.id === 'beijing-south-pickup') && <a className="text-link" href="#dining/yaer-li">两店电话与导航 <ArrowUpRight size={15} /></a>}
+      {target?.entry.id === 'jingshan-walk' && <a className="text-link" href="#dining/kaorouwan">查两店与下山方向 <ArrowUpRight size={15} /></a>}
       {isFeaturedRestaurant(placeId) && <a className="text-link" href={`#dining/${placeId}`}>到店与点菜 <ArrowUpRight size={15} /></a>}
       {active && next && <p className="next-plan-following">
         <span>接下来</span> {next.entry.title} <small>{next.label}</small>
@@ -56,11 +58,11 @@ function NextPlan({ day, now, state, onDay }: { day: ItineraryDay; now: Date; st
 
 const chapters = {
   'day-01': {
-    summary: '杭州前往北京 · 鸦儿李记 · 诺金度假酒店',
-    photo: arrivalPhoto ?? hotpotPhoto,
+    summary: '杭州东 → 北京南 · 鸦儿李记武圣路店 · 环球诺金',
+    photo: hotpotPhoto,
   },
   'day-02': { summary: '北京环球影城 · 东方君悦', photo: universalPhoto },
-  'day-03': { summary: '故宫中轴线与两馆 · 玉华台 · 嘉宾轩', photo: palaceDetailPhotos['supreme-harmony-side'] },
+  'day-03': { summary: '故宫与两馆 · 景山 · 烤肉宛南礼士路店', photo: palaceDetailPhotos['supreme-harmony-side'] },
   'day-04': {
     summary: '北海公园 · 什刹海 · 钟鼓楼',
     photo: {
@@ -73,8 +75,8 @@ const chapters = {
 } satisfies Record<DayId, { summary: string; photo: OverviewPhoto | undefined }>
 
 const meals = [
-  { placeId: 'yaer-li', photo: hotpotPhoto, title: '老北京铜锅涮肉', description: '鲜切羊肉下铜锅，配麻酱、糖蒜和烧饼。' },
-  { placeId: 'yuhuatai', photo: huaiyangPhoto, title: '百年淮扬饭庄', description: '在北京的老饭庄，尝传统淮扬菜的刀工和火候。' },
+  { placeId: 'yaer-li', photo: hotpotPhoto, title: '老北京铜锅涮肉', description: '首选武圣路店，鲜切羊肉下铜锅，配麻酱、糖蒜和烧饼。' },
+  { placeId: 'kaorouwan', photo: arrivalPhoto, title: '炙子烤牛肉', description: '景山下山后去南礼士路店，趁热把葱香牛肉夹进芝麻烧饼。' },
   { placeId: 'made-in-china', photo: duckPhoto, title: '传统北京烤鸭', description: '酒店餐厅备选，留意鸭皮、鸭肉和片鸭技艺。' },
 ] as const
 

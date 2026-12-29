@@ -36,18 +36,6 @@ export const hotpotPhoto: EditorialPhoto = {
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
 }
 
-export const huaiyangPhoto: EditorialPhoto = {
-  "src": "images/editorial/huaiyang-lions-head.webp",
-  "width": 960,
-  "height": 618,
-  "alt": "陶锅中的扬州狮子头，表面撒有葱花",
-  "caption": "淮扬狮子头菜式参考，摄于扬州狮子楼。",
-  "author": "三猎",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E7%8B%AE%E5%AD%90%E6%A5%BC%E7%8B%AE%E5%AD%90%E5%A4%B4.jpg",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
-}
-
 export const duckPhoto: EditorialPhoto = {
   "src": "images/editorial/duck-slices.webp",
   "width": 960,

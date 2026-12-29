@@ -250,3 +250,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .palace-scene { animation: reveal 180ms ease-out; }
 }
+
+.palace-scene:not(:has(img)) { aspect-ratio: auto; background: none; color: var(--ink); margin: 0; }
+.palace-scene:not(:has(img))::after { content: none; }
+.palace-scene:not(:has(img)) .palace-scene-caption { padding: 18px 0 6px; gap: 10px; grid-template-columns: 1fr; }
+.palace-scene:not(:has(img)) h2 { font-size: clamp(26px, 7vw, 42px); letter-spacing: 0; }
+.palace-scene:not(:has(img)) :is(p, span) { color: var(--muted); }
+.palace-route-panel .disclosure-body p { line-height: 1.7; margin-block: 8px; }

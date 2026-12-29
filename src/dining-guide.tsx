@@ -2,9 +2,9 @@ import { useRef, useState } from 'react'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Phone } from 'lucide-react'
 import { restaurantProfiles, type RestaurantId, type RestaurantProfile } from './dining-content'
 import DiningOrder from './dining-order'
-import { duckPhoto, hotpotPhoto, huaiyangPhoto } from './editorial-food-media'
+import { duckPhoto, hotpotPhoto, arrivalPhoto } from './editorial-food-media'
 import { itinerary, restaurantAlternatives } from './itinerary-data'
-import { PlaceActions, PlaceMapLink } from './places'
+import { PlaceActions, PlaceMapLink, PlacePhones } from './places'
 import { placeById } from './places-data'
 import type { TripState } from './state'
 import { timelineTime } from './timeline-time'
@@ -16,8 +16,8 @@ type UpdateTrip = (change: (previous: TripState) => TripState) => void
 type DiningPhoto = NonNullable<typeof hotpotPhoto>
 type DiningMode = 'visit' | 'reading'
 
-const chapterPhotos = { 'yaer-li': hotpotPhoto, 'yuhuatai': huaiyangPhoto, 'made-in-china': duckPhoto } satisfies Record<RestaurantId, DiningPhoto | undefined>
-const diningChecklistIds = ['meal-hours', 'credit']
+const chapterPhotos = { 'yaer-li': hotpotPhoto, 'kaorouwan': arrivalPhoto, 'made-in-china': duckPhoto } satisfies Record<RestaurantId, DiningPhoto | undefined>
+const diningChecklistIds = ['wusheng-last-order', 'beef-service', 'credit']
 
 function MealPhoto({ photo, className = '', priority = false }: {
   photo: DiningPhoto | undefined; className?: string; priority?: boolean
@@ -69,7 +69,7 @@ function DiningSchedule() {
         {(['morning', 'lunch', 'dinner'] as const).map(meal => {
           const restaurant = restaurantProfiles.find(profile => {
             const visit = featuredMeals[profile.id]
-            return visit.dateLabel === row.date && (meal === 'lunch' && visit.occasion === '午餐' || meal === 'dinner' && visit.occasion === '晚餐')
+            return visit.dateLabel === row.date && (meal === 'lunch' && visit.occasion === '午晚餐' || meal === 'dinner' && visit.occasion === '晚餐')
           })
           return <td key={meal}>{restaurant ? <a href={`#dining/${restaurant.id}`}>{row[meal]}</a> : row[meal]}</td>
         })}
@@ -127,13 +127,13 @@ function priceLabel(restaurant: RestaurantProfile) {
 function DiningAlternatives({ restaurant }: { restaurant: RestaurantProfile }) {
   const alternatives = restaurantAlternatives[featuredMeals[restaurant.id].dayId]
   if (!alternatives) return null
-  return <Disclosure title="备选餐厅" meta={`${alternatives.restaurants.length} 家 · 按需启用`}>
+  return <Disclosure title="备选餐厅" meta={alternatives.restaurants[0]?.name}>
     <p>{alternatives.intro}</p>
     <ul className="dining-alternatives">
       {alternatives.restaurants.map(alternative => {
         const place = alternative.placeId && placeById.get(alternative.placeId)
         return <li key={alternative.name}>
-          <div><strong>{alternative.name}</strong>{alternative.priority && <span>{alternative.priority}</span>}<p>{alternative.description}</p></div>
+          <div><strong>{alternative.name}</strong>{alternative.priority && <span>{alternative.priority}</span>}<p>{alternative.description}</p>{place && <><p>{place.address}</p><PlacePhones place={place} /></>}</div>
           {place && <PlaceMapLink place={place} />}
         </li>
       })}
@@ -158,13 +158,13 @@ function DiningVisit({ restaurant, state, update }: { restaurant: RestaurantProf
   const place = placeById.get(restaurant.id)
   const start = schedule?.start ?? visit.start
   const end = schedule?.label.split('—')[1] ?? visit.end
-  const defaultDishes = restaurant.plans[0]?.items.slice(0, 3).map(item => restaurant.dishes.find(dish => dish.id === item.dishId)?.name)
+  const defaultDishes = restaurant.plans[0]?.items.slice(0, restaurant.id === 'kaorouwan' ? 4 : 3).map(item => restaurant.dishes.find(dish => dish.id === item.dishId)?.name)
   return <div className="dining-visit">
     <section className="dining-service" aria-label="到店与订位">
       <div className="dining-service-start">
         <div>
           {!timelineEntry ? <><span>用餐安排</span><strong>备选</strong><span>未排入行程</span></> : <>
-          <span>{schedule?.adjusted ? '已调整的到店时间' : '预计到店'}</span>
+          <span>{schedule?.adjusted ? '已调整的用餐时间' : '预计用餐'}</span>
           <strong><time dateTime={`${visit.date}T${start}:00+08:00`}>{start}</time></strong>
           <span>预计用餐至 {end}</span></>}
         </div>
@@ -243,7 +243,7 @@ function DiningDetail({ restaurant, state, update }: { restaurant: RestaurantPro
   const [mode, setMode] = useState<DiningMode>('visit')
   const modeChooser = useRef<HTMLDivElement>(null)
   const visit = featuredMeals[restaurant.id]
-  const branch = placeById.get(restaurant.id)?.name.split('·')[1]?.trim()
+  const branch = placeById.get(restaurant.id)?.name.match(/（(.+?)）/)?.[1]
 
   function goToOrder() {
     const order = document.getElementById('dining-order')
